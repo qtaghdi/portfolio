@@ -44,6 +44,8 @@ export const originalScreens = [
 export const supplementalReferences = [
   { key: 'marker', asset: '/projects/marker/choose-emotion.png', width: 420, height: 259, sha256: '91d5307cdec53c29a944545bb18ee5751aa7d70f3af9363c481db1e67f07cf12' },
   { key: 'marker', asset: '/projects/marker/write-memory.png', width: 420, height: 609, sha256: 'd4f209246f965b97c13455098121b2c472dd0ec0c9c43cdbf9cead4d9eaf54f9' },
+  { key: 'marker', asset: '/projects/marker/map-all.png', width: 600, height: 860, sha256: '818d11a863b677d9796899e567ceab6d93beb009663882310f208f1991e0cae7' },
+  { key: 'marker', asset: '/projects/marker/map-excitement.png', width: 600, height: 860, sha256: '85a8ec64d3aa726ef5d351b6054927956ef5b6fbcdcfd598f0206890fa8c9628' },
   { key: 'homepage', asset: '/projects/homepage/recruit-application.png', width: 1200, height: 780, sha256: 'a6d8758537a4234abc42876e0461e5bdd48079b140df6a4d3572bcbab1a9cc49' },
   { key: 'jeomjuro', asset: '/projects/jeomjuro/community-board.png', width: 1100, height: 690, sha256: '3c66f4cca17e80e70bfd1faab00bed266341f1f58a18a52f8cca93d2823b3c87' },
   { key: 'boundra', asset: '/projects/boundra/vite-diagnostic.png', width: 954, height: 748, sha256: '54f573b1a531ad2076b7e19e6f2bce2fbfbd4a8c195cba289e20a7054fe20129' },

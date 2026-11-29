@@ -19,6 +19,16 @@ export const supplementalScreens: Record<string, SupplementalScreen[]> = {
       ko: '고른 감정을 표시한 채 제목·이야기·사진을 추가하는 기록 폼. 로컬 앱에 예시 내용을 입력했습니다.',
       en: 'The record form keeps the selected emotion visible while you add a title, story, and photo. The local app contains sample text.',
     },
+    {
+      src: '/projects/marker/map-all.png', width: 600, height: 860,
+      ko: '서울 도심 카카오맵의 ‘전체’ 보기. 예시 기록 6개를 다섯 감정의 색과 아이콘으로 구분했습니다. 지도 © 카카오.',
+      en: 'The All view on Kakao Map in central Seoul. Six sample entries use five emotion colors and icons. Map © Kakao.',
+    },
+    {
+      src: '/projects/marker/map-excitement.png', width: 600, height: 860,
+      ko: '같은 위치와 확대 수준에서 ‘설렘’ 필터를 적용한 결과. 설렘을 선택한 기록 2개만 지도에 남습니다. 지도 © 카카오.',
+      en: 'The same area and zoom with the Excitement filter applied. Only the two matching entries remain on the map. Map © Kakao.',
+    },
   ],
   homepage: [
     {
@@ -131,7 +141,10 @@ export function caseScreen(project: string, screen: string = 'primary'): Supplem
 }
 
 const englishPlacements: Record<string, [section: string, subsection: number | null, screen: string][]> = {
-  marker: [['decisions', 1, 'choose-emotion'], ['decisions', 1, 'write-memory']],
+  marker: [
+    ['decisions', 1, 'choose-emotion'], ['decisions', 1, 'write-memory'],
+    ['decisions', 2, 'map-all'], ['decisions', 2, 'map-excitement'],
+  ],
   homepage: [['decisions', 0, 'recruit-application']],
   jeomjuro: [['problem', null, 'community-board']],
   boundra: [['decisions', 0, 'vite-diagnostic']],
