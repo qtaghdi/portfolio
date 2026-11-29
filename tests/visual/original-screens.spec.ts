@@ -73,6 +73,7 @@ test('supplemental captures preserve source bytes and open at original size in b
     const bytes = await readFile(`${workspaceRoot}public${reference.asset}`);
     expect(createHash('sha256').update(bytes).digest('hex')).toBe(reference.sha256);
     for (const prefix of ['', '/en']) {
+      if ('locale' in reference && reference.locale !== (prefix ? 'en' : 'ko')) continue;
       await page.goto(`${prefix}/projects/${reference.key}/`);
       const image = page.locator(`img[data-supplemental-screen][src="${reference.asset}"]`);
       await image.scrollIntoViewIfNeeded();
