@@ -42,6 +42,16 @@ export const originalScreens = [
 ] as const;
 
 export const supplementalReferences = [
+  { key: 'marker', asset: '/projects/marker/choose-emotion.png', width: 420, height: 259, sha256: '91d5307cdec53c29a944545bb18ee5751aa7d70f3af9363c481db1e67f07cf12' },
+  { key: 'marker', asset: '/projects/marker/write-memory.png', width: 420, height: 609, sha256: 'd4f209246f965b97c13455098121b2c472dd0ec0c9c43cdbf9cead4d9eaf54f9' },
+  { key: 'homepage', asset: '/projects/homepage/recruit-application.png', width: 1200, height: 780, sha256: 'a6d8758537a4234abc42876e0461e5bdd48079b140df6a4d3572bcbab1a9cc49' },
+  { key: 'jeomjuro', asset: '/projects/jeomjuro/community-board.png', width: 1100, height: 690, sha256: '3c66f4cca17e80e70bfd1faab00bed266341f1f58a18a52f8cca93d2823b3c87' },
+  { key: 'boundra', asset: '/projects/boundra/vite-diagnostic.png', width: 954, height: 748, sha256: '54f573b1a531ad2076b7e19e6f2bce2fbfbd4a8c195cba289e20a7054fe20129' },
+  { key: 'echo', asset: '/projects/echo/group-ranking.png', width: 420, height: 800, sha256: '0c0adde07562a1faba6667b953682c89789ab432c81e9c021665f089d737963d' },
+  { key: 'kivra', asset: '/projects/kivra/run-history.png', width: 1320, height: 960, sha256: '0a1964535d00aeb3f127b05850240acc467a2b3303c3adf35dbc93bc2be3d3f1' },
+  { key: 'juliya', asset: '/projects/juliya/playground-ko.png', width: 1160, height: 672, sha256: '753a73d90c70c547f0440a5032a8ef1159cad28d8fdbddf9826b48974ef699ce', locale: 'ko' },
+  { key: 'juliya', asset: '/projects/juliya/playground-en.png', width: 1160, height: 673, sha256: '37b80543ba9fe7d0e25c145e66aaf6efdafedba2378813b5ed270ed4c3022abe', locale: 'en' },
+  { key: "oddmash-agents", asset: "/projects/oddmash-agents/github-review.png", width: 786, height: 508, sha256: "18eef9cefcb0e4c9556750642fcb091619f88bb340711e6040b36bb6606f0eb9" },
   { key: 'design-system', asset: '/projects/design-system/button-light-reference.png', width: 672, height: 128, sha256: '59c2a8b3beea78ff0baf0c0d4ac822707782e2051127acdf592bb7a80f89d4ef' },
   { key: 'design-system', asset: '/projects/design-system/button-dark-reference.png', width: 672, height: 128, sha256: '4df67fdbdcb3768b39e3aa56af0b95e3f50eddcf3c4eb4007738306301188744' },
   { key: 'owkr', asset: '/projects/owkr/operations-guide.png', width: 1600, height: 1000, sha256: '0ff875ed0451ff8b5a2eb2f6693920c4e1c0b2a50ab03e1602db42c5ec0aba46' },

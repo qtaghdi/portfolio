@@ -18,6 +18,7 @@ traceLinks:
   - { label: "Skills 연동 계약", labelEn: "Skills integration contract", href: "https://github.com/Oddmash/oddmash-agents/blob/main/docs/skill-integration.md" }
 ---
 
+import ProjectScreenshot from '../../components/ProjectScreenshot.astro';
 import ProjectFlow from '../../components/ProjectFlow.astro';
 
 ## 기여자가 보는 PR 리뷰
@@ -41,6 +42,8 @@ PR의 실제 검사 데이터를 재생해 이전에는 대기 상태에 머물�
 Lead가 수정된 내용을 확인한 뒤 원래 코드 줄에 답글을 남기는 흐름도 구현했습니다. GitHub는 앱에 제출 대기 중인 리뷰가 있으면 별도 답글을 거절했습니다. 기존 리뷰에 GraphQL로 답글을 붙인 뒤 댓글로 제출해, 한 스레드에서 문제 제기부터 수정 확인까지 이어지도록 했습니다.
 
 Oddmash Skills의 공개 테스트 PR에서 Lead가 남긴 스레드가 해결됐는지, 해결한 계정이 실제로 Lead인지 GitHub API로 확인했습니다. 이 동작은 Lead에 대해 별도로 허용한 저장소에서 검증했습니다.
+
+<ProjectScreenshot projectKey="oddmash-agents" screen="github-review" />
 
 ## 프로젝트마다 다른 기준을 적용하기
 

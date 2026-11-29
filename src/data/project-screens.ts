@@ -8,6 +8,68 @@ export interface SupplementalScreen {
 }
 
 export const supplementalScreens: Record<string, SupplementalScreen[]> = {
+  marker: [
+    {
+      src: '/projects/marker/choose-emotion.png', width: 420, height: 259,
+      ko: '기록할 장소의 감정을 고르는 첫 단계. 주소는 로컬 테스트용 예시입니다.',
+      en: 'The first step asks how the place made you feel. The address is local test data.',
+    },
+    {
+      src: '/projects/marker/write-memory.png', width: 420, height: 609,
+      ko: '고른 감정을 표시한 채 제목·이야기·사진을 추가하는 기록 폼. 로컬 앱에 예시 내용을 입력했습니다.',
+      en: 'The record form keeps the selected emotion visible while you add a title, story, and photo. The local app contains sample text.',
+    },
+  ],
+  homepage: [
+    {
+      src: '/projects/homepage/recruit-application.png', width: 1200, height: 780,
+      ko: '기존 홈페이지 개편 버전을 로컬에서 실행한 채용 지원서. 이메일 인증 코드와 이력서 PDF를 같은 폼에서 입력합니다.',
+      en: 'The original redesign’s application form running locally. Applicants enter an email verification code and attach a résumé PDF in the same form.',
+    },
+  ],
+  jeomjuro: [
+    {
+      src: '/projects/jeomjuro/community-board.png', width: 1100, height: 690,
+      ko: '로컬 앱에 예시 글을 불러온 매장 운영 게시판. 최신 글과 인기 글을 한 화면에서 볼 수 있습니다.',
+      en: 'The store operations board with sample posts in the local app. Readers can browse recent posts and trending discussions.',
+    },
+  ],
+  boundra: [
+    {
+      src: '/projects/boundra/vite-diagnostic.png', width: 954, height: 748,
+      ko: '예제 프로젝트에서 BR-001을 발생시킨 Vite 화면. 위반 파일과 줄, import 대상과 수정 방법을 보여줍니다.',
+      en: 'The Vite overlay after a real BR-001 check on a sample project. It shows the file, line, disallowed import, and suggested fix.',
+    },
+  ],
+  echo: [
+    {
+      src: '/projects/echo/group-ranking.png', width: 420, height: 800,
+      ko: 'Expo 웹 빌드에 예시 그룹을 불러와 감지 횟수가 적은 순으로 바꾼 화면. 초대 코드와 금지어 목록도 보입니다.',
+      en: 'The Expo web build with sample group data, sorted by lowest detection count. The invite code and configured words are also visible.',
+    },
+  ],
+  kivra: [
+    {
+      src: '/projects/kivra/run-history.png', width: 1320, height: 960,
+      ko: '브라우저 미리보기에 예시 실행 기록을 불러온 Runs 화면. 실패한 테스트의 종료 코드, stderr와 오류 위치를 확인합니다.',
+      en: 'The browser preview’s Runs screen with sample history. The selected failed test shows its exit code, stderr, and error location.',
+    },
+  ],
+  juliya: [
+    {
+      src: '/projects/juliya/playground-ko.png', width: 1160, height: 672,
+      ko: '공개 플레이그라운드에서 너비를 312px로 조절한 결과. 같은 문장의 기본 CSS와 Juliya 줄바꿈을 비교합니다.',
+      en: 'The public playground at 312 px, comparing native CSS and Juliya line breaks for the same sentence.',
+      englishImage: { src: '/projects/juliya/playground-en.png', width: 1160, height: 673 },
+    },
+  ],
+  'oddmash-agents': [
+    {
+      src: '/projects/oddmash-agents/github-review.png', width: 786, height: 508,
+      ko: '공개 테스트 PR에서 Lead가 남긴 검토 의견과 GitHub의 스레드 해결 표시.',
+      en: 'Lead’s review comment and GitHub’s resolved thread label on a public test pull request.',
+    },
+  ],
   'design-system': [
     {
       src: '/projects/design-system/button-light-reference.png', width: 672, height: 128,
@@ -69,6 +131,14 @@ export function caseScreen(project: string, screen: string = 'primary'): Supplem
 }
 
 const englishPlacements: Record<string, [section: string, subsection: number | null, screen: string][]> = {
+  marker: [['decisions', 1, 'choose-emotion'], ['decisions', 1, 'write-memory']],
+  homepage: [['decisions', 0, 'recruit-application']],
+  jeomjuro: [['problem', null, 'community-board']],
+  boundra: [['decisions', 0, 'vite-diagnostic']],
+  echo: [['decisions', 2, 'group-ranking']],
+  kivra: [['outcome', null, 'run-history']],
+  juliya: [['portfolio-typography', null, 'playground-ko']],
+  'oddmash-agents': [['review-threads', null, 'github-review']],
   'interaction-inspector': [['problem', null, 'primary']],
   notiiv: [['decisions', 2, 'primary']],
   'design-system': [['outcome', 0, 'button-light-reference'], ['outcome', 0, 'button-dark-reference']],
