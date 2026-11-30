@@ -11,9 +11,10 @@ for (const { href } of references) {
   const previous = targets.get(number);
   targets.set(number, previous === undefined || previous === href ? href : null);
 }
-const parts = text.split(/(PR\s*#\d+)/g).map((value) => ({
+const source = references.find(({ href }) => href === 'https://github.com/qtaghdi/foloom');
+const parts = text.split(/(PR\s*#\d+|Foloom’s source)/g).map((value) => ({
   value,
-  href: targets.get(value.match(/^PR\s*#(\d+)$/)?.[1] ?? ''),
+  href: value === 'Foloom’s source' ? source?.href : targets.get(value.match(/^PR\s*#(\d+)$/)?.[1] ?? ''),
 }));
 ---
 {parts.map(({ value, href }) => href ? <a href={href} target="_blank" rel="noopener noreferrer">{value}</a> : value)}
