@@ -515,7 +515,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
         "id": "problem",
         "title": "Two editors still need one definition of saved state",
         "paragraphs": [
-          "I independently designed and implemented the product, XLSX adapter, transports, editor, and recovery model. The project is now called Foloom; XLSX remains a private local alpha and DOCX editing is experimental.",
+          "I independently designed and implemented the product, XLSX adapter, transports, editor, and recovery model. The project is now called Foloom; XLSX remains a local alpha and DOCX editing is experimental.",
           "If a person and an AI both read revision 12, accepting both writes without a revision boundary can lose the earlier change. A successful save followed by a lost response is different: automatically retrying a row insertion can duplicate it, and a higher server revision does not identify which request succeeded.",
           "A workbook is more than displayed cell values. A small edit must not silently discard formulas, validation, or charts. The UI engine cannot be assumed to own the original document state."
         ]
@@ -568,7 +568,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
         "id": "outcome",
         "title": "One editing path for changes, saving, and recovery",
         "paragraphs": [
-          "People and AI edit XLSX through the same authoritative state. Automated checks cover partial writes, stale revisions, persistence failures, and connection recovery. A recorded 400,000-cell workload provides a repeatable performance baseline. XLSX remains a private local alpha and DOCX editing is experimental; source and installation packages are not publicly distributed."
+          "People and AI edit XLSX through the same authoritative state. Automated checks cover partial writes, stale revisions, persistence failures, and connection recovery. A recorded 400,000-cell workload provides a repeatable performance baseline. Foloom’s source is available under Apache-2.0. XLSX is a local alpha, DOCX editing is experimental, and official binaries are pending."
         ],
         "notes": {
           "title": "Safety checks and benchmark conditions",
