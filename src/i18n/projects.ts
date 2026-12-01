@@ -28,13 +28,20 @@ export const projectKey = (slug: string) => slug.replace(/^\d+-/, '');
 
 export const projectEn: Record<string, ProjectTranslation> = {
   'oddmash-agents': {
-    category: 'Open Source · GitHub Automation',
+    category: 'Open Source · Developer Workflow',
     role: 'Design and development',
-    thesis: 'Review the current change and leave evidence contributors can act on in GitHub.',
-    responsibility: 'GitHub App and review workflow, CI decisions, review threads, and Oddmash Skills integration',
-    summary: 'I built a GitHub App that reviews Oddmash pull requests after required checks pass and leaves findings on the affected lines.',
-    focus: ['GitHub reviews', 'CI evidence', 'Review threads', 'Shared guidance'],
+    thesis: 'Manage reusable development guidance and GitHub review tools in one repository.',
+    responsibility: 'Skills catalog and installer, GitHub App and review workflow, and unified repository design',
+    summary: 'A developer workflow toolkit unifying the skills catalog and GitHub review agents.',
+    focus: ['Reusable skills', 'GitHub reviews', 'CI evidence', 'Shared guidance'],
     sections: [
+      {
+        id: 'unified-source',
+        title: 'Unify the Skills and Agents source',
+        paragraphs: [
+          'I built reusable guidance and an installer for design, development, and QA, then integrated them with the GitHub review toolkit in a single repository. The catalog and agents share source history and CI while retaining independent installation and release lifecycles. Source integration and CI are complete; production runtime migration remains separate.',
+        ],
+      },
       {
         id: 'contributor-workflow',
         title: 'What contributors see in a pull request',
