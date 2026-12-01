@@ -95,7 +95,7 @@ test('supplemental captures preserve source bytes and open at original size in b
 test('home shows small project icons in both work lists', async ({ page }) => {
   await page.goto('/');
   const icons = page.locator('#projects .project-icon:visible');
-  await expect(icons).toHaveCount(19);
+  await expect(icons).toHaveCount(17);
   await expect(icons.nth(0)).toHaveAttribute('src', '/projects/design-system/favicon.png');
   await expect(icons.nth(1)).toHaveAttribute('src', '/projects/notiiv/favicon.svg');
   for (const icon of await icons.all()) {
@@ -130,13 +130,15 @@ test('home uses project branding and Foloom uses its favicon beside the title in
     await expect(page.locator('.featured-project')).toHaveCount(4);
     const oddmash = page.locator('#oddmash');
     await expect(oddmash.getByRole('heading', { name: 'Oddmash', exact: true })).toBeVisible();
-    const agents = oddmash.getByRole('link', { name: /Oddmash Agents/ });
-    await expect(agents).toHaveAttribute('href', `${prefix}/projects/oddmash-agents`);
-    await expect(agents.locator('img')).toHaveAttribute('src', '/projects/oddmash/lead.svg');
-    const skills = oddmash.getByRole('link', { name: /Oddmash Skills/ });
-    await expect(skills).toHaveAttribute('href', 'https://github.com/Oddmash/oddmash-skills');
-    await expect(skills.locator('img')).toHaveAttribute('src', '/projects/oddmash/mark.png');
-    await expect(skills.locator('.usage')).toContainText(prefix ? 'visual media skill' : '시각 자료 스킬');
+    const ai = oddmash.getByRole('link', { name: /Oddmash AI/ });
+    await expect(ai).toHaveAttribute('href', `${prefix}/projects/oddmash-agents`);
+    await expect(ai.locator('img')).toHaveAttribute('src', '/projects/oddmash/mark.png');
+    await expect(oddmash.getByRole('link', { name: 'Oddmash', exact: true })).toHaveAttribute('href', 'https://oddmash.github.io/oddmash-website/');
+    await expect(oddmash.getByRole('link', { name: /Oddmash (Skills|Agents|Website)/ })).toHaveCount(0);
+    await ai.click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Oddmash AI');
+    await expect(page.locator('#trace a[href="https://github.com/Oddmash/oddmash-ai"]')).toBeVisible();
+    await page.goto(`${prefix}/`);
     const boundra = oddmash.locator(`a[href="${prefix}/projects/boundra"]`);
     await expect(boundra.locator('img')).toHaveAttribute('src', '/projects/boundra/icon.svg');
     await expect(page.locator('#more-work a[href$="/projects/boundra"], #more-work a[href$="/projects/juliya"], #more-work a[href$="/projects/interaction-inspector"]')).toHaveCount(0);
