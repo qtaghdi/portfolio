@@ -407,40 +407,6 @@ export const caseVisuals: Record<string, { ko: Visual; en: Visual }> = {
       "Integrations can evolve independently while preserving the record format"
     ]
   },
-  "homepage": {
-    "ko": [
-      "다국어와 화면 전환의 일관성",
-      "문제 상황",
-      [
-        "언어 변경",
-        "오류 화면에 한국어 잔존 가능",
-        "연도 전환 시 이전 모션 잔존"
-      ],
-      "정리한 경계",
-      [
-        "공통 오류와 콘텐츠의 언어 적용",
-        "연도별 표시 내용 정리",
-        "이전 GSAP 애니메이션 종료"
-      ],
-      "콘텐츠와 화면 전환의 상태를 함께 관리"
-    ],
-    "en": [
-      "Localization and transition consistency",
-      "Problem scenario",
-      [
-        "Change language",
-        "Error screens may retain Korean copy",
-        "Old animation may outlive year change"
-      ],
-      "Aligned boundaries",
-      [
-        "Localize shared errors and content",
-        "Align year-specific displayed content",
-        "Stop previous GSAP animation"
-      ],
-      "Manage content and transition state together"
-    ]
-  },
   "marker": {
     "ko": [
       "좌표 선택을 장소 기록으로 연결",
@@ -543,38 +509,4 @@ export const caseVisuals: Record<string, { ko: Visual; en: Visual }> = {
       "Avoid divergence between microphone and on-screen state"
     ]
   },
-  "chorus": {
-    "ko": [
-      "음악을 공유 가능한 카드로 변환",
-      "입력과 재생",
-      [
-        "iTunes 곡 검색",
-        "앨범 이미지 · 메시지 지정",
-        "오디오 미리듣기"
-      ],
-      "렌더링과 내보내기",
-      [
-        "3D 바이닐 렌더링",
-        "주파수 기반 시각 효과",
-        "세로 이미지 저장"
-      ],
-      "실제 편집과 저장 이미지로 결과 확인"
-    ],
-    "en": [
-      "Transform music into a shareable card",
-      "Input and playback",
-      [
-        "Search iTunes tracks",
-        "Set artwork · message",
-        "Preview audio"
-      ],
-      "Rendering and export",
-      [
-        "Render 3D vinyl",
-        "Audio-frequency visual effects",
-        "Save portrait image"
-      ],
-      "Actual editing and saved-image captures show the result"
-    ]
-  }
 };

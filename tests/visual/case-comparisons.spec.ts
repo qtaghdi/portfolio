@@ -12,7 +12,6 @@ const scenes: Record<string, string[]> = {
   'apple-music-discord-presence': ['apple-music-discord-presence'],
   jeomjuro: ['jeomjuro'],
   kivra: ['kivra'],
-  homepage: ['homepage'],
   echo: ['echo'],
 };
 

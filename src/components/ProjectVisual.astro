@@ -401,17 +401,6 @@ const owkrRows = [
     </div>
   )}
 
-  {projectKey === 'homepage' && (
-    <div class="mock mock-homepage">
-      <img class="homepage-poster" src="https://bigtablet.com/images/banner-poster.webp" alt="" />
-      <div class="homepage-scene" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span class="target t1">＋ 01</span><span class="target t2">＋ 03</span><span class="target t3">＋ 07</span></div>
-      <div class="homepage-overlay"></div>
-      <header><strong>BIGTABLET</strong><nav><span>{ko ? '기술' : 'TECHNOLOGY'}</span><span>{ko ? '회사 소개' : 'ABOUT'}</span><span>{ko ? '소식' : 'NEWS'}</span></nav><div><small>KO <i></i> EN</small><button>{ko ? '데모 신청' : 'Request demo'}</button></div></header>
-      <main><small>{ko ? '영상을 이해하는 AI · VCM 원천기술' : 'VIDEO UNDERSTANDING AI · VCM'}</small><strong>{ko ? <>현장의 영상을,<br/>실시간으로 이해하는 AI</> : <>AI that understands<br/>video in real time</>}</strong><p>{ko ? '영상 데이터를 더 가볍게 전송하고, 필요한 장면을 즉시 분석합니다.' : 'Transmit video data efficiently and analyze important scenes as they happen.'}</p><div><button>{ko ? '데모 신청' : 'Request demo'}</button><button class="outline">{ko ? '기술 알아보기' : 'Learn more'}</button></div></main>
-      <footer><span><b>VCM</b> 8.0MB → 0.8MB</span><span><b>MPEG</b> {ko ? '표준 기여' : 'Contribution'}</span><span><b>{ko ? '등록특허' : 'Patents'}</b> 4</span><span><b>{ko ? '분석' : 'Analysis'}</b> {ko ? '2주 → 실시간' : '2 weeks → real time'}</span></footer>
-    </div>
-  )}
-
   {projectKey === 'echo' && (
     <div class="mock mock-echo">
       <section class="echo-phone"><header><span><i class="red"></i>{ko ? '연결 끊김' : 'Disconnected'}</span><span><i></i>{ko ? '대기 중' : 'Standby'}</span></header>
@@ -421,12 +410,6 @@ const owkrRows = [
     </div>
   )}
 
-  {projectKey === 'chorus' && (
-    <div class="mock mock-chorus">
-      <div class="aurora a"></div><div class="aurora b"></div>
-      <main class="chorus-search"><h2>CHORUS</h2><p>{ko ? '나만의 음악 취향 기록' : 'A record of your music taste'}</p><div><input value="" placeholder={ko ? '노래 제목이나 가수를 입력하세요' : 'Search songs or artists'} readonly /><button>{ko ? '검색' : 'Search'}</button></div><small>{ko ? '좋아하는 음악을 찾고, 나만의 레코드로 남겨보세요.' : 'Find music you love and turn it into your own record.'}</small></main>
-    </div>
-  )}
 </div>
 
 <style lang="scss">
@@ -984,37 +967,6 @@ const owkrRows = [
   .kivra-log pre { margin: 0 10px 10px; padding: 11px; overflow: hidden; border: 1px solid hsl(220 10% 18%); border-radius: 5px; background: hsl(220 14% 7%); color: #b5bac4; font: 500 6.5px/1.65 $font-mono; }
   .kivra-log pre em { color: #ef6666; font-style: normal; }
 
-  /* Bigtablet homepage, matched to the production video hero */
-  .mock-homepage { background: #061018; }
-  .homepage-poster, .homepage-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .homepage-poster { object-fit: cover; }
-  .homepage-scene { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); opacity: .72; }
-  .homepage-scene > i { border: 1px solid rgba(155,206,211,.14); background: linear-gradient(145deg, transparent 42%, rgba(109,140,147,.26) 43%, transparent 44%), radial-gradient(circle at 56% 45%, rgba(150,202,205,.18), transparent 31%); }
-  .homepage-scene > i:nth-child(2), .homepage-scene > i:nth-child(5) { background: linear-gradient(35deg, transparent 47%, rgba(104,134,139,.22) 48%, transparent 49%), radial-gradient(circle at 42% 52%, rgba(152,207,209,.16), transparent 28%); }
-  .homepage-scene .target { position: absolute; color: #82d3cf; font: 600 6px/1 $font-mono; letter-spacing: .08em; }
-  .homepage-scene .t1 { top: 28%; left: 56%; }
-  .homepage-scene .t2 { top: 62%; left: 73%; }
-  .homepage-scene .t3 { top: 44%; left: 88%; }
-  .homepage-overlay { background: linear-gradient(90deg, rgba(2,9,14,.9), rgba(2,9,14,.52) 62%, rgba(2,9,14,.74)); }
-  .mock-homepage > header, .mock-homepage > main, .mock-homepage > footer { position: relative; z-index: 1; }
-  .mock-homepage > header { height: 52px; display: flex; align-items: center; padding: 0 22px; border-bottom: 1px solid rgba(255,255,255,.15); }
-  .mock-homepage > header strong { font-size: 12px; letter-spacing: .11em; }
-  .mock-homepage > header nav { display: flex; gap: 19px; margin-left: auto; }
-  .mock-homepage > header nav span, .mock-homepage > header small { color: rgba(255,255,255,.82); font: 600 7px/1 $font-mono; }
-  .mock-homepage > header > div { display: flex; align-items: center; gap: 13px; margin-left: 26px; }
-  .mock-homepage > header small i { display: inline-block; width: 1px; height: 8px; margin: 0 5px; background: rgba(255,255,255,.35); vertical-align: middle; }
-  .mock-homepage > header button { padding: 7px 11px; border: 1px solid rgba(255,255,255,.65); background: transparent; color: white; font-size: 7px; }
-  .mock-homepage > main { display: flex; height: calc(100% - 94px); flex-direction: column; align-items: flex-start; justify-content: center; padding: 0 clamp(24px, 6vw, 70px); }
-  .mock-homepage > main > small { color: #8ad7d2; font: 600 7px/1 $font-mono; letter-spacing: .1em; }
-  .mock-homepage > main > strong { margin-top: 12px; font-size: clamp(28px, 4.6vw, 52px); line-height: 1.1; letter-spacing: -.06em; }
-  .mock-homepage > main > p { max-width: 440px; margin-top: 13px; color: rgba(255,255,255,.84); font-size: 9px; line-height: 1.55; }
-  .mock-homepage > main > div { display: flex; gap: 7px; margin-top: 16px; }
-  .mock-homepage > main button { padding: 8px 13px; border: 1px solid white; background: white; color: #071019; font-size: 7px; font-weight: 700; }
-  .mock-homepage > main button.outline { background: rgba(5,15,23,.45); color: white; }
-  .mock-homepage > footer { height: 42px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.15); background: rgba(3,11,17,.62); backdrop-filter: blur(8px); }
-  .mock-homepage > footer span { display: flex; align-items: center; justify-content: center; gap: 5px; border-right: 1px solid rgba(255,255,255,.11); color: rgba(255,255,255,.7); font-size: 6.5px; }
-  .mock-homepage > footer b { color: white; font-weight: 700; }
-
   /* Echo, matched to the Expo home screen and its power control */
   .mock-echo { display: grid; place-items: center; background: #020202; }
   .echo-phone { width: min(64%, 285px); height: 94%; display: grid; grid-template-rows: 40px 1fr 48px; overflow: hidden; border: 1px solid #242424; border-radius: 25px; background: #0a0a0a; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
@@ -1039,20 +991,6 @@ const owkrRows = [
   .echo-phone > footer span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #4a4a4a; font-size: 6px; }
   .echo-phone > footer span i { font-size: 11px; font-style: normal; }
   .echo-phone > footer span.active { color: #ff7f11; }
-
-  /* Chorus, matched to the actual search landing screen */
-  .mock-chorus { display: grid; place-items: center; background: #000; font-family: 'Outfit', 'Pretendard', sans-serif; }
-  .aurora { position: absolute; width: 320px; height: 320px; border-radius: 50%; filter: blur(90px); opacity: .3; }
-  .aurora.a { top: -180px; left: -100px; background: #22c55e; }
-  .aurora.b { right: -120px; bottom: -180px; background: #9333ea; }
-  .chorus-search { position: relative; z-index: 2; width: min(74%, 520px); display: flex; flex-direction: column; align-items: center; }
-  .chorus-search h2 { margin: 0; color: white; font-size: clamp(38px, 7vw, 72px); font-weight: 800; line-height: 1; letter-spacing: -.065em; }
-  .chorus-search > p { margin-top: 8px; color: rgba(255,255,255,.55); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
-  .chorus-search > div { position: relative; width: 100%; display: flex; align-items: center; margin-top: 30px; padding: 3px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; background: rgba(0,0,0,.3); box-shadow: 0 0 20px rgba(49,46,129,.35); backdrop-filter: blur(18px); }
-  .chorus-search input { min-width: 0; flex: 1; padding: 12px 14px; border: 0; outline: 0; background: transparent; color: white; font-size: 9px; }
-  .chorus-search input::placeholder { color: rgba(255,255,255,.36); }
-  .chorus-search button { flex: 0 0 auto; margin-right: 2px; padding: 8px 18px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; background: rgba(255,255,255,.1); color: white; font-size: 8px; font-weight: 700; }
-  .chorus-search > small { margin-top: 16px; color: rgba(255,255,255,.36); font-size: 7px; }
 
   @keyframes wave { to { height: calc(var(--bar-height) * .45); } }
   @media (prefers-reduced-motion: reduce) { .waveform i { animation: none; } }
@@ -1185,13 +1123,7 @@ const owkrRows = [
     .kivra-sidebar, .kivra-meta, .kivra-workspace > aside { display: none; }
     .kivra-project { grid-template-rows: 90px 1fr; }
     .kivra-workspace { grid-template-columns: 1fr; }
-    .mock-homepage > header nav { display: none; }
-    .mock-homepage > header > div small { display: none; }
-    .mock-homepage > footer { grid-template-columns: 1fr 1fr; }
-    .mock-homepage > footer span:nth-child(n+3) { display: none; }
     .echo-phone { width: min(86%, 285px); }
-    .chorus-search { width: 86%; }
-    .chorus-search > p { font-size: 8px; }
   }
 </style>
 

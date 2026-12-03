@@ -1,8 +1,16 @@
 export const originalScreens = [
   { key: 'interaction-inspector', route: '/projects/interaction-inspector', asset: '/projects/interaction-inspector/inspector-demo.png', width: 1280, height: 720, sha256: 'fa7001c832d95c164f6e5c2b059dd4c8c8a6ad8d4365d2272c05540190e6b5f6', source: 'Interaction Inspector README capture from Chromium' },
   { key: 'owkr', route: '/projects/owkr', asset: '/projects/owkr/team-result.png', width: 1600, height: 1000, sha256: '8132732f8c6a97b124ac752e674514ab7d739d1f874cb18ceab2bca9cca8e6a0', source: 'OWKR Match local app with ten demo participants' },
-  { key: 'chorus', route: '/projects/chorus', asset: '/projects/chorus/vinyl.png', width: 600, height: 1000, sha256: '9df0eb4447b357e245049f30fadac914eb76284714a853e5d5f296f2f34eda76', source: 'Chorus local repaired UI with real music metadata' },
-  { key: 'rust-with-typescript', route: '/projects/rust-with-typescript', asset: '/projects/rust-with-typescript/ownership.png', width: 1600, height: 1000, sha256: '5bff038dc19ab0d394b9b26e59ac15cd7f4c39326818995d7099f722b7516934', source: 'Rust with TypeScript public Korean chapter' },
+  {
+    key: 'rust-with-typescript', route: '/projects/rust-with-typescript',
+    asset: '/projects/rust-with-typescript/ownership.png', width: 1600, height: 1000,
+    sha256: 'ca7e7155cd8ffb052c2d9e9812babbc85bf77203573448e6bd94fce4181c4ccb',
+    source: 'Rust with TypeScript public chapter with verified output revealed',
+    english: {
+      asset: '/projects/rust-with-typescript/ownership-en.png',
+      sha256: 'e2459eb9dcca2f8c205ff747c206f962929cecf3be9cf085f93d651ea05439fe',
+    },
+  },
   {
     key: 'apple-music-discord-presence',
     route: '/projects/apple-music-discord-presence',
@@ -36,8 +44,12 @@ export const originalScreens = [
     asset: '/projects/document-workspace/editor.png',
     width: 1440,
     height: 900,
-    sha256: '286756ba5922e516590ab6dc12409be46c734e99a55698ab57eb24a1b668c32c',
-    source: 'document-workspace LibreOffice compatibility fixture',
+    sha256: '8949323305aaf97bad0453d50d5e25c677fb8bc1b83b86c13216d3adadcb66f4',
+    source: 'Foloom 977728de with a synthetic studio budget XLSX workbook',
+    english: {
+      asset: '/projects/document-workspace/editor-en.png',
+      sha256: '71bac3934968dfb08858ca31108e36e09029495f641ba578e798547363d4f4bf',
+    },
   },
 ] as const;
 
@@ -46,7 +58,6 @@ export const supplementalReferences = [
   { key: 'marker', asset: '/projects/marker/write-memory.png', width: 420, height: 609, sha256: 'd4f209246f965b97c13455098121b2c472dd0ec0c9c43cdbf9cead4d9eaf54f9' },
   { key: 'marker', asset: '/projects/marker/map-all.png', width: 600, height: 860, sha256: '818d11a863b677d9796899e567ceab6d93beb009663882310f208f1991e0cae7' },
   { key: 'marker', asset: '/projects/marker/map-excitement.png', width: 600, height: 860, sha256: '85a8ec64d3aa726ef5d351b6054927956ef5b6fbcdcfd598f0206890fa8c9628' },
-  { key: 'homepage', asset: '/projects/homepage/recruit-application.png', width: 1200, height: 780, sha256: 'a6d8758537a4234abc42876e0461e5bdd48079b140df6a4d3572bcbab1a9cc49' },
   { key: 'jeomjuro', asset: '/projects/jeomjuro/community-board.png', width: 1100, height: 690, sha256: '3c66f4cca17e80e70bfd1faab00bed266341f1f58a18a52f8cca93d2823b3c87' },
   { key: 'boundra', asset: '/projects/boundra/vite-diagnostic.png', width: 954, height: 748, sha256: '54f573b1a531ad2076b7e19e6f2bce2fbfbd4a8c195cba289e20a7054fe20129' },
   { key: 'echo', asset: '/projects/echo/group-ranking.png', width: 420, height: 800, sha256: '0c0adde07562a1faba6667b953682c89789ab432c81e9c021665f089d737963d' },
@@ -57,7 +68,6 @@ export const supplementalReferences = [
   { key: 'design-system', asset: '/projects/design-system/button-light-reference.png', width: 672, height: 128, sha256: '59c2a8b3beea78ff0baf0c0d4ac822707782e2051127acdf592bb7a80f89d4ef' },
   { key: 'design-system', asset: '/projects/design-system/button-dark-reference.png', width: 672, height: 128, sha256: '4df67fdbdcb3768b39e3aa56af0b95e3f50eddcf3c4eb4007738306301188744' },
   { key: 'owkr', asset: '/projects/owkr/operations-guide.png', width: 1600, height: 1000, sha256: '0ff875ed0451ff8b5a2eb2f6693920c4e1c0b2a50ab03e1602db42c5ec0aba46' },
-  { key: 'chorus', asset: '/projects/chorus/search.png', width: 1600, height: 1000, sha256: '717e1870ba8960b7dfef023106fc2fc811599758541cbbc7a94fa265c3514f92' },
-  { key: 'rust-with-typescript', asset: '/projects/rust-with-typescript/home.png', width: 1600, height: 1000, sha256: '30cedd4eb39cbb8ef8d2c2e08c1d7f7c61fc4f629c9b4b0da3516a76a856942e' },
-  { key: 'chorus', asset: '/projects/chorus/export.png', width: 350, height: 622, sha256: '46384e01f9b565b6a8e45d8704c2580774fd3debcbdd7318689bf8869daa0b7a' },
+  { key: 'rust-with-typescript', asset: '/projects/rust-with-typescript/home.png', width: 1600, height: 1000, sha256: '768d2105ca9e5b964f52695b33c9838ed2e32f0f565a09ea9d1580d3f73cd7f0', locale: 'ko' },
+  { key: 'rust-with-typescript', asset: '/projects/rust-with-typescript/home-en.png', width: 1600, height: 1000, sha256: '32675c4e6b84fbdbe270cd5bea3ab423d95fddcee7cc55d1697f33683472131c', locale: 'en' },
 ] as const;
