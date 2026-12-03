@@ -39,7 +39,7 @@ const chapters = locale === 'ko'
       {!primaryScreens[key] && projectIcons[key] && <img class="case-logo" src={projectIcons[key]} width="48" height="48" alt="" decoding="async" />}
       {data.thesis && <p class="thesis" data-kowrap={locale === 'ko' ? '' : undefined}>{data.thesis}</p>}
       <dl class="project-meta">
-        <div><dt>{locale === 'ko' ? '구분' : 'Context'}</dt><dd>{groupLabels[project.data.group]}</dd></div>
+        <div><dt>{locale === 'ko' ? '구분' : 'Context'}</dt><dd>{data.category.startsWith('Hackathon') && data.badge ? data.badge : groupLabels[project.data.group]}</dd></div>
         <div><dt>{locale === 'ko' ? '담당' : 'Scope'}</dt><dd>{data.responsibility ?? data.role}</dd></div>
         <div><dt>{dictionary.stack}</dt><dd>{data.tech.join(', ')}</dd></div>
       </dl>

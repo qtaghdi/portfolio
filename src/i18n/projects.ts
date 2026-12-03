@@ -97,6 +97,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
         title: 'Four language profiles and compatibility with Kowrap',
         paragraphs: [
           'Juliya added separate line-breaking rules for Korean, English, Japanese, and Simplified Chinese. The core, DOM, and framework APIs accept a locale. The existing exports and default Korean behavior remain available to Kowrap users.',
+          'Version 0.7.0 refines where Korean auxiliary verbs and number-unit pairs can break. English, Japanese, and Simplified Chinese now score candidate breaks separately. I compared results on held-out samples and checked rendering in Chromium. Independent linguistic review remains open.',
         ],
       },
       {
@@ -496,17 +497,17 @@ export const projectEn: Record<string, ProjectTranslation> = {
   },
   'document-workspace': {
     "category": "Personal · MCP · Document Tool",
-    "badge": "Local XLSX Alpha",
+    "badge": "Open Source · Local Alpha",
     "role": "Creator",
     "thesis": "Preserve the first saved edit when a person and AI change the same workbook.",
-    "responsibility": "Product design, Go XLSX and DOCX adapters, MCP transport, web editor, revision, history, persistence, and verification",
+    "responsibility": "Product design, Go document format adapters, MCP transport, web editor, revision, history, persistence, and verification",
     "focus": [
       "Human-AI collaboration",
       "Revision conflicts",
       "XLSX fidelity",
       "Recovery"
     ],
-    "summary": "Built a local MCP workspace for human and AI document editing, with XLSX conflict and history management and experimental DOCX editing.",
+    "summary": "I built a local workspace for editing DOCX, XLSX, and PPTX. AI agents connect through MCP. When human and AI edits to an XLSX file conflict, the first saved change is preserved.",
     "evidence": [
       {
         "val": "Document collaboration",
@@ -522,7 +523,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
         "id": "problem",
         "title": "Two editors still need one definition of saved state",
         "paragraphs": [
-          "I independently designed and implemented the product, XLSX adapter, transports, editor, and recovery model. The project is now called Foloom; XLSX remains a private local alpha and DOCX editing is experimental.",
+          "Foloom began as a local workspace for people and AI to edit the same XLSX file. I designed and built the Go document adapters, MCP integration, browser editor, and save recovery. The workspace now opens DOCX, XLSX, and PPTX in tabs and saves or downloads them in their original formats.",
           "If a person and an AI both read revision 12, accepting both writes without a revision boundary can lose the earlier change. A successful save followed by a lost response is different: automatically retrying a row insertion can duplicate it, and a higher server revision does not identify which request succeeded.",
           "A workbook is more than displayed cell values. A small edit must not silently discard formulas, validation, or charts. The UI engine cannot be assumed to own the original document state."
         ]
@@ -563,10 +564,10 @@ export const projectEn: Record<string, ProjectTranslation> = {
             ]
           },
           {
-            "title": "Bound reads and defer unproven abstractions",
+            "title": "Read large workbooks in ranges and keep format rules separate",
             "paragraphs": [
               "The browser loads viewport ranges incrementally; MCP reads metadata and needed ranges. Browser and MCP credentials are separate, with a single-use fallback URL expiring after two minutes.",
-              "Format rules remain in the XLSX adapter. Formulas are stored but not calculated by the server, and browser previews are distinguished from source cached results. A separate experimental DOCX adapter was later added for document creation and text editing in body paragraphs and simple tables. Unsupported structures are protected and preservation is tested; full Word compatibility has not been verified."
+              "Each format has its own adapter for editing and saving. XLSX formulas are stored in the file, separate from results computed for the browser preview. DOCX supports edits to body text, tables, and basic formatting. PPTX supports edits to slides, layouts, and speaker notes within its supported range. Edits that cannot safely preserve the original structure are rejected before saving."
             ]
           }
         ]
@@ -575,7 +576,9 @@ export const projectEn: Record<string, ProjectTranslation> = {
         "id": "outcome",
         "title": "One editing path for changes, saving, and recovery",
         "paragraphs": [
-          "People and AI edit XLSX through the same authoritative state. Automated checks cover partial writes, stale revisions, persistence failures, and connection recovery. A recorded 400,000-cell workload provides a repeatable performance baseline. XLSX remains a private local alpha and DOCX editing is experimental; source and installation packages are not publicly distributed."
+          "People and AI edit XLSX through the same authoritative state. Automated checks cover partial writes, stale revisions, persistence failures, and connection recovery. A recorded 400,000-cell workload provides a repeatable performance baseline.",
+          "Resaving and reopening representative files was verified in LibreOffice Writer, Calc, and Impress. Direct editing and resaving in Microsoft Word, Excel, and PowerPoint is tracked separately.",
+          "The source is public under Apache-2.0. The executable is a local alpha built from source."
         ],
         "notes": {
           "title": "Safety checks and benchmark conditions",
@@ -664,7 +667,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
         "paragraphs": [
           "Boundra brings declared architecture rules, static analysis, runtime contracts, and Vite feedback into one npm tool. Developers can locate boundary violations while working and follow actionable diagnostics.",
           "The website starts with a code example that takes readers from installation to a first check. It makes the repository documentation browsable and adds examples for framework integration and CI setup.",
-          "Version 0.8.1 centralized the diagnostics overlay’s colors, typography, and spacing. The release checks compared the existing visual styles and dismissal behavior in Chromium, Firefox, and WebKit."
+          "Version 0.13.0 previews missing dependency declarations without changing files. Developers can explicitly apply the reviewed plan across packages. Before writing, the CLI rechecks the dependency graph. If a write fails partway through, it restores earlier changes only where the contents and access controls still match."
         ],
         "notes": {
           "title": "Benchmark conditions and recorded results",
@@ -870,7 +873,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
   },
   marker: {
     "category": "Hackathon · Grand Prize",
-    "badge": "12th Highthon Grand Prize",
+    "badge": "11th Highthon Grand Prize",
     "role": "Frontend Engineer",
     "thesis": "Recording places through emotions and stories",
     "responsibility": "Map UI, place recording, emotion filters, mobile sheets, and API specification",
@@ -880,7 +883,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
       "Location UX",
       "API design"
     ],
-    "summary": "A collaborative map app for recording and exploring emotions attached to places, awarded the 12th Highthon Grand Prize.",
+    "summary": "A collaborative map app for recording and exploring emotions attached to places, awarded the 11th Highthon Grand Prize.",
     "evidence": [
       {
         "val": "Emotion map",
@@ -929,7 +932,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
       },
       {
         "id": "outcome",
-        "title": "Grand Prize at the 12th Highthon",
+        "title": "Grand Prize at the 11th Highthon",
         "paragraphs": [
           "Marker connected map selection, emotional recording, image upload, filtering, likes, and sheet interactions in one web app and received the event Grand Prize.",
           "The main design work was turning a selected location into a clear recording or exploration flow, supported by an explicit API contract."
@@ -938,78 +941,58 @@ export const projectEn: Record<string, ProjectTranslation> = {
     ]
   },
   'rust-with-typescript': {
-    "category": "Personal · Open Source",
-    "badge": "Live",
-    "role": "Creator",
-    "thesis": "Explaining Rust through concepts TypeScript developers already know",
-    "responsibility": "Fourteen-chapter curriculum, bilingual content, example validation, browser runner, and deployment",
-    "focus": [
-      "Developer education",
-      "Rust",
-      "Bilingual docs",
-      "Browser runner"
+    category: 'Personal · Learning Guide',
+    badge: 'Live',
+    role: 'Creator',
+    thesis: 'Start with familiar TypeScript, then predict and verify how Rust behaves.',
+    responsibility: 'Bilingual curriculum, example verification, search and navigation, and cheat sheet',
+    focus: ['Developer education', 'Bilingual docs', 'Verified Rust examples', 'Search and navigation'],
+    summary: 'A bilingual, 14-chapter Rust guide for TypeScript developers with code comparisons, diagrams, practice exercises, and build-verified output.',
+    evidence: [
+      { val: '14 chapters in each language', label: 'Learn through paired examples, diagrams, and exercises' },
+      { val: 'Build-verified examples', label: 'Predict the output, then reveal the result produced by Rust' },
+      { val: 'Quick reference', label: 'Bilingual search, a glossary, and printable cheat sheets' },
     ],
-    "summary": "A deployed bilingual Rust guide with 14 chapters, paired TypeScript examples, and a browser runner restricted to documented code.",
-    "evidence": [
+    sections: [
       {
-        "val": "Learning guide",
-        "label": "Learn concepts by comparing TypeScript and Rust examples side by side"
+        id: 'problem',
+        title: 'A Rust guide for TypeScript developers',
+        paragraphs: [
+          'Coming from TypeScript, I found it harder to understand when a value moves and who can borrow it than to learn new syntax. I built a bilingual guide that puts both languages side by side to explain how they express the same problem.',
+        ],
       },
       {
-        "val": "Runnable examples",
-        "label": "Run documented Rust examples and inspect output and compiler errors"
-      }
+        id: 'decisions',
+        title: 'Read the code, predict the result, and check it',
+        paragraphs: [],
+        subsections: [
+          {
+            title: 'Compare and practice in every chapter',
+            paragraphs: [
+              'I revisited all 14 chapters in Korean and English, from how Rust works to ownership, pattern matching, traits, concurrency, and testing. Diagrams illustrate behavior such as ownership transfer and lazy evaluation. Each chapter includes an exercise with guidance readers can reveal after trying it themselves.',
+            ],
+          },
+          {
+            title: 'Verify example outputs during the build',
+            paragraphs: [
+              'The documentation build compiles and runs examples with Rust. Readers can predict what will happen, then reveal the verified output on the page. In the ownership chapter, the output shows why a borrowed value remains available to its original owner and what changes when ownership moves.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'outcome',
+        title: 'Find a concept again when you need it',
+        paragraphs: [
+          'I adapted Yeobaek’s search for both languages. A query such as Option<T> prioritizes headings that explain the concept. The sidebar retains its state across chapter changes, and the table of contents follows the current section.',
+          'The cheat sheet collects 25 paired TypeScript and Rust examples, with a three-page printable PDF and a separate glossary for quick reference.',
+        ],
+        links: [
+          { label: 'Rust cheat sheet and printable PDF', href: 'https://rust-with-typescript.qtaghdi.workers.dev/cheat-sheet/' },
+          { label: 'Glossary', href: 'https://rust-with-typescript.qtaghdi.workers.dev/glossary/' },
+        ],
+      },
     ],
-    "sections": [
-      {
-        "id": "problem",
-        "title": "New syntax is only part of learning Rust",
-        "paragraphs": [
-          "TypeScript developers need a bridge from familiar concepts to ownership, borrowing, and lifetimes. I built a learning environment that pairs examples and displays compiler feedback beside the explanation.",
-          "Running examples also turns a documentation site into an entry point to an execution service. The learning flow and the boundary on accepted requests needed to be designed together."
-        ]
-      },
-      {
-        "id": "decisions",
-        "title": "Connect the curriculum, execution boundary, and deployment",
-        "paragraphs": [],
-        "subsections": [
-          {
-            "title": "Fourteen chapters built around familiar concepts",
-            "paragraphs": [
-              "Astro and Starlight provide Korean and English content. Paired examples cover ownership, borrowing, enums, pattern matching, traits, error handling, and concurrency, explaining how the two type systems express the same problem."
-            ]
-          },
-          {
-            "title": "Separate the document from the Rust process",
-            "paragraphs": [
-              "The site and execution API run on Cloudflare Workers and forward accepted examples to a separate Rust/Axum service. Code blocks display stdout, stderr, exit code, and duration, keeping compiler errors within the learning flow."
-            ]
-          },
-          {
-            "title": "Accept examples included in the documentation",
-            "paragraphs": [
-              "A build step generates a SHA-256 allowlist of runnable snippets. The API normalizes requests and rejects undocumented code before forwarding it, matching a product built for running examples rather than accepting arbitrary input.",
-              "The execution service limits concurrent compilations and per-IP requests, uses separate compile and run timeouts and per-run temporary directories, and truncates returned output."
-            ]
-          },
-          {
-            "title": "Verify and publish the two parts",
-            "paragraphs": [
-              "CI checks the Astro site and the Rust service separately through type checks, builds, clippy, and tests. Main-branch changes deploy to Workers before a version tag and GitHub Release are generated."
-            ]
-          }
-        ]
-      },
-      {
-        "id": "outcome",
-        "title": "A published curriculum with an integrated execution flow",
-        "paragraphs": [
-          "The project provides 14 chapters in Korean and English and an implemented in-document Rust execution flow. The Workers site, source, deployment workflow, and release history are publicly accessible.",
-          "The work extends from technical writing to build-time example validation, API and execution-service separation, feedback display, and release automation."
-        ]
-      }
-    ]
   },
   kivra: {
     "category": "Team Developer Tool · Local Desktop App",
@@ -1077,83 +1060,9 @@ export const projectEn: Record<string, ProjectTranslation> = {
       }
     ]
   },
-  homepage: {
-    evidence: [{ val: 'Company website', label: 'Introduces company technology and products and directs visitors to inquiries' }],
-    "title": "Bigtablet Homepage Renewal",
-    "category": "Company · Public Website",
-    "role": "Frontend Engineer",
-    "thesis": "Connect company information, content, and recruitment applications",
-    "responsibility": "Company, content, and recruitment interfaces, application validation, email verification, uploads, localization, motion, and SEO",
-    "focus": [
-      "Rendering boundaries",
-      "i18n",
-      "Motion lifecycle",
-      "SEO"
-    ],
-    "summary": "Developed the company website frontend across company and product content, blog and news pages, and recruitment applications, including email verification, uploads, localization, and responsive interaction.",
-    "sections": [
-      {
-        "id": "problem",
-        "title": "Localization and interaction extend beyond the main content",
-        "paragraphs": [
-          "I developed the frontend for company and product information, history, team details, blog and news pages, and recruitment listings and applications, then improved localization, responsive behavior, and public delivery.",
-          "Error screens could retain Korean copy or display mismatched history content. Rapid year changes could also leave an earlier GSAP animation running against the new screen."
-        ]
-      },
-      {
-        "id": "decisions",
-        "title": "Connect content, applications, rendering, and interaction",
-        "paragraphs": [],
-        "subsections": [
-          {
-            title: 'Connect content pages and recruitment applications',
-            paragraphs: [
-              'I built blog and news lists and details with create, edit, and delete flows, alongside company, history, team, and recruitment pages. Shared empty states, list layouts, loading states, and error boundaries reduced repeated page handling.',
-              'The application flow combines React Hook Form and Zod validation, conditional education fields, email-verification checks before submission, and shared upload type and size checks. A date-order bug came from converting YYYY-MM input to a number; I replaced it with comparison of matching formatted strings and added regression cases using the actual input format. The talent form also received a Zod resolver so validation runs on submission.',
-            ],
-          },
-          {
-            "title": "Keep static composition on the server",
-            "paragraphs": [
-              "I removed the unnecessary client declaration from the main page’s static widget composition. The about page reads localized messages in a server component and validates the history structure with Zod instead of relying on a type assertion."
-            ]
-          },
-          {
-            "title": "Translate failure and return paths",
-            "paragraphs": [
-              "The next-intl messages cover errors, retries, and back-to-list actions across recruitment, blog, about, root error, and 404 pages. I also corrected multiline message rendering and news-image alternative text."
-            ]
-          },
-          {
-            "title": "Clean up the animations an effect creates",
-            "paragraphs": [
-              "History animations run inside a gsap.context scoped to the content element and revert on cleanup. This cleans up the created tweens as well as the animation frame when the year changes or the screen unmounts.",
-              "A reduced-motion hook is applied to scroll effects and the banner so interaction respects the user’s system preference."
-            ]
-          },
-          {
-            "title": "Maintain delivery and add page checks",
-            "paragraphs": [
-              "I maintained metadata, sitemap and robots output, asset paths, localized links, and responsive behavior alongside build checks and deployment-branch changes.",
-              "Playwright checks cover main, about, blog and news, recruitment, policies, and language switching. The axe suite targets the main, about, privacy, and terms pages without API dependencies. Critical violations fail the check; serious violations are warnings. This does not establish accessibility compliance across the entire site."
-            ]
-          }
-        ]
-      },
-      {
-        "id": "outcome",
-        "title": "Concrete changes to rendering, language, and motion",
-        "paragraphs": [
-          "Static page composition moved to server rendering while interactive areas retained client behavior. Localization now includes error, retry, and return actions.",
-          "History animations clean up on transitions and support reduced-motion preferences. Public commits show the authored changes to these rendering and interaction boundaries.",
-          "This case covers the website before Jiho Moon’s first main-page redesign on June 29, 2026. It includes company, content, and recruitment frontend development and maintenance. The main design adopted from June 30 belongs to the subsequent work and is outside this case’s visual results."
-        ]
-      }
-    ]
-  },
   echo: {
     "category": "Hackathon · Excellence Prize",
-    "badge": "11th Highthon Excellence Prize",
+    "badge": "10th Highthon Excellence Prize",
     "role": "Frontend Engineer",
     "thesis": "Connecting voice detection feedback with a clear recording lifecycle",
     "responsibility": "Expo interfaces, WebSocket state, audio lifecycle, group flows, and statistics UI",
@@ -1163,7 +1072,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
       "Audio lifecycle",
       "Data visualization"
     ],
-    "summary": "An Expo hackathon app connecting voice-detection feedback, group management, and statistics interfaces, awarded the 11th Highthon Excellence Prize.",
+    "summary": "An Expo hackathon app connecting voice-detection feedback, group management, and statistics interfaces, awarded the 10th Highthon Excellence Prize.",
     "evidence": [
       {
         "val": "Voice feedback",
@@ -1215,76 +1124,8 @@ export const projectEn: Record<string, ProjectTranslation> = {
         "id": "outcome",
         "title": "A complete hackathon presentation across the main screens",
         "paragraphs": [
-          "The app connected detection feedback, recording and connection state, group operations, and statistics interfaces and received the 11th Highthon Excellence Prize.",
+          "The app connected detection feedback, recording and connection state, group operations, and statistics interfaces and received the 10th Highthon Excellence Prize.",
           "The project combined fast interface delivery with explicit permission, connection, and audio cleanup sequencing."
-        ]
-      }
-    ]
-  },
-  chorus: {
-    "category": "Personal · Creative Tool",
-    "role": "Creator",
-    "thesis": "Giving shared music a sense of material and motion",
-    "responsibility": "Music search, Web Audio behavior, 3D rendering, mobile composition, and image export",
-    "focus": [
-      "Svelte 5",
-      "Threlte",
-      "Three.js",
-      "Image export"
-    ],
-    "summary": "A deployed music-card maker connecting iTunes search, audio preview, reactive 3D vinyl, and vertical image export.",
-    "evidence": [
-      {
-        "val": "Music cards",
-        "label": "Choose a track and add a message to create a 3D vinyl card"
-      },
-      {
-        "val": "Sharing",
-        "label": "Save the finished card as a portrait image or share its link"
-      }
-    ],
-    "sections": [
-      {
-        "id": "problem",
-        "title": "A visual card still needs to work on a phone",
-        "paragraphs": [
-          "I wanted to turn a song, album cover, and short message into a vertical sharing card. Search, audio preview, 3D rendering, and saving needed to form one mobile flow.",
-          "This required handling browser audio policies, capturing WebGL content, and adapting image saving to different devices."
-        ]
-      },
-      {
-        "id": "decisions",
-        "title": "Connect rendering to playback and export behavior",
-        "paragraphs": [],
-        "subsections": [
-          {
-            "title": "Search and card state",
-            "paragraphs": [
-              "SvelteKit and Svelte 5 Runes connect iTunes search and track selection to the studio. The cover, title, artist, and custom message are reflected in one composition."
-            ]
-          },
-          {
-            "title": "Audio-driven material and motion",
-            "paragraphs": [
-              "Threlte and Three.js render a reflective vinyl record. Web Audio frequency data drives a bass-responsive visualizer, while playback controls rotation and visual state.",
-              "Audio context creation, resume, and playback begin from a user gesture for mobile browsers. Leaving the screen pauses audio, closes the context, and cancels the animation frame."
-            ]
-          },
-          {
-            "title": "Capture WebGL and text together",
-            "paragraphs": [
-              "The WebGL renderer preserves its drawing buffer and html-to-image captures the canvas with the surrounding card. A saving guard prevents duplicate requests and a brief render delay precedes capture.",
-              "Desktop export triggers a download; mobile export opens the image for saving. Link sharing prefers the Web Share API and falls back to copying the URL."
-            ]
-          }
-        ]
-      },
-      {
-        "id": "outcome",
-        "title": "From a selected track to a shareable card",
-        "paragraphs": [
-          "Chorus connects music search, audio preview, reactive 3D rendering, message editing, and vertical PNG export in one creation flow.",
-          "The implementation connects track selection, playback, message editing, and image saving while accounting for browser differences."
         ]
       }
     ]

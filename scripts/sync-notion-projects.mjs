@@ -3,6 +3,14 @@ import path from 'node:path';
 
 const projectDir = path.resolve(process.cwd(), 'src/content/projects');
 
+const excludedPortfolioProjects = new Set([
+  '홈페이지',
+  '빗태블릿 홈페이지',
+  'Bigtablet Homepage',
+  'Chorus',
+  '코러스',
+].map(simplifyName));
+
 const knownProjectMeta = [
   {
     aliases: ['notiiv', '노티브', 'insight', '인사이트', 'bigtablet insight 플랫폼'],
@@ -23,15 +31,6 @@ const knownProjectMeta = [
     order: 2,
   },
   {
-    aliases: ['bigtablet 공식 홈페이지', '홈페이지', '공식 홈페이지', '공식 홈페이지 리뉴얼'],
-    fileName: '03-homepage.mdx',
-    title: 'Bigtablet Homepage Renewal',
-    titleKo: '공식 홈페이지 리뉴얼',
-    category: 'Company',
-    accentColor: 'teal',
-    order: 3,
-  },
-  {
     aliases: ['점주로', 'jeomjuro', 'winwin', 'winwin front', 'winwin frontend'],
     fileName: '04-jeomjuro.mdx',
     title: 'Jeomjuro',
@@ -46,7 +45,7 @@ const knownProjectMeta = [
     title: 'Marker',
     titleKo: 'Marker',
     category: 'Hackathon · Grand Prize',
-    badge: '하이톤 12회 대상',
+    badge: '제11회 하이톤 대상',
     accentColor: 'rose',
     order: 5,
   },
@@ -56,28 +55,19 @@ const knownProjectMeta = [
     title: 'Echo',
     titleKo: 'Echo',
     category: 'Hackathon · Excellence Prize',
-    badge: '하이톤 11회 우수상',
+    badge: '제10회 하이톤 우수상',
     accentColor: 'amber',
     order: 6,
   },
   {
     aliases: ['rust-with-typescript', 'rust with typescript', 'rust typescript'],
     fileName: '07-rust-with-typescript.mdx',
-    title: 'rust-with-typescript',
-    titleKo: 'rust-with-typescript',
-    category: 'Personal · Open Source',
+    title: 'Rust with TypeScript',
+    titleKo: 'Rust with TypeScript',
+    category: 'Personal · Learning Guide',
     badge: 'Live',
     accentColor: 'amber',
     order: 7,
-  },
-  {
-    aliases: ['chorus', '코러스'],
-    fileName: '08-chorus.mdx',
-    title: 'Chorus',
-    titleKo: '코러스',
-    category: 'Side Project',
-    accentColor: 'sky',
-    order: 8,
   },
 ];
 
@@ -423,6 +413,11 @@ async function main() {
   }
 
   for (const notionProject of notionProjects) {
+    if (excludedPortfolioProjects.has(simplifyName(notionProject.title))) {
+      skipped += 1;
+      continue;
+    }
+
     const target = findLocalProject(localProjects, notionProject.title);
     const getSection = parseSections(notionProject.markdown);
     const basic = parseBasicInfo(getSection('기본 정보'));

@@ -10,7 +10,6 @@ const dictionary = copy[locale].selected;
 const groupLabels = ko ? { company: '회사 프로젝트', team: '협업 프로젝트', personal: '개인 프로젝트' } : { company: 'Company project', team: 'Team project', personal: 'Personal project' };
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const localized = (project: CollectionEntry<'projects'>) => locale === 'ko' ? project.data : { ...project.data, ...projectEn[projectKey(project.slug)] };
-const archivedKeys = new Set(['echo', 'chorus']);
 const oddmashKeys = new Set(['oddmash-agents', 'boundra', 'juliya', 'interaction-inspector']);
 const otherProjects = projects.filter((project) => !project.data.featured && !oddmashKeys.has(projectKey(project.slug)));
 const moreNotes: Record<string, string> = ko ? {
@@ -21,11 +20,9 @@ const moreNotes: Record<string, string> = ko ? {
   owkr: '명단 공동 편집과 시험·모집을 연결한 커뮤니티 도구',
   jeomjuro: '점주 커뮤니티의 알림·글쓰기·관리자 도구',
   marker: '감정과 장소를 기록하는 지도 서비스',
-  'rust-with-typescript': '14개 챕터와 예제 실행을 제공하는 Rust 학습 가이드',
+  'rust-with-typescript': '코드 비교와 검증된 예제로 배우는 한영 Rust 가이드',
   kivra: '터미널·IDE 실행 기록을 모으는 로컬 데스크톱 도구',
-  homepage: '회사 홈페이지의 다국어·반응형 화면 개선',
   echo: '실시간 음성 감지와 그룹 통계 앱',
-  chorus: '음악과 메시지를 3D 바이닐 카드로 만드는 웹앱',
   'apple-music-discord-presence': 'Apple Music·Discord 연결과 복구를 다루는 설치형 도구',
 } : {
   intranet: 'An internal mobile app for mail, messaging, and work',
@@ -35,11 +32,9 @@ const moreNotes: Record<string, string> = ko ? {
   owkr: 'Community tools for shared rosters, exams, and recruitment',
   jeomjuro: 'Notifications, writing, and moderation for a store-owner community',
   marker: 'A map for recording emotions and places',
-  'rust-with-typescript': 'A deployed 14-chapter Rust guide with runnable examples',
+  'rust-with-typescript': 'A bilingual Rust guide with paired code and verified outputs',
   kivra: 'A local desktop tool collecting terminal and IDE runs',
-  homepage: 'Bilingual and responsive company website improvements',
   echo: 'A real-time voice detection and group statistics app',
-  chorus: 'A web app turning music and messages into 3D vinyl cards',
   'apple-music-discord-presence': 'An installable Apple Music to Discord tool with connection recovery',
 };
 interface WorkRow {
@@ -59,31 +54,23 @@ const caseRow = (project: CollectionEntry<'projects'>): WorkRow => {
     href: projectPath(locale, project.slug),
     icon: projectIcons[key],
     summary: moreNotes[key] ?? data.summary,
-    type: oddmashKeys.has(key) ? (ko ? '작업 기록' : 'Case study') : groupLabels[project.data.group],
+    type: data.category.startsWith('Hackathon') && data.badge
+      ? data.badge
+      : oddmashKeys.has(key) ? (ko ? '작업 기록' : 'Case study') : groupLabels[project.data.group],
   };
 };
 const oddmashMark = '/projects/oddmash/mark.png';
-const oddmashResources: WorkRow[] = [
-  { title: 'Oddmash UI', href: 'https://oddmash.github.io/oddmash-ui/', icon: oddmashMark, summary: ko ? 'React 컴포넌트, 디자인 토큰과 예제' : 'React components, design tokens, and examples' },
-  { title: 'Oddmash Mobile', href: 'https://oddmash.github.io/oddmash-mobile/guide/', icon: oddmashMark, summary: ko ? '모바일 웹 제스처와 인터랙션의 사용 가이드' : 'A guide to mobile web gestures and interactions' },
-].map((resource) => ({ ...resource, type: ko ? '공개 자료' : 'Public resource' }));
 const workSections = [
   {
     id: 'oddmash',
     title: 'Oddmash',
     href: 'https://oddmash.github.io/oddmash-website/',
-    lists: [{
-      container: 'div',
-      rows: [...projects.filter((project) => oddmashKeys.has(projectKey(project.slug))).map(caseRow), ...oddmashResources],
-    }],
+    rows: projects.filter((project) => oddmashKeys.has(projectKey(project.slug))).map(caseRow),
   },
   {
     id: 'more-work',
     title: dictionary.moreTitle,
-    lists: [
-      { container: 'div', rows: otherProjects.filter((project) => !archivedKeys.has(projectKey(project.slug))).map(caseRow) },
-      { container: 'details', rows: otherProjects.filter((project) => archivedKeys.has(projectKey(project.slug))).map(caseRow) },
-    ],
+    rows: otherProjects.map(caseRow),
   },
 ] as const;
 const notes: Record<string, { summary: string; meta: string; role: string }> = {
@@ -103,7 +90,7 @@ const notes: Record<string, { summary: string; meta: string; role: string }> = {
     role: ko ? 'BFF 공통화, 운영 화면, 공유 흐름 개선' : 'Shared BFF, operator interfaces, and sharing flows',
   },
   'document-workspace': {
-    summary: ko ? '사람과 AI가 같은 XLSX를 편집하도록 만들고, 충돌하거나 저장에 실패해도 먼저 저장한 변경을 보존했습니다.' : 'Built shared XLSX editing for people and AI, preserving earlier saves when edits conflict or a save fails.',
+    summary: ko ? 'DOCX, XLSX, PPTX를 한곳에서 편집하는 로컬 작업대입니다. 사람과 AI의 XLSX 편집이 겹쳐도 먼저 저장한 변경을 지킵니다.' : 'A local workspace for DOCX, XLSX, and PPTX. It preserves the first saved change when human and AI edits to an XLSX file conflict.',
     meta: 'Go · TypeScript · MCP',
     role: ko ? '문서 세션, 변경 충돌, 저장과 복구' : 'Document sessions, revision conflicts, persistence, and recovery',
   },
@@ -140,25 +127,20 @@ const notes: Record<string, { summary: string; meta: string; role: string }> = {
     </div>
     {workSections.map((section) => (
       <section id={section.id} class="more-work" aria-labelledby={`${section.id}-title`}>
-        <h2 id={`${section.id}-title`}>{'href' in section ? <a class="section-site-link" href={section.href}>{section.title}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg></a> : section.title}</h2>
-        {section.lists.map(({ container: ListContainer, rows }) => (
-          <ListContainer>
-            {ListContainer === 'details' && <summary>{ko ? '이전 작업 더 보기' : 'Show earlier work'}</summary>}
-            <ol>{rows.map((row) => (
-              <li>
-                <a href={row.href}>
-                  <strong>{row.icon && <img class="project-icon" src={row.icon} width="24" height="24" alt="" decoding="async" loading="lazy" />}<span>{row.title}</span></strong>
-                  <span class="more-summary">
-                    <small class="work-type">{row.type}</small>
-                    <span class="more-description" data-kowrap={ko ? '' : undefined}>{row.summary}</span>
-                    {row.usage && <span class="more-description usage" data-kowrap={ko ? '' : undefined}>{row.usage}</span>}
-                  </span>
-                  <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5" /></svg>
-                </a>
-              </li>
-            ))}</ol>
-          </ListContainer>
-        ))}
+        <h2 id={`${section.id}-title`}>{'href' in section ? <a class="section-site-link" href={section.href}><img class="section-logo" src={oddmashMark} width="32" height="32" alt="" decoding="async" />{section.title}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg></a> : section.title}</h2>
+        <ol>{section.rows.map((row) => (
+          <li>
+            <a href={row.href}>
+              <strong>{row.icon && <img class="project-icon" src={row.icon} width="24" height="24" alt="" decoding="async" loading="lazy" />}<span>{row.title}</span></strong>
+              <span class="more-summary">
+                <small class="work-type">{row.type}</small>
+                <span class="more-description" data-kowrap={ko ? '' : undefined}>{row.summary}</span>
+                {row.usage && <span class="more-description usage" data-kowrap={ko ? '' : undefined}>{row.usage}</span>}
+              </span>
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5" /></svg>
+            </a>
+          </li>
+        ))}</ol>
       </section>
     ))}
   </div>
@@ -189,6 +171,7 @@ const notes: Record<string, { summary: string; meta: string; role: string }> = {
   svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; }
   .more-work { padding-top: 72px; }
   .section-site-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+  .section-logo { width: 32px; height: 32px; object-fit: contain; flex: 0 0 32px; }
   .section-site-link:hover { color: $accent; text-decoration: underline; text-underline-offset: 4px; }
   .section-site-link:focus-visible { outline: 2px solid $accent; outline-offset: 4px; }
   .more-work h2 { margin-bottom: 24px; font-size: 26px; }
@@ -207,9 +190,6 @@ const notes: Record<string, { summary: string; meta: string; role: string }> = {
     .featured-link:hover .project-copy { border-color: $accent; }
     .more-work li a:hover strong, .more-work li a:hover svg { color: $accent; }
   }
-  .more-work summary { min-height: 52px; padding: 14px 0; color: $accent; font-size: 15px; cursor: pointer; }
-  .more-work summary:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .more-work summary:focus-visible { outline: 2px solid $accent; outline-offset: 4px; }
   @media (max-width: 680px) {
     .projects-section { padding-bottom: 64px; }
     h2 { font-size: 26px; }.section-description { font-size: 16px; }.years { font-size: 12px; }

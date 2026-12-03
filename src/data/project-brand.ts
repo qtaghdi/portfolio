@@ -3,7 +3,7 @@ export const projectIcons: Record<string, string> = {
   notiiv: '/projects/notiiv/favicon.svg',
   'document-workspace': '/projects/document-workspace/favicon.svg',
   intranet: '/projects/intranet/icon.png',
-  'oddmash-agents': '/projects/oddmash/mark.png',
+  'oddmash-agents': '/projects/oddmash/lead.svg',
   boundra: '/projects/boundra/icon.svg',
   juliya: '/projects/juliya/favicon.svg',
   'interaction-inspector': '/projects/interaction-inspector/icon.png',
@@ -12,8 +12,6 @@ export const projectIcons: Record<string, string> = {
   marker: '/projects/marker/icon.png',
   'rust-with-typescript': '/projects/rust-with-typescript/favicon.svg',
   kivra: '/projects/kivra/icon.svg',
-  homepage: '/projects/design-system/favicon.png',
   echo: '/projects/echo/icon.svg',
-  chorus: '/projects/chorus/favicon.svg',
   'apple-music-discord-presence': '/projects/apple-music-discord-presence/favicon.svg',
 };

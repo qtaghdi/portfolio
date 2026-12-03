@@ -9,8 +9,9 @@ const workspaceRoot = fileURLToPath(new URL('../../', import.meta.url));
 for (const reference of originalScreens) {
   for (const prefix of ['', '/en']) {
   test(`${reference.key} ${prefix ? 'English' : 'Korean'} uses its original screen without visual rewriting`, async ({ page }, testInfo) => {
-    const bytes = await readFile(`${workspaceRoot}public${reference.asset}`);
-    expect(createHash('sha256').update(bytes).digest('hex')).toBe(reference.sha256);
+    const original = prefix && 'english' in reference ? reference.english : reference;
+    const bytes = await readFile(`${workspaceRoot}public${original.asset}`);
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(original.sha256);
 
     await page.goto(`${prefix}${reference.route}`);
     await page.evaluate(() => document.fonts.ready);
@@ -21,7 +22,7 @@ for (const reference of originalScreens) {
     await image.scrollIntoViewIfNeeded();
     await expect(image).toBeVisible();
     await image.evaluate((node: HTMLImageElement) => node.decode());
-    await expect(image).toHaveAttribute('src', reference.asset);
+    await expect(image).toHaveAttribute('src', original.asset);
 
     const rendering = await image.evaluate((node: HTMLImageElement) => {
       const style = getComputedStyle(node);
@@ -95,7 +96,7 @@ test('supplemental captures preserve source bytes and open at original size in b
 test('home shows small project icons in both work lists', async ({ page }) => {
   await page.goto('/');
   const icons = page.locator('#projects .project-icon:visible');
-  await expect(icons).toHaveCount(17);
+  await expect(icons).toHaveCount(15);
   await expect(icons.nth(0)).toHaveAttribute('src', '/projects/design-system/favicon.png');
   await expect(icons.nth(1)).toHaveAttribute('src', '/projects/notiiv/favicon.svg');
   for (const icon of await icons.all()) {
@@ -119,7 +120,6 @@ test('home shows small project icons in both work lists', async ({ page }) => {
 test('home uses project branding and Foloom uses its favicon beside the title in both languages', async ({ page }) => {
   for (const prefix of ['', '/en']) {
     await page.goto(`${prefix}/`);
-    await expect(page.locator('#projects a[href$="/interaction-inspector"]')).toBeVisible();
     await expect(page.locator('#projects [data-home-screen], #projects [data-project-diagram]')).toHaveCount(0);
     const foloom = page.locator('.featured-project').filter({ has: page.getByRole('heading', { name: 'Foloom' }) });
     await expect(foloom.locator('.project-icon')).toHaveAttribute('src', '/projects/document-workspace/favicon.svg');
@@ -130,13 +130,23 @@ test('home uses project branding and Foloom uses its favicon beside the title in
     await expect(page.locator('.featured-project')).toHaveCount(4);
     const oddmash = page.locator('#oddmash');
     await expect(oddmash.getByRole('heading', { name: 'Oddmash', exact: true })).toBeVisible();
+    const headingLink = oddmash.getByRole('link', { name: 'Oddmash', exact: true });
+    await expect(headingLink).toHaveAttribute('href', 'https://oddmash.github.io/oddmash-website/');
+    await expect(headingLink.locator('> img:first-child')).toHaveAttribute('src', '/projects/oddmash/mark.png');
+    await expect(headingLink.locator('img')).toHaveCount(1);
+    await expect(oddmash.locator('ol > li')).toHaveCount(4);
+    await expect(page.getByRole('link', { name: /Oddmash (UI|Mobile)/ })).toHaveCount(0);
     const ai = oddmash.getByRole('link', { name: /Oddmash AI/ });
     await expect(ai).toHaveAttribute('href', `${prefix}/projects/oddmash-agents`);
-    await expect(ai.locator('img')).toHaveAttribute('src', '/projects/oddmash/mark.png');
-    await expect(oddmash.getByRole('link', { name: 'Oddmash', exact: true })).toHaveAttribute('href', 'https://oddmash.github.io/oddmash-website/');
+    await expect(ai.locator('strong > img:first-child')).toHaveAttribute('src', '/projects/oddmash/lead.svg');
+    await expect(ai.locator('img')).toHaveCount(1);
+    const inspector = oddmash.getByRole('link', { name: /Interaction Inspector/ });
+    await expect(inspector.locator('strong > img:first-child')).toHaveAttribute('src', '/projects/interaction-inspector/icon.png');
+    await expect(inspector.locator('img')).toHaveCount(1);
     await expect(oddmash.getByRole('link', { name: /Oddmash (Skills|Agents|Website)/ })).toHaveCount(0);
     await ai.click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Oddmash AI');
+    await expect(page.locator('.project-hero > img.case-logo')).toHaveAttribute('src', '/projects/oddmash/lead.svg');
     await expect(page.locator('#trace a[href="https://github.com/Oddmash/oddmash-ai"]')).toBeVisible();
     await page.goto(`${prefix}/`);
     const boundra = oddmash.locator(`a[href="${prefix}/projects/boundra"]`);
@@ -150,24 +160,36 @@ test('home uses project branding and Foloom uses its favicon beside the title in
     await juliyaIcon.evaluate((image: HTMLImageElement) => image.decode());
     await expect(page.locator('#writing').getByRole('link', { name: prefix ? 'Yeobaek ↗' : '여백 ↗' })).toHaveAttribute('href', 'https://qtaghdi.github.io/yeobaek/');
 
-    const archive = page.locator('#more-work details');
-    const disclosure = archive.locator('summary');
-    const echo = archive.getByRole('link', { name: /Echo/, includeHidden: true });
-    const chorus = archive.getByRole('link', { name: /Chorus/, includeHidden: true });
-    await expect(echo).toBeHidden();
-    await expect(chorus).toBeHidden();
-    await disclosure.focus();
-    await disclosure.press('Enter');
-    await expect(echo).toBeVisible();
-    await expect(chorus).toBeVisible();
-    await expect(echo).toHaveAttribute('href', `${prefix}/projects/echo`);
-    await expect(chorus).toHaveAttribute('href', `${prefix}/projects/chorus`);
+    const moreWork = page.locator('#more-work');
+    await expect(moreWork.locator('details')).toHaveCount(0);
+    for (const [slug, award] of [
+      ['echo', prefix ? '10th Highthon Excellence Prize' : '제10회 하이톤 우수상'],
+      ['marker', prefix ? '11th Highthon Grand Prize' : '제11회 하이톤 대상'],
+    ]) {
+      const row = moreWork.locator(`a[href="${prefix}/projects/${slug}"]`);
+      await expect(row).toBeVisible();
+      await expect(row.locator('.work-type')).toHaveText(award);
+    }
+    await expect(moreWork.locator('a[href$="/homepage"], a[href$="/chorus"]')).toHaveCount(0);
 
     await juliya.click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Juliya');
     await expect(page.locator('.project-hero img')).toHaveCount(1);
     await expect(page.locator('.project-hero .case-logo')).toHaveAttribute('src', '/projects/juliya/favicon.svg');
-    await expect(page.locator('#trace a[href$="/v0.4.3"]')).toBeVisible();
+    await expect(page.locator('#trace a[href$="/v0.7.0"]')).toBeVisible();
+  }
+});
+
+test('Foloom shows one localized XLSX editor capture in the case body and links to its public source', async ({ page }) => {
+  for (const prefix of ['', '/en']) {
+    await page.goto(`${prefix}/projects/document-workspace/`);
+    const article = page.locator('.case-content');
+    const capture = article.locator('figure[data-case-image="document-workspace/primary"]');
+    await expect(article.locator('img')).toHaveCount(1);
+    await expect(page.locator('.project-hero img')).toHaveCount(0);
+    await expect(capture.locator('img')).toHaveAttribute('src', `/projects/document-workspace/editor${prefix ? '-en' : ''}.png`);
+    await expect(page.locator('#trace a[href="https://github.com/qtaghdi/foloom"]')).toBeVisible();
+    await expect(article).toContainText('PPTX');
   }
 });
 
@@ -249,7 +271,7 @@ test('text contents follow the article and highlight the current section', async
 test('every project detail has a working product capture or logo in Korean and English', async ({ page }) => {
   await page.goto('/');
   const routes = await page.locator('#projects a[href*="/projects/"]').evaluateAll((links) => [...new Set(links.map((link) => new URL((link as HTMLAnchorElement).href).pathname))]);
-  expect(routes).toHaveLength(17);
+  expect(routes).toHaveLength(15);
   for (const prefix of ['', '/en']) {
     for (const route of routes) {
       const response = await page.goto(`${prefix}${route}`);

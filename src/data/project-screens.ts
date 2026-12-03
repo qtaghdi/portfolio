@@ -30,13 +30,6 @@ export const supplementalScreens: Record<string, SupplementalScreen[]> = {
       en: 'The same area and zoom with the Excitement filter applied. Only the two matching entries remain on the map. Map © Kakao.',
     },
   ],
-  homepage: [
-    {
-      src: '/projects/homepage/recruit-application.png', width: 1200, height: 780,
-      ko: '기존 홈페이지 개편 버전을 로컬에서 실행한 채용 지원서. 이메일 인증 코드와 이력서 PDF를 같은 폼에서 입력합니다.',
-      en: 'The original redesign’s application form running locally. Applicants enter an email verification code and attach a résumé PDF in the same form.',
-    },
-  ],
   jeomjuro: [
     {
       src: '/projects/jeomjuro/community-board.png', width: 1100, height: 690,
@@ -103,19 +96,11 @@ export const supplementalScreens: Record<string, SupplementalScreen[]> = {
     ko: 'OWKR Docs 공개 운영 가이드 · 2026-10-29 촬영',
     en: 'Public OWKR Docs operations guide · captured 2026-10-29',
   }],
-  chorus: [{
-    src: '/projects/chorus/search.png', width: 1600, height: 1000,
-    ko: 'Chorus · 실제 카탈로그 응답 데이터로 표시한 로컬 앱의 검색 결과',
-    en: 'Chorus search results in the local app using recorded catalog response data',
-  }, {
-    src: '/projects/chorus/export.png', width: 350, height: 622,
-    ko: 'Chorus · 로컬 앱에서 저장한 PNG 카드 원본',
-    en: 'Original PNG card saved from the local Chorus app',
-  }],
   'rust-with-typescript': [{
     src: '/projects/rust-with-typescript/home.png', width: 1600, height: 1000,
-    ko: 'Rust with TypeScript 공개 문서의 영어 홈 · 2026-10-29 촬영',
-    en: 'English home on the public Rust with TypeScript site · captured 2026-10-29',
+    ko: '학습 순서와 챕터를 소개하는 Rust with TypeScript 한국어 홈',
+    en: 'The Rust with TypeScript English home page and chapter guide',
+    englishImage: { src: '/projects/rust-with-typescript/home-en.png', width: 1600, height: 1000 },
   }],
 };
 
@@ -127,11 +112,20 @@ export const primaryScreens: Record<string, SupplementalScreen> = {
   },
   notiiv: { src: '/projects/notiiv/img.png', width: 1905, height: 956, ko: 'Notiiv 고객지원 실제 화면', en: 'Actual Notiiv customer support screen' },
   intranet: { src: '/projects/intranet/home.png', width: 390, height: 788, ko: '데모 데이터로 실행한 Bigtablet 인트라넷 모바일 홈', en: 'Bigtablet intranet mobile home running with fixture data' },
-  'document-workspace': { src: '/projects/document-workspace/editor.png', width: 1440, height: 900, ko: '호환성 검증용 XLSX를 연 Foloom(이전 이름 document-workspace) 실제 편집기', en: 'Actual Foloom editor (formerly document-workspace) with a compatibility XLSX fixture' },
+  'document-workspace': {
+    src: '/projects/document-workspace/editor.png', width: 1440, height: 900,
+    ko: '샘플 예산 통합 문서를 연 Foloom의 실제 XLSX 편집 화면',
+    en: 'The Foloom XLSX editor with a sample budget workbook open',
+    englishImage: { src: '/projects/document-workspace/editor-en.png', width: 1440, height: 900 },
+  },
   'apple-music-discord-presence': { src: '/projects/apple-music-discord-presence/discord-presence.png', width: 828, height: 340, ko: 'macOS Discord에 표시된 Apple Music 활동', en: 'Apple Music activity displayed in Discord on macOS' },
   owkr: { src: '/projects/owkr/team-result.png', width: 1600, height: 1000, ko: 'OWKR Match에서 데모 참가자 10명으로 실행한 팀 배정 · 2026-10-29', en: 'Team assignment executed in OWKR Match with ten demo participants · 2026-10-29' },
-  chorus: { src: '/projects/chorus/vinyl.png', width: 600, height: 1000, ko: 'Chorus · 실제 곡을 선택해 확인한 로컬 앱의 3D 카드 편집 화면', en: 'Chorus 3D card editor in the local app with a selected music track' },
-  'rust-with-typescript': { src: '/projects/rust-with-typescript/ownership.png', width: 1600, height: 1000, ko: 'Rust with TypeScript의 공개 한국어 Ownership·Borrowing 챕터 · 2026-10-29', en: 'Public Korean Ownership and Borrowing chapter in Rust with TypeScript · 2026-10-29' },
+  'rust-with-typescript': {
+    src: '/projects/rust-with-typescript/ownership.png', width: 1600, height: 1000,
+    ko: '소유권과 빌림 챕터에서 빌드로 검증한 Rust 예제의 출력을 펼친 화면',
+    en: 'Build-verified Rust output revealed in the Ownership and Borrowing chapter',
+    englishImage: { src: '/projects/rust-with-typescript/ownership-en.png', width: 1600, height: 1000 },
+  },
 };
 
 export function caseScreen(project: string, screen: string = 'primary'): SupplementalScreen {
@@ -145,7 +139,6 @@ const englishPlacements: Record<string, [section: string, subsection: number | n
     ['decisions', 1, 'choose-emotion'], ['decisions', 1, 'write-memory'],
     ['decisions', 2, 'map-all'], ['decisions', 2, 'map-excitement'],
   ],
-  homepage: [['decisions', 0, 'recruit-application']],
   jeomjuro: [['problem', null, 'community-board']],
   boundra: [['decisions', 0, 'vite-diagnostic']],
   echo: [['decisions', 2, 'group-ranking']],
@@ -159,8 +152,7 @@ const englishPlacements: Record<string, [section: string, subsection: number | n
   'document-workspace': [['problem', null, 'primary']],
   'apple-music-discord-presence': [['problem', null, 'primary']],
   owkr: [['identity', null, 'primary'], ['operations', null, 'operations-guide']],
-  chorus: [['problem', null, 'search'], ['decisions', 1, 'primary'], ['decisions', 2, 'export']],
-  'rust-with-typescript': [['problem', null, 'home'], ['decisions', 0, 'primary']],
+  'rust-with-typescript': [['problem', null, 'home'], ['decisions', 1, 'primary']],
 };
 
 export function englishScreens(project: string, section: string, subsection: number | null = null): string[] {
@@ -169,7 +161,7 @@ export function englishScreens(project: string, section: string, subsection: num
 
 // These are implementation diagrams, not product screenshots.
 export const projectDiagrams: Record<string, SupplementalScreen> = Object.fromEntries(
-  ['boundra', 'homepage', 'jeomjuro', 'marker', 'kivra', 'echo'].map((key) => [key, {
+  ['boundra', 'jeomjuro', 'marker', 'kivra', 'echo'].map((key) => [key, {
     src: `/projects/${key}/implementation.svg`, width: 1400, height: 840,
     ko: '구현 구조 요약 · 실제 제품 화면이 아닌 설명용 다이어그램',
     en: 'Implementation overview · explanatory diagram, not a product screenshot',
