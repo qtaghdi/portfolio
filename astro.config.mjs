@@ -4,6 +4,10 @@ import mdx from '@astrojs/mdx';
 export default defineConfig({
   integrations: [mdx()],
   site: 'https://park-sangmin.vercel.app',
+  redirects: {
+    '/projects/intranet': '/projects/everyhive',
+    '/en/projects/intranet': '/en/projects/everyhive',
+  },
   i18n: {
     defaultLocale: 'ko',
     locales: ['ko', 'en'],

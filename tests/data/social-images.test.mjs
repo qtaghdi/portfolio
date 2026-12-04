@@ -20,8 +20,18 @@ test('every page has a matching, readable localized sharing image', async () => 
   const files = await pages(dist);
   assert.ok(files.length > 2);
   const images = new Set();
+  let redirects = 0;
   for (const path of files) {
     const html = await readFile(path, 'utf8');
+    const redirect = html.match(/<meta http-equiv="refresh" content="0;url=([^"]+)">/)?.[1];
+    if (redirect) {
+      const target = new URL(redirect);
+      assert.equal(target.origin, 'https://park-sangmin.vercel.app', path);
+      assert.equal(meta(html, 'robots'), 'noindex', path);
+      assert.ok(files.includes(join(dist, target.pathname, 'index.html')), path);
+      redirects++;
+      continue;
+    }
     const image = meta(html, 'og:image');
     const url = new URL(image);
     const english = /<html\b[^>]*\blang="en"/.test(html);
@@ -45,5 +55,5 @@ test('every page has a matching, readable localized sharing image', async () => 
     assert.equal(png.readUInt32BE(20), 630, path);
     images.add(image);
   }
-  assert.equal(images.size, files.length, 'Project and language cards must be distinct');
+  assert.equal(images.size, files.length - redirects, 'Project and language cards must be distinct');
 });

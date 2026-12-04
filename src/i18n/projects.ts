@@ -232,101 +232,52 @@ export const projectEn: Record<string, ProjectTranslation> = {
     ],
   },
   notiiv: {
-    "category": "Company · Production",
-    "badge": "Flagship",
-    "role": "Frontend Engineer",
-    "thesis": "Move request validation, authentication, and token refresh into a shared proxy.",
-    "responsibility": "Shared BFF and Query infrastructure, operational interfaces, and authentication, sharing, and webview edge conditions",
-    "focus": [
-        "pnpm monorepo",
-        "BFF boundaries",
-        "Operational UX",
-        "Browser edge conditions"
+    category: 'Company · Production',
+    badge: 'Flagship',
+    role: 'Frontend Engineer',
+    thesis: 'I made customer import jump straight to the first row that needs a correction.',
+    responsibility: 'Shared BFF and API maintenance, customer import, and meeting sharing',
+    focus: ['pnpm monorepo', 'Shared request handling', 'Customer import'],
+    summary: 'I maintained shared API code and improved customer import and meeting sharing for Notiiv, a service for managing meeting records and customer information.',
+    evidence: [
+      { val: 'Product operations', label: 'Web apps for customers, support, and service status' },
+      { val: 'Shared foundation', label: 'Consistent request validation and authentication across apps' },
     ],
-    "summary": "Maintained shared frontend infrastructure and improved operational interfaces, authentication, sharing, and webview behavior across four apps and 13 shared packages.",
-    "evidence": [
+    sections: [
       {
-        "val": "Product operations",
-        "label": "Connects admin, owner, service status, and customer support interfaces"
+        id: 'problem',
+        title: 'Product and scope',
+        paragraphs: [
+          'Notiiv helps users manage meeting records and customer information. I maintained the shared BFF and TanStack Query infrastructure across its web apps and improved customer import and meeting sharing.',
+        ],
       },
       {
-        "val": "Shared foundation",
-        "label": "Handles authentication, API requests, and sharing consistently across apps"
-      }
+        id: 'customer-import',
+        title: 'Make errors easier to find during customer import',
+        paragraphs: [
+          'Spreadsheets can label and arrange customer fields differently. I added sample values next to the source headers so users could see what a column contained before mapping it to a customer field.',
+          'The preview summarizes errors by row and shows a field’s validation message after the user leaves the field. If errors remain on submission, the screen moves to the page and row with the first error so the user can start correcting it there.',
+          'Component tests check that invalid rows block submission and that the preview moves to the first row with an error.',
+        ],
+      },
+      {
+        id: 'decisions',
+        title: 'Shared request handling and app-specific policy',
+        flow: 'notiiv',
+        paragraphs: [
+          'When each app handled request validation and token refresh separately, the same fix had to be made in several places. I moved the owner dashboard to the shared proxy so validation and retry could be maintained in one place. Apps could still configure behavior such as sign-in responses and file uploads.',
+          'Regression tests cover rejecting invalid requests before they reach the backend and retrying the original request after a token refresh. Runtime validation also handles API responses that differ from what the types describe.',
+        ],
+      },
+      {
+        id: 'outcome',
+        title: 'Meeting sharing on mobile',
+        paragraphs: [
+          'I added a calendar export for shared follow-up events and handled time zones and invalid dates. Where an in-app browser restricts downloads, the page guides users to an external browser. I also fixed a PDF gesture that could turn the page while the reader was zoomed in.',
+        ],
+      },
     ],
-    "sections": [
-        {
-            "id": "problem",
-            "title": "The same authentication boundary was maintained in several apps",
-            "paragraphs": [
-                "Notiiv includes an admin console, owner dashboard, status app, and support site. I maintained the shared proxy between the frontend and backend APIs and the TanStack Query infrastructure. I also improved operator screens and fixed webview-specific behavior.",
-                "Separate proxies duplicated path checks, cookie injection, refresh, and error handling. Fixing one app could leave another behind. A single rigid proxy would introduce a different problem: app-specific login responses and uploads would become entangled with shared infrastructure.",
-                "Operators also encountered mismatched FAQ previews, spreadsheet-dependent customer entry, webview download restrictions, and PDF page navigation during zoom."
-            ]
-        },
-        {
-            "id": "decisions",
-            "title": "Separate shared request handling from product policy",
-            "paragraphs": [],
-            "subsections": [
-                {
-                    "title": "One pipeline, app-owned response policy",
-                    "paragraphs": [
-                        "I consolidated path validation, URL construction, authentication injection, and refresh-and-retry handling in createSimpleBffProxy. The owner app moved away from its separate request and response pipeline.",
-                        "Login and signup responses still use an app-owned hook to move returned tokens into cookies. Public paths do not receive an old session token or trigger refresh. JSON and upload routes share the pipeline with different body, content-type, and timeout limits.",
-                        "A protected request receiving 401 and a failed login returning 401 require different behavior. Cookie injection and refresh also depend on each other, so invalid option combinations fail when the proxy is created instead of leaving stale sessions to trigger navigation loops."
-                    ]
-                },
-                {
-                    "title": "Verify that rejection prevents upstream effects",
-                    "paragraphs": [
-                        "Path and origin tests check both the response and whether the backend was called: invalid segments return 400, disallowed prefixes return 404, and cross-origin state changes return 403 without forwarding.",
-                        "The redirect helper rejects protocol-relative external targets as well as obvious external URLs. Merely starting with a slash is insufficient. QueryClient factories retain per-app overrides, and Zod distinguishes TypeScript assumptions from actual API response validity."
-                    ]
-                },
-                {
-                    "title": "Improve the task operators need to finish",
-                    "paragraphs": [
-                        "I aligned FAQ preview and support rendering, improved editor error and focus states, and connected unsaved-change protection to form state so successful saves could still navigate.",
-                        "Direct customer input, empty-row checks, phone formatting, and optimistic image deletion support operational tasks without requiring every small entry to pass through a spreadsheet."
-                    ]
-                },
-                {
-                    "title": "Treat shared pages and mobile browsers as distinct conditions",
-                    "paragraphs": [
-                        "Calendar sharing moved from inferring dates from titles to explicit backend follow-up events displayed on the share card and exported together. Handling includes time zones, invalid dates, escaping, and long lines.",
-                        "Webview guidance and browser fallbacks cover unsupported downloads and APIs. PDF interaction separates zoom from page swipes and accounts for Korean IME keyboard-event differences."
-                    ]
-                },
-                {
-                    title: 'Apply shared UI changes in the product apps',
-                    paragraphs: [
-                        'I removed full-stylesheet imports from all four app layouts for design system 4, matching component-owned CSS without duplicate global imports. The 4.1 API migration updated consuming components and test mocks to onValueChange and tone, connecting the library release to actual forms, alerts, badges, and operational screens.',
-                    ],
-                }
-            ]
-        },
-        {
-            "id": "outcome",
-            "title": "Shared boundaries with app-level verification",
-            "paragraphs": [],
-            "subsections": [
-                {
-                    "title": "What changed",
-                    "paragraphs": [
-                        "The owner app now uses the shared proxy while retaining login and signup response policy. QueryClient, runtime parsing, and share paths also have shared boundaries. Authored changes cover operational entry and preview behavior alongside browser-specific failures."
-                    ]
-                },
-                {
-                    "title": "Regression checks for authentication boundaries",
-                    "paragraphs": [
-                        "Proxy tests verify rejection status and upstream-call prevention. Refresh and owner-route tests cover authentication behavior after consolidation, keeping input validation, token renewal, and response handling on a shared verification baseline."
-                    ]
-                }
-            ]
-        }
-    ]
-},
+  },
   'design-system': {
     "category": "Company · UI Library · NPM",
     "role": "Frontend Engineer and Design System Contributor",
@@ -407,19 +358,19 @@ export const projectEn: Record<string, ProjectTranslation> = {
         }
     ]
 },
-  intranet: {
+  everyhive: {
     "category": "Company · Flutter App · Production",
     "badge": "Mobile",
-    "role": "Flutter Developer",
-    "thesis": "Open cached mail immediately and route notifications to the document that needs attention.",
-    "responsibility": "Flutter app shell, mail and approval state, notification deep links, failure handling, and training resume",
+    "role": "Flutter and web developer, store asset design",
+    "thesis": "I developed parts of the Flutter app and produced the store imagery and landing page for launch.",
+    "responsibility": "Flutter mail, approvals, notifications and training, store graphic design, and landing and download pages",
     "focus": [
       "Flutter app shell",
       "BLoC architecture",
       "Offline cache",
       "Notification routing"
     ],
-    "summary": "Improved mail caching, notification destinations, batch-action feedback, and training resume in the company’s Flutter mobile app.",
+    "summary": "I developed parts of the Flutter app for Everyhive, a team workspace, and created its store graphic, landing page, and download page.",
     "evidence": [
       {
         "val": "Mobile work",
@@ -428,6 +379,10 @@ export const projectEn: Record<string, ProjectTranslation> = {
       {
         "val": "Notifications",
         "label": "Open the relevant work item directly from a notification"
+      },
+      {
+        "val": "Launch",
+        "label": "Store graphic and screenshots, landing page, and download page"
       }
     ],
     "sections": [
@@ -435,7 +390,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
         "id": "problem",
         "title": "Mobile work spans more than one request or screen",
         "paragraphs": [
-          "The company intranet combines Home, Messenger, and Work tabs with mail, approvals, schedules, documents, and organization information. Slow requests and notification launches can expose data from different moments.",
+          "Everyhive brings chat, documents, projects, and approvals into one team workspace. I contributed to mail, approvals, notifications, and training in the Flutter app for iOS and Android.",
           "I worked on preserving readable state, opening the correct destination from notifications, and preventing partial failures or late responses from looking like successful current results."
         ]
       },
@@ -473,13 +428,46 @@ export const projectEn: Record<string, ProjectTranslation> = {
         ]
       },
       {
-        "id": "outcome",
-        "title": "More predictable behavior around everyday interruptions",
+        "id": "launch",
+        "title": "Store graphic and landing page",
         "paragraphs": [
-          "Mail opens from the local cache and updates when the server responds. Notifications go straight to the relevant mail or approval document. Batch actions report the outcome for each item, and the training player resumes at the position saved by the server."
+          "I created the Google Play feature graphic and arranged store screenshots from demo accounts to show messaging, approvals, calendars, and documents. I prepared layouts for Korean and English, phones and tablets.",
+          "I built the bilingual landing page and connected it to the download page. The introduction advances with scroll on mouse and trackpad devices, while touch devices show the sections in order. The download page brings together store links and QR codes."
         ]
       }
     ]
+  },
+  'figma-plugin': {
+    category: 'Company · Design Tool',
+    role: 'Plugin developer',
+    thesis: 'Align device and theme variants of the same screen in one row on the Figma canvas.',
+    responsibility: 'Screen variant layout, design system example ordering, and layout tests',
+    focus: ['Figma Plugin API', 'Variant layout', 'Design system'],
+    summary: 'I aligned device and theme variants by screen and organized imported design system examples in documentation order.',
+    sections: [
+      {
+        id: 'problem',
+        title: 'Compare variants of the same screen',
+        paragraphs: [
+          'The team’s Figma plugin imports web screens and design system examples. It used to stack frames independently in each device and theme column. When earlier frames had different heights, variants of the same screen could start at different positions. I changed the layout so related frames line up.',
+        ],
+      },
+      {
+        id: 'decisions',
+        title: 'Align screens by row and split long pages into blocks',
+        paragraphs: [
+          'I grouped variants of each screen into a row and used its tallest frame to place the next row. Missing device or theme variants leave an empty cell, so the other variants stay aligned.',
+          'The layout splits long pages into blocks while preserving screen order and keeping the tallest block in check. Layout tests cover single-screen or single-theme input and missing variants.',
+        ],
+      },
+      {
+        id: 'outcome',
+        title: 'Browse component examples in documentation order',
+        paragraphs: [
+          'I grouped design system examples by documentation category and kept their example order on the canvas. Variants of each example share a row, and categories are arranged in columns. Designers can find the same component under the same group in the docs and in Figma.',
+        ],
+      },
+    ],
   },
   'document-workspace': {
     "category": "Personal · MCP · Document Tool",
@@ -859,7 +847,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
   },
   marker: {
     "category": "Hackathon · Grand Prize",
-    "badge": "11th Highthon Grand Prize",
+    "badge": "12th Highthon Grand Prize",
     "role": "Frontend Engineer",
     "thesis": "Recording places through emotions and stories",
     "responsibility": "Map UI, place recording, emotion filters, mobile sheets, and API specification",
@@ -869,7 +857,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
       "Location UX",
       "API design"
     ],
-    "summary": "A collaborative map app for recording and exploring emotions attached to places, awarded the 11th Highthon Grand Prize.",
+    "summary": "A collaborative map app for recording and exploring emotions attached to places, awarded the 12th Highthon Grand Prize.",
     "evidence": [
       {
         "val": "Emotion map",
@@ -918,7 +906,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
       },
       {
         "id": "outcome",
-        "title": "Grand Prize at the 11th Highthon",
+        "title": "Grand Prize at the 12th Highthon",
         "paragraphs": [
           "Marker connected map selection, emotional recording, image upload, filtering, likes, and sheet interactions in one web app and received the event Grand Prize.",
           "The main design work was turning a selected location into a clear recording or exploration flow, supported by an explicit API contract."
@@ -1048,7 +1036,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
   },
   echo: {
     "category": "Hackathon · Excellence Prize",
-    "badge": "10th Highthon Excellence Prize",
+    "badge": "11th Highthon Excellence Prize",
     "role": "Frontend Engineer",
     "thesis": "Connecting voice detection feedback with a clear recording lifecycle",
     "responsibility": "Expo interfaces, WebSocket state, audio lifecycle, group flows, and statistics UI",
@@ -1058,7 +1046,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
       "Audio lifecycle",
       "Data visualization"
     ],
-    "summary": "An Expo hackathon app connecting voice-detection feedback, group management, and statistics interfaces, awarded the 10th Highthon Excellence Prize.",
+    "summary": "An Expo hackathon app connecting voice-detection feedback, group management, and statistics interfaces, awarded the 11th Highthon Excellence Prize.",
     "evidence": [
       {
         "val": "Voice feedback",
@@ -1110,7 +1098,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
         "id": "outcome",
         "title": "A complete hackathon presentation across the main screens",
         "paragraphs": [
-          "The app connected detection feedback, recording and connection state, group operations, and statistics interfaces and received the 10th Highthon Excellence Prize.",
+          "The app connected detection feedback, recording and connection state, group operations, and statistics interfaces and received the 11th Highthon Excellence Prize.",
           "The project combined fast interface delivery with explicit permission, connection, and audio cleanup sequencing."
         ]
       }

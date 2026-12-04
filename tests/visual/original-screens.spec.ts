@@ -163,8 +163,8 @@ test('home uses project branding and Foloom uses its favicon beside the title in
     const moreWork = page.locator('#more-work');
     await expect(moreWork.locator('details')).toHaveCount(0);
     for (const [slug, award] of [
-      ['echo', prefix ? '10th Highthon Excellence Prize' : '제10회 하이톤 우수상'],
-      ['marker', prefix ? '11th Highthon Grand Prize' : '제11회 하이톤 대상'],
+      ['echo', prefix ? '11th Highthon Excellence Prize' : '제11회 하이톤 우수상'],
+      ['marker', prefix ? '12th Highthon Grand Prize' : '제12회 하이톤 대상'],
     ]) {
       const row = moreWork.locator(`a[href="${prefix}/projects/${slug}"]`);
       await expect(row).toBeVisible();
@@ -177,6 +177,20 @@ test('home uses project branding and Foloom uses its favicon beside the title in
     await expect(page.locator('.project-hero img')).toHaveCount(1);
     await expect(page.locator('.project-hero .case-logo')).toHaveAttribute('src', '/projects/juliya/favicon.svg');
     await expect(page.locator('#trace a[href$="/v0.7.0"]')).toBeVisible();
+  }
+});
+
+test('Highthon projects link to their awards announcements in both languages', async ({ page }) => {
+  const announcements = [
+    ['marker', 'https://www.instagram.com/p/DVdUtvfEja6/', '제12회 하이톤 대상 발표 (Instagram)', '12th Highthon Grand Prize announcement (Instagram)'],
+    ['echo', 'https://www.instagram.com/p/DOGCINliTmK/?img_index=4', '제11회 하이톤 수상 소식 (Instagram)', '11th Highthon awards announcement (Instagram)'],
+  ];
+  for (const prefix of ['', '/en']) {
+    for (const [project, url, ko, en] of announcements) {
+      await page.goto(`${prefix}/projects/${project}/`);
+      const link = page.locator('#trace').getByRole('link', { name: prefix ? en : ko, exact: true });
+      await expect(link).toHaveAttribute('href', url);
+    }
   }
 });
 
@@ -268,17 +282,18 @@ test('text contents follow the article and highlight the current section', async
   }
 });
 
-test('every project detail has a working product capture or logo in Korean and English', async ({ page }) => {
+test('every project detail has a product capture, logo, or diagram in Korean and English', async ({ page }) => {
   await page.goto('/');
   const routes = await page.locator('#projects a[href*="/projects/"]').evaluateAll((links) => [...new Set(links.map((link) => new URL((link as HTMLAnchorElement).href).pathname))]);
-  expect(routes).toHaveLength(15);
+  expect(routes).toHaveLength(16);
   for (const prefix of ['', '/en']) {
     for (const route of routes) {
       const response = await page.goto(`${prefix}${route}`);
       expect(response?.status(), `${prefix}${route}`).toBe(200);
       await expect(page.locator('[data-project-diagram]')).toHaveCount(0);
       const images = page.locator('[data-original-screen], .case-logo');
-      expect(await images.count(), `${prefix}${route} has no project image`).toBeGreaterThan(0);
+      const visuals = page.locator('[data-original-screen], .case-logo, [data-mechanism]');
+      expect(await visuals.count(), `${prefix}${route} has no project visual`).toBeGreaterThan(0);
       for (const image of await images.all()) {
         await image.scrollIntoViewIfNeeded();
         await image.evaluate((node: HTMLImageElement) => node.decode());
@@ -289,13 +304,13 @@ test('every project detail has a working product capture or logo in Korean and E
   }
 });
 
-test('intranet shows the localized approval capture after notification routing', async ({ page }) => {
+test('Everyhive shows the localized approval capture after notification routing', async ({ page }) => {
   for (const { prefix, asset, dimensions, heading } of [
     { prefix: '', asset: 'approval.png', dimensions: [1320, 2868], heading: /알림에서 처리할 결재 문서로 바로 이동/ },
     { prefix: '/en', asset: 'approval-en.png', dimensions: [2752, 2064], heading: /Route notifications/ },
   ]) {
-    await page.goto(`${prefix}/projects/intranet/`);
-    const capture = page.locator('[data-case-image="intranet/approval"]');
+    await page.goto(`${prefix}/projects/everyhive/`);
+    const capture = page.locator('[data-case-image="everyhive/approval"]');
     await expect(capture).toHaveCount(1);
     const image = capture.locator('img');
     const src = `/projects/intranet/${asset}`;

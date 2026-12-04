@@ -17,23 +17,17 @@ const actualScreens = {
     height: 340,
     alt: ko ? 'macOS Discord의 Apple Music 활동 실제 화면' : 'Actual Apple Music activity in Discord on macOS',
   },
-  notiiv: {
-    src: '/projects/notiiv/img.png',
-    width: 1905,
-    height: 956,
-    alt: ko ? 'Notiiv 고객지원 실제 화면' : 'Actual Notiiv support screen',
-  },
   'design-system': {
     src: '/projects/design-system/storybook-overview.png',
     width: 1440,
     height: 900,
     alt: ko ? 'Bigtablet 디자인 시스템 Storybook 실제 화면' : 'Actual Bigtablet design system Storybook screen',
   },
-  intranet: {
+  everyhive: {
     src: '/projects/intranet/home.png',
     width: 390,
     height: 788,
-    alt: ko ? 'Bigtablet 인트라넷 모바일 홈 실제 화면' : 'Actual Bigtablet intranet mobile home screen',
+    alt: ko ? '데모 데이터로 실행한 Everyhive 모바일 홈' : 'Everyhive mobile home with demo data',
   },
   'document-workspace': {
     src: '/projects/document-workspace/editor.png',
@@ -172,7 +166,7 @@ const owkrRows = [
     </div>
   )}
 
-  {!actualScreen && projectKey === 'intranet' && (
+  {!actualScreen && projectKey === 'everyhive' && (
     <div class="mock mock-intranet">
       <aside class="intranet-context">
         <small>FLUTTER MOBILE APP</small>

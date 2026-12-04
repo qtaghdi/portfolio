@@ -18,6 +18,7 @@ const enPath = Astro.url.pathname.startsWith('/en/') ? Astro.url.pathname : `/en
       <ul class="nav-links">
         <li><a href={section('projects')}>{dictionary.nav.work}</a></li>
         <li><a href={section('about')}>{dictionary.nav.about}</a></li>
+        <li><a href={section('experience')}>{dictionary.nav.experience}</a></li>
         <li><a href={section('contact')}>{dictionary.nav.contact}</a></li>
       </ul>
       <div class="language" aria-label={locale === 'ko' ? '언어 선택' : 'Language selection'}>

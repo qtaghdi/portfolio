@@ -12,7 +12,7 @@
 - **Foloom**은 DOCX, XLSX, PPTX를 여는 로컬 문서 작업대입니다. [공개 소스와 로컬 빌드 안내](https://github.com/qtaghdi/foloom)를 볼 수 있습니다.
 - **Oddmash**에는 Oddmash AI, Boundra, Juliya, Interaction Inspector 작업을 모았습니다. [Oddmash 섹션](https://park-sangmin.vercel.app/#oddmash) · [Oddmash 공식 사이트](https://oddmash.github.io/oddmash-website/)
 - **Oddmash UI와 Mobile**은 하나의 저장소로 통합했고 개발 중입니다. [통합 작업 공간 문서](https://github.com/Oddmash/oddmash-ui/blob/main/docs/mobile-workspace.md)
-- **다른 작업**에는 제11회 하이톤 대상 Marker와 제10회 하이톤 우수상 Echo 등 팀 프로젝트를 담았습니다. [Marker 사례](https://park-sangmin.vercel.app/projects/marker/) · [Echo 사례](https://park-sangmin.vercel.app/projects/echo/)
+- **다른 작업**에는 제12회 하이톤 대상 Marker와 제11회 하이톤 우수상 Echo 등 팀 프로젝트를 담았습니다. [Marker 사례](https://park-sangmin.vercel.app/projects/marker/) · [Echo 사례](https://park-sangmin.vercel.app/projects/echo/)
 - **글과 커뮤니티**에서는 직접 조작해 볼 수 있는 예제를 담은 기술 블로그 [여백](https://qtaghdi.github.io/yeobaek/)과 Velog 글을 소개합니다.
 
 ## 개발

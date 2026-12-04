@@ -11,11 +11,12 @@ export const projectPath = (locale: Locale, slug: string) =>
 export const copy = {
   ko: {
     skip: '본문으로 건너뛰기',
-    nav: { work: '작업', about: '소개', contact: '연락' },
+    nav: { work: '작업', about: '소개', experience: '경력', contact: '연락' },
     hero: {
       eyebrow: 'Frontend Engineer · Daegu, Korea',
       lines: ['프론트엔드 개발자', '박상민입니다.'],
-      description: 'Bigtablet에서 웹 서비스와 디자인 시스템을 개발하고 있습니다.',
+      description: 'Bigtablet에서 Notiiv의 고객 일괄 등록을 개선하고, 공통 디자인 시스템을 네 웹 앱에 적용했습니다.',
+      designSystem: '디자인 시스템',
       cta: '작업 보기',
     },
     selected: {
@@ -47,7 +48,7 @@ export const copy = {
     detail: {
       back: '작업 목록', role: '역할', focus: '집중한 영역', stack: '기술',
       index: '목차', problem: '문제', decisions: '선택한 방법', outcome: '성과와 배운 점', trace: '참고 자료',
-      live: '프로젝트 사이트', github: 'GitHub 저장소', npm: 'npm 패키지', destinations: '프로젝트 바로가기', next: '다음 작업',
+      live: '프로젝트 사이트', github: 'GitHub 저장소', npm: 'npm 패키지', destinations: '프로젝트 바로가기', website: '소개 사이트', webApp: '웹 앱', next: '다음 작업',
     },
     meta: {
       title: '박상민 | 프론트엔드 개발자',
@@ -56,11 +57,12 @@ export const copy = {
   },
   en: {
     skip: 'Skip to content',
-    nav: { work: 'Work', about: 'About', contact: 'Contact' },
+    nav: { work: 'Work', about: 'About', experience: 'Experience', contact: 'Contact' },
     hero: {
       eyebrow: 'Frontend Engineer · Daegu, Korea',
       lines: ['Frontend engineer', 'Park Sangmin.'],
-      description: 'At Bigtablet, I develop web services and the design system.',
+      description: 'At Bigtablet, I improved customer import in Notiiv and rolled out shared design system changes across four web apps.',
+      designSystem: 'Design system',
       cta: 'Selected work',
     },
     selected: {
@@ -92,7 +94,7 @@ export const copy = {
     detail: {
       back: 'All work', role: 'Role', focus: 'Focus', stack: 'Stack',
       index: 'Index', problem: 'Problem', decisions: 'Decisions', outcome: 'Outcome', trace: 'References',
-      live: 'Project site', github: 'GitHub repository', npm: 'npm package', destinations: 'Project destinations', next: 'Next work',
+      live: 'Project site', github: 'GitHub repository', npm: 'npm package', destinations: 'Project destinations', website: 'Website', webApp: 'Web app', next: 'Next work',
     },
     meta: {
       title: 'Park Sangmin | Frontend Engineer',

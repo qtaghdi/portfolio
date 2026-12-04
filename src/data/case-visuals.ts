@@ -237,7 +237,7 @@ export const caseVisuals: Record<string, { ko: Visual; en: Visual }> = {
       "Operator can reapply intended changes to the current roster"
     ]
   },
-  "intranet": {
+  "everyhive": {
     "ko": [
       "메일 로딩과 최신 상태",
       "네트워크에만 의존",

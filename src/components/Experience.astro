@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import { copy, projectPath, type Locale } from '../i18n';
+import ProjectScreenshot from './ProjectScreenshot.astro';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ko = locale === 'ko';
+const companyProjects = (await getCollection('projects', ({ data }) => data.group === 'company'))
+  .sort((first, second) => first.data.order - second.data.order);
+---
+
+<section id="experience" class="experience-section" aria-labelledby="experience-heading">
+  <div class="shell section-grid">
+    <h2 id="experience-heading">{copy[locale].nav.experience}</h2>
+    <article>
+      <header>
+        <h3>Bigtablet</h3>
+        <p class="dates"><time datetime="2025-09">2025.09</time> - {ko ? '현재' : 'Present'}</p>
+      </header>
+      <p class="role">{ko ? '프론트엔드 개발자' : 'Frontend Engineer'}</p>
+      <p class="scope">{ko
+        ? 'Notiiv의 고객 관리 화면과 공통 API 처리를 개선하고, 여러 제품에서 쓰는 디자인 시스템을 유지보수했습니다. Everyhive의 Flutter 앱 개발과 출시 웹 작업, Figma 플러그인의 화면 배치 개선에도 참여했습니다.'
+        : 'I improved Notiiv’s customer management tools and shared API code, and maintained the design system used across products. I also contributed to the Everyhive Flutter app and launch site, and improved canvas layout in our Figma plugin.'}</p>
+      <ul>
+        {companyProjects.map(({ slug, data }) => (
+          <li><a href={projectPath(locale, slug)}>{ko ? data.titleKo ?? data.title : data.title}</a></li>
+        ))}
+      </ul>
+      <details class="homepage">
+        <summary>{ko ? 'Bigtablet 공식 홈페이지 이전 버전' : 'Bigtablet corporate website, previous version'}</summary>
+        <p>{ko
+          ? '2026년 6월 23일 공개 릴리스의 메인 화면과 채용 지원서입니다. 당시 반응형 화면 개선에 참여했고, 채용 지원서의 입학·졸업 날짜 검증과 회귀 테스트를 보완했습니다.'
+          : 'The homepage and application form below come from the June 23, 2026 release. I contributed to responsive layout improvements and added validation and regression coverage for admission and graduation dates.'}</p>
+        <div class="homepage-references">
+          <a href="https://github.com/Bigtablet/bigtablet-homepage-web/releases/tag/1.13.20">{ko ? '공개 릴리스 1.13.20' : 'Public release 1.13.20'}</a>
+          <a href="https://github.com/Bigtablet/bigtablet-homepage-web/commit/6f0db18d7ae12b51b619a9b924fc0647c07da964">{ko ? '채용 지원서 검증 변경' : 'Application validation changes'}</a>
+        </div>
+        <ProjectScreenshot projectKey="homepage" screen="previous-home" locale={locale} />
+        <ProjectScreenshot projectKey="homepage" screen="previous-application" locale={locale} />
+      </details>
+    </article>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../styles/tokens' as *;
+  .experience-section { padding: 40px 0 48px; border-top: 1px solid $line; }
+  .section-grid { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 48px; }
+  h2 { padding-top: 7px; font-size: 17px; font-weight: 500; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; }
+  h3 { font-size: 23px; font-weight: 600; letter-spacing: -.025em; }
+  .dates, .role { color: $silver; font-size: 15px; }
+  .role { margin-top: 4px; }
+  .scope { margin-top: 16px; color: $silver; font-size: 17px; line-height: 1.9; word-break: keep-all; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 8px; padding: 0; list-style: none; }
+  .homepage { margin-top: 16px; padding-top: 12px; border-top: 1px solid $line; color: $silver; font-size: 15px; line-height: 1.7; }
+  .homepage summary { min-height: 44px; padding-block: 9px; color: $accent; cursor: pointer; font-weight: 500; }
+  .homepage summary:focus-visible { outline: 2px solid $accent; outline-offset: 4px; }
+  .homepage p { margin: 8px 0; word-break: keep-all; }
+  .homepage-references { display: flex; flex-wrap: wrap; gap: 0 24px; }
+  a { display: inline-flex; align-items: center; min-height: 44px; color: $accent; text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 680px) {
+    .experience-section { padding: 28px 0 36px; }
+    .section-grid { grid-template-columns: 1fr; gap: 20px; }
+    h2 { padding: 0; font-size: 15px; }
+    .scope { font-size: 16px; }
+  }
+</style>

@@ -10,6 +10,7 @@ import ProjectReferences from './ProjectReferences.astro';
 import ProjectDestinations from './ProjectDestinations.astro';
 import SectionRail from './SectionRail.astro';
 import ProjectScreenshot from './ProjectScreenshot.astro';
+import NotiivImportDemo from './NotiivImportDemo.astro';
 import ProjectFlow from './ProjectFlow.astro';
 import CaseComparison from './CaseComparison.astro';
 import { englishScreens, primaryScreens } from '../data/project-screens';
@@ -31,10 +32,14 @@ const chapters = locale === 'ko'
   ? headings.filter((heading) => heading.depth === 2).map((heading) => ({ id: heading.slug, title: heading.text }))
   : translation.sections.map((section) => ({ id: section.id, title: section.title }));
 
+const showDestinationLabels = Boolean(data.webApp || data.appStore || data.googlePlay);
 const destinations = [
   { kind: 'github', href: data.github, label: dictionary.github },
   { kind: 'npm', href: data.npm, label: dictionary.npm },
-  { kind: 'site', href: data.link, label: dictionary.live },
+  { kind: 'site', href: data.link, label: showDestinationLabels ? dictionary.website : dictionary.live },
+  { kind: 'web-app', href: data.webApp, label: dictionary.webApp },
+  { kind: 'app-store', href: data.appStore, label: 'App Store' },
+  { kind: 'google-play', href: data.googlePlay, label: 'Google Play' },
 ].flatMap(({ kind, href, label }) => href ? [{ kind, href, label }] : []);
 const destinationUrls = new Set(destinations.map(({ href }) => href));
 const references = data.traceLinks
@@ -53,7 +58,7 @@ const references = data.traceLinks
       <a class="back-link" href={`${localePath(locale)}#projects`}><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M16 10H4m5-5-5 5 5 5" /></svg>{dictionary.back}</a>
       <div class="project-heading">
         <h1>{data.title}</h1>
-        {destinations.length > 0 && <ProjectDestinations destinations={destinations} label={dictionary.destinations} />}
+        {destinations.length > 0 && <ProjectDestinations destinations={destinations} label={dictionary.destinations} showLabels={showDestinationLabels} />}
       </div>
       {!primaryScreens[key] && projectIcons[key] && <img class="case-logo" src={projectIcons[key]} width="48" height="48" alt="" decoding="async" />}
       {data.thesis && <p class="thesis" data-kowrap={locale === 'ko' ? '' : undefined}>{data.thesis}</p>}
@@ -72,6 +77,7 @@ const references = data.traceLinks
             <h2>{section.title}</h2>
             {section.paragraphs.map((paragraph) => <p><ProjectText text={paragraph} references={data.traceLinks} /></p>)}
             {section.flow && <ProjectFlow id={section.flow} locale={locale} />}
+            {key === 'notiiv' && section.id === 'customer-import' && <NotiivImportDemo locale={locale} />}
             {englishScreens(key, section.id).map((screen) => <ProjectScreenshot projectKey={key} screen={screen} locale={locale} />)}
             {section.subsections?.map((subsection, subsectionIndex) => <div class="case-subsection">
               <h3>{subsection.title}</h3>

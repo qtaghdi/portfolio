@@ -1,0 +1,47 @@
+---
+import type { Locale } from '../i18n';
+
+interface Props { locale?: Locale; }
+const { locale = 'ko' } = Astro.props;
+const ko = locale === 'ko';
+const columns = ko ? ['행', '이름', '확인 결과'] : ['Row', 'Name', 'Validation result'];
+const rows = [
+  { number: 3, name: ko ? '김하늘' : 'Haneul Kim', result: ko ? '이메일 형식 오류' : 'Invalid email format' },
+  { number: 7, name: null, result: ko ? '이름 누락' : 'Name is required' },
+];
+---
+
+<figure class="import-demo" data-notiiv-import-demo>
+  <div class="demo-heading">
+    <strong>{ko ? '고객 등록 미리보기' : 'Customer import preview'}</strong>
+    <span>{ko ? '오류 2건' : '2 rows with errors'}</span>
+  </div>
+  <table>
+    <thead><tr>{columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+    <tbody>
+      {rows.map(({ number, name, result }, index) => (
+        <tr class:list={{ highlighted: index === 0 }}>
+          <th scope="row">{number}</th>
+          <td>{name === null ? <span aria-label={ko ? '빈칸' : 'Empty'}>·</span> : name}</td>
+          <td>{result}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <figcaption>{ko
+    ? '가상 데이터로 재구성한 데모. 등록을 누르면 첫 오류 행인 3행으로 이동합니다.'
+    : 'Demo with synthetic data. Submitting takes the user to row 3, the first row with an error.'}</figcaption>
+</figure>
+
+<style lang="scss">
+  @use '../styles/tokens' as *;
+  .import-demo { margin: 28px 0 40px; padding: clamp(12px, 4vw, 24px); border: 1px solid $line; border-radius: 8px; background: $black-soft; }
+  .demo-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 16px; }
+  .demo-heading span { color: $silver; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; background: $black; font-size: 14px; }
+  th, td { padding: 10px clamp(8px, 2vw, 16px); border-bottom: 1px solid $line; text-align: left; overflow-wrap: anywhere; }
+  thead { color: $silver; }
+  .highlighted { background: #fff3e7; color: #713b12; }
+  .highlighted th { box-shadow: inset 3px 0 #a45118; }
+  figcaption { margin-top: 12px; color: $silver; font-size: 13px; line-height: 1.7; word-break: keep-all; }
+</style>

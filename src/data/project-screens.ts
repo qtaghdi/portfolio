@@ -8,6 +8,18 @@ export interface SupplementalScreen {
 }
 
 export const supplementalScreens: Record<string, SupplementalScreen[]> = {
+  homepage: [
+    {
+      src: '/projects/homepage/previous-home.jpg', width: 1280, height: 800,
+      ko: '이전 버전 메인 화면 · 2026.06.23 공개 릴리스 1.13.20을 로컬에서 실행해 캡처',
+      en: 'Previous homepage · Captured locally from public release 1.13.20 (June 23, 2026)',
+    },
+    {
+      src: '/projects/homepage/previous-application.jpg', width: 960, height: 960,
+      ko: '이전 버전의 채용 지원서 · 개인정보를 입력하지 않은 상태',
+      en: 'Recruitment application form from the previous version, shown without personal data',
+    },
+  ],
   marker: [
     {
       src: '/projects/marker/choose-emotion.png', width: 420, height: 259,
@@ -85,11 +97,15 @@ export const supplementalScreens: Record<string, SupplementalScreen[]> = {
       en: 'Button, dark theme · CI visual regression baseline from 2026-10-27',
     },
   ],
-  intranet: [{
+  everyhive: [{
     src: '/projects/intranet/approval.png', width: 1320, height: 2868,
     englishImage: { src: '/projects/intranet/approval-en.png', width: 2752, height: 2064 },
     ko: '데모 데이터로 실행한 iPhone 앱의 결재 대기 목록과 문서 상태',
     en: 'Approval queue and selected document on an iPad running with demo data',
+  }, {
+    src: '/projects/everyhive/store-banner.png', width: 1024, height: 500,
+    ko: 'Everyhive 출시를 위해 제작한 Google Play 소개 배너',
+    en: 'Google Play feature graphic I created for the Everyhive launch',
   }],
   owkr: [{
     src: '/projects/owkr/operations-guide.png', width: 1600, height: 1000,
@@ -110,8 +126,7 @@ export const primaryScreens: Record<string, SupplementalScreen> = {
     ko: 'Chromium 데모에서 Interaction Inspector로 버튼의 포커스 상태와 DOM 이벤트를 확인하는 화면',
     en: 'Interaction Inspector showing button focus and DOM events in the Chromium demo',
   },
-  notiiv: { src: '/projects/notiiv/img.png', width: 1905, height: 956, ko: 'Notiiv 고객지원 실제 화면', en: 'Actual Notiiv customer support screen' },
-  intranet: { src: '/projects/intranet/home.png', width: 390, height: 788, ko: '데모 데이터로 실행한 Bigtablet 인트라넷 모바일 홈', en: 'Bigtablet intranet mobile home running with fixture data' },
+  everyhive: { src: '/projects/intranet/home.png', width: 390, height: 788, ko: '데모 데이터로 실행한 Everyhive 모바일 홈', en: 'Everyhive mobile home with demo data' },
   'document-workspace': {
     src: '/projects/document-workspace/editor.png', width: 1440, height: 900,
     ko: '샘플 예산 통합 문서를 연 Foloom의 실제 XLSX 편집 화면',
@@ -129,7 +144,7 @@ export const primaryScreens: Record<string, SupplementalScreen> = {
 };
 
 export function caseScreen(project: string, screen: string = 'primary'): SupplementalScreen {
-  const result = screen === 'primary' ? primaryScreens[project] : supplementalScreens[project]?.find((item) => item.src.split('/').pop()?.replace('.png', '') === screen);
+  const result = screen === 'primary' ? primaryScreens[project] : supplementalScreens[project]?.find((item) => item.src.split('/').pop()?.replace(/\.[^.]+$/, '') === screen);
   if (!result) throw new Error(`Unknown case screenshot: ${project}/${screen}`);
   return result;
 }
@@ -146,9 +161,8 @@ const englishPlacements: Record<string, [section: string, subsection: number | n
   juliya: [['portfolio-typography', null, 'playground-ko']],
   'oddmash-agents': [['review-threads', null, 'github-review']],
   'interaction-inspector': [['problem', null, 'primary']],
-  notiiv: [['decisions', 2, 'primary']],
   'design-system': [['outcome', 0, 'button-light-reference'], ['outcome', 0, 'button-dark-reference']],
-  intranet: [['problem', null, 'primary'], ['decisions', 1, 'approval']],
+  everyhive: [['problem', null, 'primary'], ['decisions', 1, 'approval'], ['launch', null, 'store-banner']],
   'document-workspace': [['problem', null, 'primary']],
   'apple-music-discord-presence': [['problem', null, 'primary']],
   owkr: [['identity', null, 'primary'], ['operations', null, 'operations-guide']],
