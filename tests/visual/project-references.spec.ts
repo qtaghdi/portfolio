@@ -6,10 +6,9 @@ for (const locale of ['ko', 'en'] as const) {
   test(`${locale} reference previews explain the destination without relying on hover for touch`, async ({ page }, testInfo) => {
     await page.goto(`${prefix}/projects/interaction-inspector/`);
     const references = page.getByRole('region', { name: locale === 'ko' ? '참고 자료' : 'References', exact: true });
-    const repo = references.getByRole('link', { name: locale === 'ko' ? 'GitHub 저장소' : 'GitHub repository', exact: true });
     const timeline = references.getByRole('link', { name: locale === 'ko' ? '선택 요소의 포커스와 이벤트 타임라인' : 'Inspecting focus and the event timeline' });
     const preview = references.locator('.reference-note').filter({ hasText: locale === 'ko' ? /클릭·키보드 이벤트 순서/ : /order of click and keyboard events/ });
-    await expect(references.locator('a[href="https://github.com/Oddmash/interaction-inspector"]')).toHaveCount(1);
+    await expect(references.locator('a[href="https://github.com/Oddmash/interaction-inspector"]')).toHaveCount(0);
     await expect(timeline).toHaveAttribute('href', 'https://github.com/Oddmash/interaction-inspector/commit/0a5187cf3513bf442ebebea73332413b038f58c8');
     await expect(timeline).toHaveAccessibleDescription(locale === 'ko' ? /클릭·키보드 이벤트 순서/ : /order of click and keyboard events/);
     await expect(references.getByRole('link', { name: /MVP implementation|MVP 구현|PR\s*#/ })).toHaveCount(0);
@@ -39,8 +38,7 @@ for (const locale of ['ko', 'en'] as const) {
     await page.keyboard.press('Escape');
     await expect(preview).toBeHidden();
     await page.mouse.move(0, 0);
-    await repo.focus();
-    await page.keyboard.press('Tab');
+    await timeline.focus();
     await expect(timeline).toBeFocused();
     await expect(preview).toBeVisible();
     await page.keyboard.press('Escape');
