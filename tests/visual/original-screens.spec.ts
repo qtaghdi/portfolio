@@ -163,8 +163,8 @@ test('home uses project branding and Foloom uses its favicon beside the title in
     const moreWork = page.locator('#more-work');
     await expect(moreWork.locator('details')).toHaveCount(0);
     for (const [slug, award] of [
-      ['echo', prefix ? '10th Highthon Excellence Prize' : '제10회 하이톤 우수상'],
-      ['marker', prefix ? '11th Highthon Grand Prize' : '제11회 하이톤 대상'],
+      ['echo', prefix ? '11th Highthon Excellence Prize' : '제11회 하이톤 우수상'],
+      ['marker', prefix ? '12th Highthon Grand Prize' : '제12회 하이톤 대상'],
     ]) {
       const row = moreWork.locator(`a[href="${prefix}/projects/${slug}"]`);
       await expect(row).toBeVisible();
@@ -177,6 +177,20 @@ test('home uses project branding and Foloom uses its favicon beside the title in
     await expect(page.locator('.project-hero img')).toHaveCount(1);
     await expect(page.locator('.project-hero .case-logo')).toHaveAttribute('src', '/projects/juliya/favicon.svg');
     await expect(page.locator('#trace a[href$="/v0.7.0"]')).toBeVisible();
+  }
+});
+
+test('Highthon projects link to their awards announcements in both languages', async ({ page }) => {
+  const announcements = [
+    ['marker', 'https://www.instagram.com/p/DVdUtvfEja6/', '제12회 하이톤 대상 발표 (Instagram)', '12th Highthon Grand Prize announcement (Instagram)'],
+    ['echo', 'https://www.instagram.com/p/DOGCINliTmK/?img_index=4', '제11회 하이톤 수상 소식 (Instagram)', '11th Highthon awards announcement (Instagram)'],
+  ];
+  for (const prefix of ['', '/en']) {
+    for (const [project, url, ko, en] of announcements) {
+      await page.goto(`${prefix}/projects/${project}/`);
+      const link = page.locator('#trace').getByRole('link', { name: prefix ? en : ko, exact: true });
+      await expect(link).toHaveAttribute('href', url);
+    }
   }
 });
 

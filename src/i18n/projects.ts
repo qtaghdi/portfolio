@@ -847,7 +847,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
   },
   marker: {
     "category": "Hackathon · Grand Prize",
-    "badge": "11th Highthon Grand Prize",
+    "badge": "12th Highthon Grand Prize",
     "role": "Frontend Engineer",
     "thesis": "Recording places through emotions and stories",
     "responsibility": "Map UI, place recording, emotion filters, mobile sheets, and API specification",
@@ -857,7 +857,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
       "Location UX",
       "API design"
     ],
-    "summary": "A collaborative map app for recording and exploring emotions attached to places, awarded the 11th Highthon Grand Prize.",
+    "summary": "A collaborative map app for recording and exploring emotions attached to places, awarded the 12th Highthon Grand Prize.",
     "evidence": [
       {
         "val": "Emotion map",
@@ -906,7 +906,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
       },
       {
         "id": "outcome",
-        "title": "Grand Prize at the 11th Highthon",
+        "title": "Grand Prize at the 12th Highthon",
         "paragraphs": [
           "Marker connected map selection, emotional recording, image upload, filtering, likes, and sheet interactions in one web app and received the event Grand Prize.",
           "The main design work was turning a selected location into a clear recording or exploration flow, supported by an explicit API contract."
@@ -1036,7 +1036,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
   },
   echo: {
     "category": "Hackathon · Excellence Prize",
-    "badge": "10th Highthon Excellence Prize",
+    "badge": "11th Highthon Excellence Prize",
     "role": "Frontend Engineer",
     "thesis": "Connecting voice detection feedback with a clear recording lifecycle",
     "responsibility": "Expo interfaces, WebSocket state, audio lifecycle, group flows, and statistics UI",
@@ -1046,7 +1046,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
       "Audio lifecycle",
       "Data visualization"
     ],
-    "summary": "An Expo hackathon app connecting voice-detection feedback, group management, and statistics interfaces, awarded the 10th Highthon Excellence Prize.",
+    "summary": "An Expo hackathon app connecting voice-detection feedback, group management, and statistics interfaces, awarded the 11th Highthon Excellence Prize.",
     "evidence": [
       {
         "val": "Voice feedback",
@@ -1098,7 +1098,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
         "id": "outcome",
         "title": "A complete hackathon presentation across the main screens",
         "paragraphs": [
-          "The app connected detection feedback, recording and connection state, group operations, and statistics interfaces and received the 10th Highthon Excellence Prize.",
+          "The app connected detection feedback, recording and connection state, group operations, and statistics interfaces and received the 11th Highthon Excellence Prize.",
           "The project combined fast interface delivery with explicit permission, connection, and audio cleanup sequencing."
         ]
       }
