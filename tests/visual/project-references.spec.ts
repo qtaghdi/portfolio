@@ -21,9 +21,19 @@ for (const locale of ['ko', 'en'] as const) {
       return;
     }
 
+    const nextLink = timeline.locator('..').locator('+ li > a');
+    const originalListHeight = await references.locator('ul').evaluate((node) => node.getBoundingClientRect().height);
     await expect(preview).toBeHidden();
     await timeline.hover();
     await expect(preview).toBeVisible();
+    const [linkBox, previewBox, nextBox] = await Promise.all([
+      timeline.boundingBox(),
+      preview.boundingBox(),
+      nextLink.boundingBox(),
+    ]);
+    expect(previewBox!.x).toBeGreaterThanOrEqual(linkBox!.x + linkBox!.width);
+    expect(previewBox!.y + previewBox!.height).toBeLessThanOrEqual(nextBox!.y);
+    expect(await references.locator('ul').evaluate((node) => node.getBoundingClientRect().height)).toBe(originalListHeight);
     await preview.hover();
     await expect(preview).toBeVisible();
     await page.keyboard.press('Escape');
