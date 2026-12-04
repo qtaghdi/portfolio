@@ -47,7 +47,7 @@ export const copy = {
     detail: {
       back: '작업 목록', role: '역할', focus: '집중한 영역', stack: '기술',
       index: '목차', problem: '문제', decisions: '선택한 방법', outcome: '성과와 배운 점', trace: '참고 자료',
-      live: '프로젝트 사이트', github: 'GitHub 저장소', liveDescription: '프로젝트의 공개 사이트를 열 수 있습니다.', githubDescription: '공개 소스와 저장소의 README를 확인할 수 있습니다.', next: '다음 작업',
+      live: '프로젝트 사이트', github: 'GitHub 저장소', npm: 'npm 패키지', destinations: '프로젝트 바로가기', next: '다음 작업',
     },
     meta: {
       title: '박상민 | 프론트엔드 개발자',
@@ -92,7 +92,7 @@ export const copy = {
     detail: {
       back: 'All work', role: 'Role', focus: 'Focus', stack: 'Stack',
       index: 'Index', problem: 'Problem', decisions: 'Decisions', outcome: 'Outcome', trace: 'References',
-      live: 'Project site', github: 'GitHub repository', liveDescription: 'Open the public project site.', githubDescription: 'Explore the source and the repository README.', next: 'Next work',
+      live: 'Project site', github: 'GitHub repository', npm: 'npm package', destinations: 'Project destinations', next: 'Next work',
     },
     meta: {
       title: 'Park Sangmin | Frontend Engineer',

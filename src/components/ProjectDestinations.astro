@@ -1,0 +1,56 @@
+---
+interface Props {
+  destinations: { kind: string; href: string; label: string }[];
+  label: string;
+}
+const { destinations, label } = Astro.props;
+---
+<nav class="destinations" aria-label={label}>
+  {destinations.map(({ kind, href, label }) => (
+    <a href={href} data-platform={kind} aria-label={label} title={label} target="_blank" rel="noopener noreferrer">
+      {kind === 'github' && <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
+        <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.57 9.57 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+      </svg>}
+      {kind === 'npm' && <svg viewBox="0 0 32 12" width="28" height="12" aria-hidden="true" fill="currentColor">
+        <path fill-rule="evenodd" d="M0 0H32V12H0ZM2 2V10H4V4H6V10H8V2ZM10 2V10H12V8H18V2ZM12 4H16V6H12ZM20 2V10H22V4H24V10H26V4H28V10H30V2Z" />
+      </svg>}
+      {kind === 'site' && <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9.25" />
+        <ellipse cx="12" cy="12" rx="4.3" ry="9.25" />
+        <path d="M2.75 12h18.5" />
+      </svg>}
+    </a>
+  ))}
+</nav>
+<style lang="scss">
+  @use '../styles/tokens' as *;
+  .destinations { display: flex; flex-wrap: wrap; flex-shrink: 0; gap: 4px; max-width: 100%; }
+  a {
+    --destination-color: #{$silver-bright};
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: $silver;
+    transition: color $fast, background-color $fast, border-color $fast;
+  }
+  a[data-platform='npm'] { --destination-color: #b52b2b; }
+  a[data-platform='site'] { --destination-color: #{$accent}; }
+  a:is(:focus-visible, :active) { color: var(--destination-color); background: $black-soft; border-color: $line; }
+  a:focus-visible { outline: 2px solid $accent; outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover { color: var(--destination-color); background: $black-soft; border-color: $line; }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    a:hover:not(:active) svg { animation: icon-pulse 1700ms ease-in-out infinite; }
+  }
+  @keyframes icon-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a { transition: none; }
+  }
+</style>

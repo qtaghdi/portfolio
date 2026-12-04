@@ -49,6 +49,7 @@ const projects = defineCollection({
     tech:       z.array(z.string()),
     link:       z.string().url().optional(),
     github:     z.string().url().optional(),
+    npm:        z.string().url().optional(),
   }),
 });
 

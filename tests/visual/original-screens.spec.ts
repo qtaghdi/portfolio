@@ -147,7 +147,7 @@ test('home uses project branding and Foloom uses its favicon beside the title in
     await ai.click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Oddmash AI');
     await expect(page.locator('.project-hero > img.case-logo')).toHaveAttribute('src', '/projects/oddmash/lead.svg');
-    await expect(page.locator('#trace a[href="https://github.com/Oddmash/oddmash-ai"]')).toBeVisible();
+    await expect(page.locator('.destinations a[href="https://github.com/Oddmash/oddmash-ai"]')).toBeVisible();
     await page.goto(`${prefix}/`);
     const boundra = oddmash.locator(`a[href="${prefix}/projects/boundra"]`);
     await expect(boundra.locator('img')).toHaveAttribute('src', '/projects/boundra/icon.svg');
@@ -188,7 +188,7 @@ test('Foloom shows one localized XLSX editor capture in the case body and links 
     await expect(article.locator('img')).toHaveCount(1);
     await expect(page.locator('.project-hero img')).toHaveCount(0);
     await expect(capture.locator('img')).toHaveAttribute('src', `/projects/document-workspace/editor${prefix ? '-en' : ''}.png`);
-    await expect(page.locator('#trace a[href="https://github.com/qtaghdi/foloom"]')).toBeVisible();
+    await expect(page.locator('.destinations a[href="https://github.com/qtaghdi/foloom"]')).toBeVisible();
     await expect(article).toContainText('PPTX');
   }
 });
