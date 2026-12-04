@@ -1,25 +1,26 @@
 ---
 order: 3
-title: "Bigtablet Intranet"
-titleKo: "사내 인트라넷 앱"
+title: "Everyhive"
+titleKo: "Everyhive"
 group: company
 featured: false
 category: "Company · Flutter App · Production"
 badge: "Flagship"
 year: "2025-2026"
-role: "Flutter 개발자"
+role: "Flutter 앱 및 웹 프론트엔드 개발, 스토어 배너 제작"
 accentColor: emerald
-thesis: "메일은 캐시에서 먼저 열고, 알림은 처리할 문서로 바로 연결했습니다."
-responsibility: "Flutter 앱 셸, 메신저·메일·전자결재 화면, 오프라인 데이터 흐름, 알림 딥링크와 실패 복구 경험"
+thesis: "Flutter 앱의 메일·결재 흐름을 개발하고, 스토어 배너와 랜딩페이지로 출시를 준비했습니다."
+responsibility: "Flutter 앱의 메일·전자결재·알림·교육 기능 개발, 스토어 배너 제작, 랜딩·다운로드 페이지 개발"
 focus:
   - "Flutter app shell"
   - "BLoC architecture"
   - "Offline-first"
   - "Realtime sync"
-summary: "Flutter로 만든 사내 모바일 앱에서 홈·메신저·업무 메뉴를 하나의 앱 셸로 연결하고, 메일·전자결재·알림의 캐시와 실시간 동기화, 딥링크, 부분 실패를 정리했습니다."
+summary: "팀 업무 플랫폼 Everyhive의 Flutter 앱 일부를 개발하고, 스토어 배너와 랜딩·다운로드 페이지를 제작했습니다."
 evidence:
   - {"val": "모바일 업무", "label": "메일·전자결재·일정 등 사내 업무를 모바일에서 확인"}
   - {"val": "알림과 이동", "label": "업무 알림에서 관련 상세 화면으로 바로 연결"}
+  - {"val": "출시", "label": "스토어 배너·스크린샷과 랜딩·다운로드 페이지 제작"}
 metrics: []
 callouts:
   - icon: "01"
@@ -34,18 +35,22 @@ callouts:
     title: "부분 실패를 성공처럼 보이지 않게"
     color: amber
     body: "메일 일괄 작업과 결재 승인에서 전송 실패·일부 성공·늦게 도착한 응답을 구분해 사용자가 실제 결과를 오해하지 않도록 했습니다."
-tech: ["Dart", "Flutter", "BLoC", "SQLite", "WebSocket", "SSE", "FCM"]
+tech: ["Dart", "Flutter", "BLoC", "SQLite", "FCM", "TypeScript", "Next.js"]
+link: "https://everyhive.com/"
+webApp: "https://app.everyhive.com/"
+appStore: "https://apps.apple.com/kr/app/everyhive/id6825269726"
+googlePlay: "https://play.google.com/store/apps/details?id=com.everyhive.app"
 ---
 
 import ProjectScreenshot from '../../components/ProjectScreenshot.astro';
 
 ## 연결이 불안정해도 이어지는 업무
 
-사내 인트라넷은 Flutter로 만든 iOS·Android 모바일 앱입니다. 홈, 메신저, 전체 업무의 3탭 앱 셸 안에서 메일, 전자결재, 일정, 문서, 조직 정보, 내선전화가 함께 움직입니다. 모바일에서는 연결이 끊기거나 앱이 종료된 상태에서 알림을 누르는 일이 흔하고, 목록과 상세 데이터가 서로 다른 시점에 갱신되기도 합니다. 정상적인 API 응답만 가정하면 사용자는 방금 읽은 내용이 사라지거나, 잘못된 화면에 도착하거나, 실패한 일괄 작업을 성공으로 오해할 수 있었습니다.
+Everyhive는 메신저, 문서, 프로젝트, 결재를 한곳에서 쓰는 팀 업무 플랫폼입니다. 저는 Flutter로 만든 iOS·Android 앱의 메일·결재·알림·교육 흐름에 기여했습니다. 홈, 메신저, 전체 업무의 3탭 앱 셸 안에서 메일, 전자결재, 일정, 문서, 조직 정보, 내선전화가 함께 움직입니다. 모바일에서는 연결이 끊기거나 앱이 종료된 상태에서 알림을 누르는 일이 흔하고, 목록과 상세 데이터가 서로 다른 시점에 갱신되기도 합니다. 정상적인 API 응답만 가정하면 사용자는 방금 읽은 내용이 사라지거나, 잘못된 화면에 도착하거나, 실패한 일괄 작업을 성공으로 오해할 수 있었습니다.
 
 웹과 모바일의 기능 차이도 문제였습니다. 즐겨찾기, 알림 수준, 섹션 상태가 플랫폼마다 다르면 같은 계정을 사용해도 다른 제품처럼 느껴집니다. 기능을 추가하는 것만큼 여러 채널의 상태를 같은 의미로 유지하는 일이 중요했습니다.
 
-<ProjectScreenshot projectKey="intranet" />
+<ProjectScreenshot projectKey="everyhive" />
 
 ## 캐시와 요청 상태를 다루는 방식
 
@@ -57,7 +62,7 @@ import ProjectScreenshot from '../../components/ProjectScreenshot.astro';
 
 알림은 도착 자체보다 목적지까지의 연결을 중심으로 정리했습니다. FCM 토큰을 최초 발급에만 의존하지 않고 회전 스트림에서 다시 등록했으며, 종료 상태에서 시작해도 메일과 결재 알림이 해당 문서로 이동하도록 초기 라우팅 순서를 보강했습니다. 음소거한 채널은 연결 중에도 알림 상태에 반영되게 했습니다.
 
-<ProjectScreenshot projectKey="intranet" screen="approval" />
+<ProjectScreenshot projectKey="everyhive" screen="approval" />
 
 ### 3. 일괄 처리에서 실패한 항목만 다시 시도
 
@@ -71,6 +76,10 @@ import ProjectScreenshot from '../../components/ProjectScreenshot.astro';
 
 서버의 `lastPositionSec`는 응답 모델부터 자체 영상 플레이어와 YouTube 재생 경로까지 전달했습니다. 화면을 다시 열었을 때 저장된 학습 위치를 복원하며, 완료 여부는 서버가 확정한 결과로 갱신합니다.
 
-## 사용자가 신뢰할 수 있는 업무 흐름
+## 스토어 배너와 랜딩페이지 제작
 
-메일은 캐시에서 시작해 서버 응답으로 갱신하고, 알림은 처리할 메일과 결재 문서로 바로 연결됩니다. 일괄 작업에서는 항목별 처리 결과를 확인할 수 있습니다. 교육 영상은 서버가 저장한 위치에서 다시 재생하며, 완료 표시도 서버의 응답을 따릅니다.
+Google Play 소개용 배너를 제작했습니다. 스토어 스크린샷은 데모 계정의 화면을 바탕으로 메신저, 결재, 일정, 문서 사용 흐름을 보여주고, 한국어·영어와 휴대폰·태블릿에 맞춰 구성했습니다.
+
+한국어·영어 랜딩페이지를 개발하고 다운로드 페이지를 연결했습니다. 마우스나 트랙패드로 볼 때는 스크롤에 따라 소개 화면이 전환되고, 터치 기기에서는 각 섹션이 순서대로 이어지도록 구성했습니다. 다운로드 페이지에는 스토어 버튼과 QR을 배치했습니다.
+
+<ProjectScreenshot projectKey="everyhive" screen="store-banner" />

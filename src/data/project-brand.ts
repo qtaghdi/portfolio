@@ -2,7 +2,7 @@ export const projectIcons: Record<string, string> = {
   'design-system': '/projects/design-system/favicon.png',
   notiiv: '/projects/notiiv/favicon.svg',
   'document-workspace': '/projects/document-workspace/favicon.svg',
-  intranet: '/projects/intranet/icon.png',
+  everyhive: '/projects/everyhive/favicon.svg',
   'oddmash-agents': '/projects/oddmash/lead.svg',
   boundra: '/projects/boundra/icon.svg',
   juliya: '/projects/juliya/favicon.svg',

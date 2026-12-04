@@ -37,10 +37,28 @@ test('detail headers separate direct destinations from references and keep the p
     await expect(nav.locator('a[data-platform="npm"]')).toHaveAttribute('href', 'https://www.npmjs.com/package/@bigtablet/design-system');
 
     await page.goto(`${prefix}/projects/notiiv/`);
-    await expect(nav.getByRole('link')).toHaveCount(1);
-    await expect(nav.getByRole('link')).toHaveAttribute('href', 'https://notiiv.ai/');
+    await expect(nav.getByRole('link')).toHaveCount(3);
+    await expect(nav.locator('a[data-platform="site"]')).toHaveAttribute('href', 'https://notiiv.ai/');
+    await expect(nav.getByRole('link', { name: 'App Store', exact: true })).toHaveAttribute('href', 'https://apps.apple.com/kr/app/id6773244650');
+    await expect(nav.getByRole('link', { name: 'Google Play', exact: true })).toHaveAttribute('href', 'https://play.google.com/store/apps/details?id=ai.notiiv');
 
-    await page.goto(`${prefix}/projects/intranet/`);
+    await page.goto(`${prefix}/projects/everyhive/`);
+    const everyhiveDestinations = [
+      [prefix ? 'Website' : '소개 사이트', 'https://everyhive.com/'],
+      [prefix ? 'Web app' : '웹 앱', 'https://app.everyhive.com/'],
+      ['App Store', 'https://apps.apple.com/kr/app/everyhive/id6825269726'],
+      ['Google Play', 'https://play.google.com/store/apps/details?id=com.everyhive.app'],
+    ];
+    await expect(nav.getByRole('link')).toHaveCount(everyhiveDestinations.length);
+    for (const [label, href] of everyhiveDestinations) {
+      const destination = nav.getByRole('link', { name: label, exact: true });
+      await expect(destination).toHaveText(label);
+      await expect(destination).toHaveAttribute('href', href);
+      await expect(destination).toBeVisible();
+      await expect(page.locator(`#trace a[href="${href}"]`)).toHaveCount(0);
+    }
+
+    await page.goto(`${prefix}/projects/figma-plugin/`);
     await expect(nav).toHaveCount(0);
 
     await page.goto(`${prefix}/`);

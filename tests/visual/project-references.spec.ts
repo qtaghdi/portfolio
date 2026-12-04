@@ -63,7 +63,7 @@ for (const locale of ['ko', 'en'] as const) {
 
 test('diagram captions describe the mechanism without apologizing for illustrative data', async ({ page }) => {
   for (const prefix of ['', '/en']) {
-    for (const slug of ['boundra', 'oddmash-agents', 'intranet']) {
+    for (const slug of ['boundra', 'oddmash-agents', 'everyhive']) {
       await page.goto(`${prefix}/projects/${slug}/`);
       await expect(page.locator('.case-content')).not.toContainText(/실제 제품 로그 캡처|실제 로그 캡처|시간 수치는 측정하지|not a (captured product log|log capture)|not measured timing/i);
     }

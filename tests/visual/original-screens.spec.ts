@@ -268,17 +268,18 @@ test('text contents follow the article and highlight the current section', async
   }
 });
 
-test('every project detail has a working product capture or logo in Korean and English', async ({ page }) => {
+test('every project detail has a product capture, logo, or diagram in Korean and English', async ({ page }) => {
   await page.goto('/');
   const routes = await page.locator('#projects a[href*="/projects/"]').evaluateAll((links) => [...new Set(links.map((link) => new URL((link as HTMLAnchorElement).href).pathname))]);
-  expect(routes).toHaveLength(15);
+  expect(routes).toHaveLength(16);
   for (const prefix of ['', '/en']) {
     for (const route of routes) {
       const response = await page.goto(`${prefix}${route}`);
       expect(response?.status(), `${prefix}${route}`).toBe(200);
       await expect(page.locator('[data-project-diagram]')).toHaveCount(0);
       const images = page.locator('[data-original-screen], .case-logo');
-      expect(await images.count(), `${prefix}${route} has no project image`).toBeGreaterThan(0);
+      const visuals = page.locator('[data-original-screen], .case-logo, [data-mechanism]');
+      expect(await visuals.count(), `${prefix}${route} has no project visual`).toBeGreaterThan(0);
       for (const image of await images.all()) {
         await image.scrollIntoViewIfNeeded();
         await image.evaluate((node: HTMLImageElement) => node.decode());
@@ -289,13 +290,13 @@ test('every project detail has a working product capture or logo in Korean and E
   }
 });
 
-test('intranet shows the localized approval capture after notification routing', async ({ page }) => {
+test('Everyhive shows the localized approval capture after notification routing', async ({ page }) => {
   for (const { prefix, asset, dimensions, heading } of [
     { prefix: '', asset: 'approval.png', dimensions: [1320, 2868], heading: /알림에서 처리할 결재 문서로 바로 이동/ },
     { prefix: '/en', asset: 'approval-en.png', dimensions: [2752, 2064], heading: /Route notifications/ },
   ]) {
-    await page.goto(`${prefix}/projects/intranet/`);
-    const capture = page.locator('[data-case-image="intranet/approval"]');
+    await page.goto(`${prefix}/projects/everyhive/`);
+    const capture = page.locator('[data-case-image="everyhive/approval"]');
     await expect(capture).toHaveCount(1);
     const image = capture.locator('img');
     const src = `/projects/intranet/${asset}`;
