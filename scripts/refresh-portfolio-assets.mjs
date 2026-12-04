@@ -81,6 +81,8 @@ try {
   const files = await htmlFiles(dist);
   let count = 0;
   for (const file of files) {
+    const html = await readFile(file, 'utf8');
+    if (/<meta http-equiv="refresh" content="0;url=[^"]+">/.test(html)) continue;
     const route = '/' + file.slice(dist.length + 1).replace(/index\.html$/, '');
     await page.goto(origin + route);
     const data = await page.evaluate(() => ({
