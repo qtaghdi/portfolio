@@ -58,7 +58,7 @@ const { references } = Astro.props;
   @use '../styles/tokens' as *;
   project-references { display: block; }
   .reference-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid $line; }
-  .reference-item { position: relative; padding: 3px 0; border-bottom: 1px solid $line; }
+  .reference-item { padding: 3px 0; border-bottom: 1px solid $line; }
   .reference-item a {
     display: inline-flex;
     align-items: center;
@@ -77,21 +77,18 @@ const { references } = Astro.props;
   .reference-item svg { flex-shrink: 0; }
   .reference-note { margin: -1px 0 12px; color: $silver; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
   @media (min-width: 681px) and (hover: hover) and (pointer: fine) {
-    .reference-note {
-      display: none;
-      position: absolute;
-      z-index: 2;
-      inset: calc(100% - 5px) auto auto 0;
-      width: max-content;
-      max-width: min(420px, 100%);
-      margin: 0;
-      padding: 10px 14px;
-      border: 1px solid $line-bright;
-      border-radius: 4px;
-      background: $black;
-      box-shadow: 0 4px 12px rgb(24 24 27 / 9%);
+    .reference-item {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: center;
+      gap: 20px;
     }
-    .reference-item:not([data-dismissed]):has(> a:hover, > a:focus-visible, > .reference-note:hover) > .reference-note { display: block; }
-    .reference-item:has(> a:hover, > .reference-note:hover) > .reference-note { z-index: 3; }
+    .reference-item a { justify-self: start; }
+    .reference-note {
+      visibility: hidden;
+      margin: 0;
+      padding: 6px 0;
+    }
+    .reference-item:not([data-dismissed]):is(:hover, :has(> a:focus-visible)) > .reference-note { visibility: visible; }
   }
 </style>
