@@ -82,12 +82,13 @@ const cap = captions[id];
       <div class="panel-title">{t('이전 · 테마별로 따로 쌓기', 'Before · Independent theme columns')}</div>
       <div class="variant-columns">
         <div class="variant-stack">
-          <span>{t('밝은 테마', 'Light theme')}</span>
+          <span>{t('밝은 테마 · 데스크톱', 'Light · Desktop')}</span>
           <div class="variant-frame tall">{t('목록', 'List')}</div>
           <div class="variant-frame">{t('상세', 'Detail')}</div>
+          <div class="variant-frame">{t('편집', 'Edit')}</div>
         </div>
         <div class="variant-stack">
-          <span>{t('어두운 테마', 'Dark theme')}</span>
+          <span>{t('어두운 테마 · 모바일', 'Dark · Mobile')}</span>
           <div class="variant-frame dark">{t('목록', 'List')}</div>
           <div class="variant-frame dark">{t('상세', 'Detail')}</div>
         </div>
@@ -97,11 +98,12 @@ const cap = captions[id];
     <div class="diagram-panel changed">
       <div class="panel-title">{t('이후 · 같은 화면을 한 행에 맞추기', 'After · Align variants by screen')}</div>
       <div class="variant-grid">
-        <span>{t('밝은 테마', 'Light theme')}</span><span>{t('어두운 테마', 'Dark theme')}</span>
+        <span>{t('밝은 테마 · 데스크톱', 'Light · Desktop')}</span><span>{t('어두운 테마 · 모바일', 'Dark · Mobile')}</span>
         <div class="variant-frame tall">{t('목록', 'List')}</div><div class="variant-frame dark">{t('목록', 'List')}</div>
         <div class="variant-frame">{t('상세', 'Detail')}</div><div class="variant-frame dark">{t('상세', 'Detail')}</div>
+        <div class="variant-frame">{t('편집', 'Edit')}</div><div class="variant-frame missing">{t('변형 없음', 'No variant')}</div>
       </div>
-      <p class="graph-note">{t('가장 높은 프레임을 기준으로 다음 행이 시작됩니다.', 'The next row starts after the tallest frame.')}</p>
+      <p class="graph-note">{t('가장 높은 프레임 아래에서 다음 행이 시작되고, 편집 화면의 모바일 칸은 비워 둡니다.', 'The next row starts after the tallest frame. The mobile edit slot stays empty.')}</p>
     </div>
   </div>}
   {id === 'everyhive' && <table class="decision-table"><thead><tr><th>{t('화면 시점', 'Screen stage')}</th><th>{t('네트워크만 조회', 'Network only')}</th><th>{t('캐시 우선 조회', 'Cache first')}</th></tr></thead><tbody><tr><th scope="row">{t('열기', 'Open')}</th><td>{t('응답 대기', 'Waiting')}</td><td class="ok">{t('SQLite 메일 표시', 'Show SQLite mail')}</td></tr><tr><th scope="row">{t('응답 전', 'Before response')}</th><td>{t('최신 결과 없음', 'No live result')}</td><td>{t('이전 메일 읽기', 'Read cached mail')}</td></tr><tr><th scope="row">{t('응답 후', 'After response')}</th><td>{t('결과 표시', 'Show results')}</td><td class="ok">{t('최신 결과로 갱신', 'Refresh with live results')}</td></tr></tbody></table>}
@@ -123,6 +125,7 @@ const cap = captions[id];
   .variant-stack { display: grid; gap: 8px; }
   .variant-stack > span, .variant-grid > span { color: $silver; font-size: 12px; }
   .variant-frame { display: grid; place-items: center; min-height: 34px; padding: 4px; border: 1px solid $line-bright; border-radius: 5px; background: $black; color: $silver-bright; font-size: 12px; }
+  .variant-frame.missing { border-style: dashed; color: $gunmetal; }
   .variant-frame.tall { min-height: 58px; }
   .variant-frame.dark { border-color: #353b48; background: #353b48; color: #fff; }
   .panel-title { font-size: 14px; font-weight: 600; margin: 0 0 16px; color: $silver-bright; }

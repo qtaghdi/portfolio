@@ -125,7 +125,7 @@ try {
   const height = await previewEnd.evaluate((node) => Math.ceil(node.getBoundingClientRect().bottom + 24));
   await page.setViewportSize({ width: 1440, height });
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-  await page.locator('#projects img').evaluateAll((images) => {
+  await page.locator('#projects img, #other-work img').evaluateAll((images) => {
     const inPreview = images.filter((image) => !image.closest('details:not([open])') && image.getBoundingClientRect().bottom <= window.innerHeight);
     return Promise.all(inPreview.map((image) => image.decode()));
   });

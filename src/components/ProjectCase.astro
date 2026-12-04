@@ -24,6 +24,7 @@ const data = locale === 'en' ? { ...project.data, ...translation } : project.dat
 const dictionary = copy[locale].detail;
 const groupLabels = locale === 'ko' ? { company: '회사 프로젝트', team: '협업 프로젝트', personal: '개인 프로젝트' } : { company: 'Company project', team: 'Team project', personal: 'Personal project' };
 const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const workAnchor = project.data.featured ? 'projects' : key === 'figma-plugin' ? 'experience' : 'other-work';
 const currentIndex = allProjects.findIndex((item) => item.slug === project.slug);
 const nextProject = allProjects[(currentIndex + 1) % allProjects.length];
 const nextData = locale === 'en' ? { ...nextProject.data, ...projectEn[projectKey(nextProject.slug)] } : nextProject.data;
@@ -55,7 +56,7 @@ const references = data.traceLinks
   <Navbar locale={locale} />
   <main id="main-content" class="project-page">
     <header class="project-hero shell">
-      <a class="back-link" href={`${localePath(locale)}#projects`}><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M16 10H4m5-5-5 5 5 5" /></svg>{dictionary.back}</a>
+      <a class="back-link" href={`${localePath(locale)}#${workAnchor}`}><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M16 10H4m5-5-5 5 5 5" /></svg>{dictionary.back}</a>
       <div class="project-heading">
         <h1>{data.title}</h1>
         {destinations.length > 0 && <ProjectDestinations destinations={destinations} label={dictionary.destinations} showLabels={showDestinationLabels} />}

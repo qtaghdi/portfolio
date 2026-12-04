@@ -15,9 +15,7 @@ export const copy = {
     hero: {
       eyebrow: 'Frontend Engineer · Daegu, Korea',
       lines: ['프론트엔드 개발자', '박상민입니다.'],
-      description: 'Bigtablet에서 Notiiv의 고객 일괄 등록을 개선하고, 공통 디자인 시스템을 네 웹 앱에 적용했습니다.',
-      designSystem: '디자인 시스템',
-      cta: '작업 보기',
+      description: 'Bigtablet에서 제품 화면과 여러 웹 앱이 함께 쓰는 디자인 시스템을 개발합니다.',
     },
     selected: {
       kicker: 'SELECTED WORK',
@@ -61,9 +59,7 @@ export const copy = {
     hero: {
       eyebrow: 'Frontend Engineer · Daegu, Korea',
       lines: ['Frontend engineer', 'Park Sangmin.'],
-      description: 'At Bigtablet, I improved customer import in Notiiv and rolled out shared design system changes across four web apps.',
-      designSystem: 'Design system',
-      cta: 'Selected work',
+      description: 'At Bigtablet, I build product interfaces and a design system shared across web apps.',
     },
     selected: {
       kicker: 'SELECTED WORK',

@@ -4,11 +4,11 @@
 
 [포트폴리오](https://park-sangmin.vercel.app/) · [English](https://park-sangmin.vercel.app/en/) · [GitHub](https://github.com/qtaghdi)
 
-[![GitHub 프로필, 대표 프로젝트와 Juliya를 담은 포트폴리오 화면](docs/images/portfolio-preview.png)](https://park-sangmin.vercel.app/)
+[![프로필, Bigtablet 경력과 주요 작업을 담은 포트폴리오 화면](docs/images/portfolio-preview.png)](https://park-sangmin.vercel.app/)
 
 ## 포트폴리오 구성
 
-- **대표 프로젝트**에는 Bigtablet Design System, Notiiv, Foloom, OWKR Community Tools에서 맡은 역할과 설계 과정을 담았습니다.
+- **경력**에는 Notiiv, Bigtablet Design System, Everyhive를 주요 작업으로 소개하고, Figma 플러그인과 회사 홈페이지 기여를 연결했습니다.
 - **Foloom**은 DOCX, XLSX, PPTX를 여는 로컬 문서 작업대입니다. [공개 소스와 로컬 빌드 안내](https://github.com/qtaghdi/foloom)를 볼 수 있습니다.
 - **Oddmash**에는 Oddmash AI, Boundra, Juliya, Interaction Inspector 작업을 모았습니다. [Oddmash 섹션](https://park-sangmin.vercel.app/#oddmash) · [Oddmash 공식 사이트](https://oddmash.github.io/oddmash-website/)
 - **Oddmash UI와 Mobile**은 하나의 저장소로 통합했고 개발 중입니다. [통합 작업 공간 문서](https://github.com/Oddmash/oddmash-ui/blob/main/docs/mobile-workspace.md)

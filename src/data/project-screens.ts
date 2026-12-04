@@ -14,11 +14,6 @@ export const supplementalScreens: Record<string, SupplementalScreen[]> = {
       ko: '이전 버전 메인 화면 · 2026.06.23 공개 릴리스 1.13.20을 로컬에서 실행해 캡처',
       en: 'Previous homepage · Captured locally from public release 1.13.20 (June 23, 2026)',
     },
-    {
-      src: '/projects/homepage/previous-application.jpg', width: 960, height: 960,
-      ko: '이전 버전의 채용 지원서 · 개인정보를 입력하지 않은 상태',
-      en: 'Recruitment application form from the previous version, shown without personal data',
-    },
   ],
   marker: [
     {
@@ -121,6 +116,11 @@ export const supplementalScreens: Record<string, SupplementalScreen[]> = {
 };
 
 export const primaryScreens: Record<string, SupplementalScreen> = {
+  homepage: {
+    src: '/projects/homepage/previous-application.jpg', width: 960, height: 960,
+    ko: '이전 버전의 채용 지원서 · 개인정보를 입력하지 않은 상태',
+    en: 'Recruitment application form from the previous version, shown without personal data',
+  },
   'interaction-inspector': {
     src: '/projects/interaction-inspector/inspector-demo.png', width: 1280, height: 720,
     ko: 'Chromium 데모에서 Interaction Inspector로 버튼의 포커스 상태와 DOM 이벤트를 확인하는 화면',
@@ -150,6 +150,7 @@ export function caseScreen(project: string, screen: string = 'primary'): Supplem
 }
 
 const englishPlacements: Record<string, [section: string, subsection: number | null, screen: string][]> = {
+  homepage: [['application', null, 'primary'], ['responsive', null, 'previous-home']],
   marker: [
     ['decisions', 1, 'choose-emotion'], ['decisions', 1, 'write-memory'],
     ['decisions', 2, 'map-all'], ['decisions', 2, 'map-excitement'],
