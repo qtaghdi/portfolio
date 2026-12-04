@@ -89,7 +89,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
         id: 'portfolio-typography',
         title: 'Line breaks in the portfolio',
         paragraphs: [
-          'A sentence reads differently as the viewport changes. I checked where Korean words and phrases broke in the portfolio and adopted Kowrap to measure the available width and choose line breaks. The Korean home and project pages now use its successor, Juliya v0.4.3.',
+          'A sentence reads differently as the viewport changes. I checked where Korean words and phrases broke in the portfolio and adopted Kowrap to measure the available width and choose line breaks. The Korean home and project pages now use its successor, Juliya.',
         ],
       },
       {
@@ -402,20 +402,6 @@ export const projectEn: Record<string, ProjectTranslation> = {
                         "Migration documentation records consumer CSS and theme requirements. Four Notiiv apps reference the package. The result is a dependency-aligned distribution model with CSS-driven overlay motion.",
                         "On October 27, 2026, I added light and dark visual regression checks for core components in the CI Playwright environment. Failures retain actual, diff, and candidate baseline images; intended updates import baselines from that CI run. The Button captures below are the committed CI baselines."
                     ]
-                }
-            ],
-            "links": [
-                {
-                    "label": "Per-component distribution commit",
-                    "href": "https://github.com/Bigtablet/bigtablet-design-system/commit/3a9c75010f1f0aeae551e2127e7c4b5f1e7a355e"
-                },
-                {
-                    "label": "CSS motion migration commit",
-                    "href": "https://github.com/Bigtablet/bigtablet-design-system/commit/32972ad735ff921c2bfc1fa84867cfb50dd1dc96"
-                },
-                {
-                    "label": "Consumer migration guidance",
-                    "href": "https://github.com/Bigtablet/bigtablet-design-system/blob/develop/docs/MIGRATION.md"
                 }
             ]
         }
@@ -737,7 +723,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
           "title": "Collaboration implementation and checks",
           "paragraphs": [
             "Sessions store participant IDs, order, and team positions. Validation rejects duplicate IDs and incomplete placements. Polling distinguishes pending edits from read responses and skips unnecessary background-tab requests.",
-            "PR #10 tests revision increments and stale-write rejection with a Redis test double; this is separate from live Redis concurrency testing. PR #17 adds editor presence."
+            "A Redis test double verifies revision increments and stale-write rejection. Live Redis load testing is separate. Editor presence shows who is working on the same match."
           ]
         }
       },
@@ -776,8 +762,8 @@ export const projectEn: Record<string, ProjectTranslation> = {
           "title": "Backup and deletion verification scope",
           "paragraphs": [
             "Cleanup previews by default and aborts before deletion when creation records are invalid. It does not follow links or unrelated files.",
-            "PR #19 records isolated erasure and restore checks; PR #20 records a live backup inspection. Deletion requests are not replayed automatically and require the request-ledger procedure.",
-            "The October 29, 2026 record in Gather Bot PR #20 checks 13 VM backups and 5 Mac backups using temporary databases, and three deletion and recovery scenarios in an isolated production image. No real deletion requests had been received, so the complete request, deletion across all copies, and response process was not verified."
+            "Erasure and restore were checked in isolation and against production backups. After restoring a backup, existing deletion requests are reapplied manually using the request ledger.",
+            "The October 29, 2026 backup inspection checked 13 VM backups and 5 Mac backups using temporary databases, and three deletion and recovery scenarios in an isolated production image. No real deletion requests had been received, so the complete request, deletion across all copies, and response process was not verified."
           ]
         }
       },
@@ -1032,20 +1018,20 @@ export const projectEn: Record<string, ProjectTranslation> = {
           {
             "title": "One contract for execution start, events, and completion",
             "paragraphs": [
-              "In PR #1, I added the capture contract in packages/protocol and connected zsh shell capture, Rust ingestion, and the runs interface. External execution records are included in the desktop Runs list with their output and completion information.",
+              "I added the capture contract in packages/protocol and connected zsh shell capture, Rust ingestion, and the runs interface. External execution records are included in the desktop Runs list with their output and completion information.",
               "VS Code and JetBrains use the same capture flow rather than independent record formats. Each integration can evolve while retaining a shared contract for the desktop reader."
             ]
           },
           {
             "title": "Separate the existing desktop responsibilities",
             "paragraphs": [
-              "In PR #4, I split the existing Rust entry point into authentication, captured-run, project, and integration modules. Renderer components, services, and settings were also separated, preserving behavior while making the responsibilities easier to change independently."
+              "I split the existing Rust entry point into authentication, captured-run, project, and integration modules. Renderer components, services, and settings were also separated, preserving behavior while making the responsibilities easier to change independently."
             ]
           },
           {
             "title": "Collaborate on the same integration boundary",
             "paragraphs": [
-              "Another contributor updated central captured-run storage in PR #2, including VS Code tests and diagnostics. The team refined record creation, storage paths, and integration diagnostics around the same collection flow."
+              "Another contributor updated central captured-run storage, including VS Code tests and diagnostics. The team refined record creation, storage paths, and integration diagnostics around the same collection flow."
             ]
           }
         ]

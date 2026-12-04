@@ -18,22 +18,20 @@ evidence:
   - {"val": "시간을달리는소녀", "label": "Discord에서 내전 모집·참가 신청·티어 수집·대기실 안내를 처리"}
   - {"val": "OWKR Docs", "label": "참가자와 운영진이 내전 규칙·참가 방법·봇 이용 안내를 확인"}
 traceLinks:
-  - { label: "티어 삭제와 복원 검증 PR #19", labelEn: "Tier erasure and recovery PR #19", href: "https://github.com/Overwatch-KR/owkr-gather-bot/pull/19" }
-  - { label: "실제 백업 복원 점검 PR #20", labelEn: "Live backup restore record PR #20", href: "https://github.com/Overwatch-KR/owkr-gather-bot/pull/20" }
-  - { label: "Match 공동 편집 PR #10", labelEn: "Match collaboration PR #10", href: "https://github.com/Overwatch-KR/owkr-balance/pull/10" }
-  - { label: "접속자 표시 PR #17", labelEn: "Editor presence PR #17", href: "https://github.com/Overwatch-KR/owkr-balance/pull/17" }
-  - { label: "경기 종료 흐름과 피어리스 밴 PR #35", labelEn: "Match completion and fearless bans PR #35", href: "https://github.com/Overwatch-KR/owkr-balance/pull/35" }
-  - { label: "시험 시간 제어 PR #4", labelEn: "Exam time controls PR #4", href: "https://github.com/Overwatch-KR/owkr-exam/pull/4" }
-  - { label: "테스트 응시 분리 PR #5", labelEn: "Test attempt separation PR #5", href: "https://github.com/Overwatch-KR/owkr-exam/pull/5" }
-  - { label: "관리자 시험 웹", labelEn: "Admin exam site", href: "https://owkr-exam.vercel.app/" }
-  - { label: "운영 가이드", labelEn: "Operations guide", href: "https://overwatch-kr.github.io/owkr-docs/" }
-  - { label: "시간을달리는소녀 저장소", labelEn: "시간을달리는소녀 repository", href: "https://github.com/Overwatch-KR/owkr-gather-bot" }
-  - { label: "운영 문서 저장소", labelEn: "Operations docs repository", href: "https://github.com/Overwatch-KR/owkr-docs" }
+  - { label: "팀 배정 운영 도구", labelEn: "Team balancing tool", href: "https://owkr-internal-balance.vercel.app/", description: "운영자가 팀을 배정하고 경기 정보를 관리하는 화면입니다.", descriptionEn: "The operator interface for balancing teams and managing match information." }
+  - { label: "티어 기록 삭제와 복원 검사", labelEn: "Tier erasure and recovery checks", href: "https://github.com/Overwatch-KR/owkr-gather-bot/pull/19", description: "격리 환경에서 기록 삭제와 복원 절차를 검증한 변경입니다.", descriptionEn: "Records erasure and restore checks for tier data in an isolated environment." }
+  - { label: "운영 백업 복원 점검", labelEn: "Production backup restore checks", href: "https://github.com/Overwatch-KR/owkr-gather-bot/pull/20", description: "VM과 Mac 백업을 임시 DB로 복원해 무결성을 확인한 기록입니다.", descriptionEn: "Records integrity checks after restoring VM and Mac backups into temporary databases." }
+  - { label: "경기 정보 공동 편집", labelEn: "Collaborative match editing", href: "https://github.com/Overwatch-KR/owkr-balance/pull/10", description: "리비전을 비교해 뒤늦게 도착한 저장이 최신 경기 정보를 덮어쓰지 않도록 합니다.", descriptionEn: "Shows how revision checks keep late writes from overwriting newer match data." }
+  - { label: "공동 편집자 표시", labelEn: "Showing active editors", href: "https://github.com/Overwatch-KR/owkr-balance/pull/17", description: "다른 관리자가 같은 경기를 편집하고 있는지 보여주는 기능입니다.", descriptionEn: "Shows when other admins are editing the same match." }
+  - { label: "경기 종료와 피어리스 밴", labelEn: "Match completion and fearless bans", href: "https://github.com/Overwatch-KR/owkr-balance/pull/35", description: "경기를 마무리할 때의 상태 전이와 피어리스 밴을 적용하는 흐름을 정리했습니다.", descriptionEn: "Covers how matches finish and how fearless bans are applied." }
+  - { label: "관리자 시험 시간 제어", labelEn: "Admin exam timing controls", href: "https://github.com/Overwatch-KR/owkr-exam/pull/4", description: "운영자가 시험 응시 시간을 제어하는 변경입니다.", descriptionEn: "Shows how operators control when an exam can be taken." }
+  - { label: "테스트 응시와 운영 응시 분리", labelEn: "Separating test and live attempts", href: "https://github.com/Overwatch-KR/owkr-exam/pull/5", description: "검증용 응시가 실제 운영 응시 기록과 섞이지 않도록 나눴습니다.", descriptionEn: "Keeps test attempts separate from live exam records." }
+  - { label: "관리자 시험 웹", labelEn: "Admin exam site", href: "https://owkr-exam.vercel.app/", description: "관리자 선발 시험에 사용하는 웹 서비스입니다.", descriptionEn: "The web service used for the admin selection exam." }
+  - { label: "운영 가이드", labelEn: "Operations guide", href: "https://overwatch-kr.github.io/owkr-docs/", description: "내전 참가와 운영 절차를 확인할 수 있는 공개 문서입니다.", descriptionEn: "Public documentation for joining and running community matches." }
 metrics: []
 callouts: []
 tech: ["TypeScript", "Python", "Svelte", "React", "SvelteKit", "Astro", "Redis", "PostgreSQL", "SQLite"]
 github: "https://github.com/Overwatch-KR/owkr-balance"
-link: "https://owkr-internal-balance.vercel.app/"
 ---
 
 import ProjectScreenshot from '../../components/ProjectScreenshot.astro';
@@ -63,9 +61,9 @@ OWKR 운영진은 참가 명단을 확인하고 팀을 편성하는 한편, 운�
 
 공유 세션은 Discord ID·참가 순서·팀 위치를 중심으로 구성하고, 중복 ID와 불완전한 팀 위치를 거부합니다. 화면 동기화는 polling을 사용하며 저장 중인 변경과 조회 응답을 구분하고 숨겨진 탭의 불필요한 조회를 줄였습니다.
 
-저장소 테스트는 revision 증가와 stale 저장의 거절을 확인합니다. Redis 테스트 대역을 사용하는 검사이며, 실제 Redis의 동시 요청 부하 검증과는 구분합니다. 구현은 [공동 편집 PR #10](https://github.com/Overwatch-KR/owkr-balance/pull/10)과 [접속자 표시 PR #17](https://github.com/Overwatch-KR/owkr-balance/pull/17)에 있습니다.
+Redis 테스트 대역으로 리비전이 증가하고 오래된 저장 요청이 거절되는지 확인했습니다. 실제 Redis의 동시 요청 부하 검증은 별도입니다.
 
-[PR #20](https://github.com/Overwatch-KR/owkr-gather-bot/pull/20)의 2026년 10월 29일 점검 기록에서는 VM 백업 13개와 Mac 백업 5개를 임시 DB로 복사해 초기화와 무결성을 확인했습니다. 운영 이미지를 격리한 삭제·복원 시나리오 3개도 통과했습니다. 실제 삭제 요청은 없어 요청 접수부터 모든 복사본 삭제와 회신까지의 전체 절차를 검증한 것은 아닙니다.
+2026년 10월 29일 백업 점검에서는 VM 백업 13개와 Mac 백업 5개를 임시 DB로 복사해 초기화와 무결성을 확인했습니다. 운영 이미지를 격리한 삭제·복원 시나리오 3개도 통과했습니다. 실제 삭제 요청은 없어 요청 접수부터 모든 복사본 삭제와 회신까지의 전체 절차를 검증한 것은 아닙니다.
 
 </details>
 
@@ -100,7 +98,7 @@ Discord에서 같은 시각의 내전 두 개를 모집할 수 있도록 모집 
 
 백업 정리는 미리보기와 실제 적용을 구분하고, 생성 기록이 잘못됐으면 삭제 전에 중단합니다. 링크와 관계없는 파일은 정리 대상으로 따라가지 않습니다.
 
-[삭제·복원 검사 PR #19](https://github.com/Overwatch-KR/owkr-gather-bot/pull/19)와 [실제 백업 점검 PR #20](https://github.com/Overwatch-KR/owkr-gather-bot/pull/20)에 격리 테스트와 운영 점검을 구분해 기록했습니다. 삭제 요청을 자동으로 재적용하는 기능은 없으므로 요청 대장에 따른 수동 절차가 필요합니다.
+삭제·복원은 격리 환경과 운영 백업을 나눠 점검했습니다. 백업에서 복원할 때 기존 삭제 요청은 요청 대장을 따라 수동으로 다시 적용합니다.
 
 </details>
 

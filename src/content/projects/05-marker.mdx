@@ -16,9 +16,8 @@ summary: "감정과 장소를 지도 위에 기록하고 공유하는 Kakao Map 
 evidence:
   - {"val": "감정 지도", "label": "장소에 감정·이야기·사진을 남기고 지도에서 다른 기록을 탐색"}
 traceLinks:
-  - {"label": "프런트엔드·백엔드 API 명세", "labelEn": "Frontend and backend API contract", "href": "https://github.com/highthon-12/marker-web/blob/main/API.md"}
-  - {"label": "지도·좌표 선택 구현", "labelEn": "Map and coordinate selection", "href": "https://github.com/highthon-12/marker-web/blob/main/src/components/map/kakao-map-view/index.tsx"}
-  - {"label": "API 명세 작성 커밋", "labelEn": "Authored API specification", "href": "https://github.com/highthon-12/marker-web/commit/b75c3d908a"}
+  - { label: "프런트엔드·백엔드 API 명세", labelEn: "Frontend and backend API contract", href: "https://github.com/highthon-12/marker-web/blob/main/API.md", description: "웹과 서버 사이의 요청·응답과 데이터 형식을 정리한 계약입니다.", descriptionEn: "The request, response, and data contracts between the web app and server." }
+  - { label: "지도에서 기록할 장소 선택", labelEn: "Selecting a place on the map", href: "https://github.com/highthon-12/marker-web/blob/main/src/components/map/kakao-map-view/index.tsx", description: "지도에서 고른 좌표를 장소 기록 흐름에 연결한 코드입니다.", descriptionEn: "Shows how coordinates selected on the map feed into the place-entry flow." }
 metrics: []
 callouts: []
 tech: ["TypeScript", "React", "Vite", "Kakao Maps API", "TanStack Query", "TanStack Router", "Tailwind CSS", "Vaul"]

@@ -22,7 +22,7 @@ export const projectFlows = {
   },
   'agents-ci': {
     ko: {
-      caption: 'Oddmash UI PR #51의 검사 결과를 재현한 흐름',
+      caption: '같은 커밋의 CI 실행 결과가 엇갈릴 때',
       steps: [
         { label: '이전 실행 취소', detail: '취소된 검사 결과가 커밋에 남음' },
         { label: '후속 실행 성공', detail: '같은 커밋에서 새 워크플로 실행이 통과' },
@@ -30,7 +30,7 @@ export const projectFlows = {
       ],
     },
     en: {
-      caption: 'Replay of CI evidence from Oddmash UI pull request #51',
+      caption: 'Conflicting CI results on the same commit',
       steps: [
         { label: 'Earlier run canceled', detail: 'Canceled checks remain attached to the commit' },
         { label: 'Replacement passes', detail: 'A newer workflow run passes on the same commit' },

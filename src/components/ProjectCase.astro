@@ -6,6 +6,7 @@ import Footer from './Footer.astro';
 import { copy, localePath, projectPath, type Locale } from '../i18n';
 import { projectEn, projectKey } from '../i18n/projects';
 import ProjectText from './ProjectText.astro';
+import ProjectReferences from './ProjectReferences.astro';
 import SectionRail from './SectionRail.astro';
 import ProjectScreenshot from './ProjectScreenshot.astro';
 import ProjectFlow from './ProjectFlow.astro';
@@ -29,6 +30,26 @@ const chapters = locale === 'ko'
   ? headings.filter((heading) => heading.depth === 2).map((heading) => ({ id: heading.slug, title: heading.text }))
   : translation.sections.map((section) => ({ id: section.id, title: section.title }));
 
+const references = [
+  ...(data.link ? [{
+    href: data.link,
+    label: dictionary.live,
+    description: dictionary.liveDescription,
+  }] : []),
+  ...(data.github && data.github !== data.link ? [{
+    href: data.github,
+    label: dictionary.github,
+    description: dictionary.githubDescription,
+  }] : []),
+  ...data.traceLinks
+    .filter(({ href }) => href !== data.link && href !== data.github)
+    .map(({ href, label, labelEn, description, descriptionEn }) => ({
+      href,
+      label: locale === 'ko' ? label : labelEn,
+      description: locale === 'ko' ? description : descriptionEn,
+    })),
+];
+
 ---
 <BaseLayout locale={locale} title={pageTitle} description={data.summary}>
   <Navbar locale={locale} />
@@ -45,7 +66,7 @@ const chapters = locale === 'ko'
       </dl>
     </header>
     <div class="case-layout shell">
-      <SectionRail chapters={[...chapters, { id: "trace", title: dictionary.trace }]} label={dictionary.index} />
+      <SectionRail chapters={references.length ? [...chapters, { id: "trace", title: dictionary.trace }] : chapters} label={dictionary.index} />
       <article class="case-content">
         <CaseComparison projectKey={key} locale={locale} />
         {locale === 'ko' ? <div class="mdx-content" data-kowrap-prose><Content /></div> : translation.sections.map((section) => (
@@ -68,15 +89,11 @@ const chapters = locale === 'ko'
             </details>}
           </section>
         ))}
-        <section id="trace" class="trace-section">
-          <h2>{dictionary.trace}</h2>
-          {data.evidence.length > 0 && <dl class="resource-usage">{data.evidence.map((item) => <div><dt>{item.val}</dt><dd><ProjectText text={item.label} references={data.traceLinks} />{item.detail && <small><ProjectText text={item.detail} references={data.traceLinks} /></small>}</dd></div>)}</dl>}
-          {(data.link || data.github || data.traceLinks.length > 0) && <div class="project-links">
-            {data.link && <a href={data.link} target="_blank" rel="noopener noreferrer">{dictionary.live}</a>}
-            {data.github && <a href={data.github} target="_blank" rel="noopener noreferrer">{dictionary.github}</a>}
-            {data.traceLinks.map((link) => <a href={link.href} target="_blank" rel="noopener noreferrer">{locale === 'ko' ? link.label : link.labelEn}</a>)}
-          </div>}
-        </section>
+        {data.evidence.length > 0 && <dl class="resource-usage">{data.evidence.map((item) => <div><dt>{item.val}</dt><dd><ProjectText text={item.label} references={data.traceLinks} />{item.detail && <small><ProjectText text={item.detail} references={data.traceLinks} /></small>}</dd></div>)}</dl>}
+        {references.length > 0 && <section id="trace" class="trace-section" aria-labelledby="reference-heading">
+          <h2 id="reference-heading">{dictionary.trace}</h2>
+          <ProjectReferences references={references} />
+        </section>}
       </article>
     </div>
     <nav class="next-project shell" aria-label={dictionary.next}><span>{dictionary.next}</span><a href={projectPath(locale, nextProject.slug)}>{nextData.title}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5" /></svg></a></nav>

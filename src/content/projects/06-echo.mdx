@@ -16,8 +16,8 @@ evidence:
   - {"val": "음성 피드백", "label": "녹음 중 감지된 언어 표현을 확인하고 자신의 언어 사용을 살펴보는 앱"}
   - {"val": "그룹과 통계", "label": "그룹을 만들고 참여하면서 감지 결과를 통계 화면에서 확인"}
 traceLinks:
-  - {"label": "연결·오디오 수명 처리", "labelEn": "Connection and audio lifecycle", "href": "https://github.com/Team-JackOLantern/echo-app/blob/main/app/(tabs)/home.tsx"}
-  - {"label": "그룹 화면 구현", "labelEn": "Group interface", "href": "https://github.com/Team-JackOLantern/echo-app/blob/main/app/(tabs)/group.tsx"}
+  - { label: "실시간 오디오 연결 관리", labelEn: "Managing the live audio connection", href: "https://github.com/Team-JackOLantern/echo-app/blob/main/app/(tabs)/home.tsx", description: "음성 스트림과 WebSocket 연결을 시작하고 화면을 떠날 때 정리하는 흐름입니다.", descriptionEn: "Shows how the audio stream and WebSocket are opened and cleaned up when leaving the screen." }
+  - { label: "그룹별 언어 사용 통계", labelEn: "Language-use stats by group", href: "https://github.com/Team-JackOLantern/echo-app/blob/main/app/(tabs)/group.tsx", description: "사용자가 그룹을 전환하며 언어 사용 현황을 살펴보는 화면입니다.", descriptionEn: "The screen for switching groups and reviewing language-use statistics." }
 metrics: []
 callouts: []
 tech: ["TypeScript", "React Native", "Expo", "Expo Router", "expo-av", "WebSocket", "React Native SVG"]

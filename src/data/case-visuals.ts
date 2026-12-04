@@ -106,7 +106,7 @@ export const caseVisuals: Record<string, { ko: Visual; en: Visual }> = {
   "oddmash-agents": {
     "ko": [
       "같은 커밋에서 CI 재실행을 판정",
-      "기존 문제: PR #51",
+      "기존 문제: 다시 실행해도 리뷰 대기",
       [
         "이전 실행 취소",
         "같은 커밋 후속 실행 성공",
@@ -122,7 +122,7 @@ export const caseVisuals: Record<string, { ko: Visual; en: Visual }> = {
     ],
     "en": [
       "CI rerun evidence on the same commit",
-      "Original issue: PR #51",
+      "Before: review stayed pending after a rerun",
       [
         "Earlier run canceled",
         "Replacement succeeds on same commit",
@@ -151,7 +151,7 @@ export const caseVisuals: Record<string, { ko: Visual; en: Visual }> = {
         "자연스럽게 줄바꿈을 다듬는",
         "웹 라이브러리"
       ],
-      "설명용 예시이며 실제 결과는 글꼴·너비·언어에 따라 달라짐"
+      "줄바꿈은 글꼴, 너비, 언어에 따라 달라집니다."
     ],
     "en": [
       "Meaning-aware wrapping example",
@@ -166,7 +166,7 @@ export const caseVisuals: Record<string, { ko: Visual; en: Visual }> = {
         "that fits the available width",
         "and language"
       ],
-      "Illustrative only: output depends on font, width and language"
+      "Line breaks depend on font, width, and language."
     ]
   },
   "boundra": {

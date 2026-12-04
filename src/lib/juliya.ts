@@ -4,15 +4,15 @@ export const enhanceKoreanText = async () => {
   if (elements.length === 0) return;
 
   try {
-    const { mountKowrap } = await import('@oddmash/juliya/dom');
+    const { mountJuliya } = await import('@oddmash/juliya/dom');
     await document.fonts?.ready;
-    const controllers: ReturnType<typeof mountKowrap>[] = [];
+    const controllers: ReturnType<typeof mountJuliya>[] = [];
 
     for (const element of elements) {
       const text = element.textContent;
       const style = element.getAttribute('style');
       try {
-        controllers.push(mountKowrap(element, { inline: true, locale: 'ko' }));
+        controllers.push(mountJuliya(element, { inline: true, locale: 'ko' }));
         element.dataset.kowrapMounted = '';
       } catch (error) {
         element.textContent = text;

@@ -163,7 +163,7 @@ export function englishScreens(project: string, section: string, subsection: num
 export const projectDiagrams: Record<string, SupplementalScreen> = Object.fromEntries(
   ['boundra', 'jeomjuro', 'marker', 'kivra', 'echo'].map((key) => [key, {
     src: `/projects/${key}/implementation.svg`, width: 1400, height: 840,
-    ko: '구현 구조 요약 · 실제 제품 화면이 아닌 설명용 다이어그램',
-    en: 'Implementation overview · explanatory diagram, not a product screenshot',
+    ko: '구현 구조 요약',
+    en: 'Implementation overview',
   }]),
 );
