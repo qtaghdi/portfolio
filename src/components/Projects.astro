@@ -3,15 +3,15 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { copy, projectPath, type Locale } from '../i18n';
 import { projectEn, projectKey } from '../i18n/projects';
 import { projectIcons } from '../data/project-brand';
-interface Props { locale: Locale; }
-const { locale } = Astro.props;
+interface Props { locale: Locale; kind: 'featured' | 'other'; }
+const { locale, kind } = Astro.props;
 const ko = locale === 'ko';
 const dictionary = copy[locale].selected;
 const groupLabels = ko ? { company: '회사 프로젝트', team: '협업 프로젝트', personal: '개인 프로젝트' } : { company: 'Company project', team: 'Team project', personal: 'Personal project' };
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const localized = (project: CollectionEntry<'projects'>) => locale === 'ko' ? project.data : { ...project.data, ...projectEn[projectKey(project.slug)] };
 const oddmashKeys = new Set(['oddmash-agents', 'boundra', 'juliya', 'interaction-inspector']);
-const otherProjects = projects.filter((project) => !project.data.featured && !oddmashKeys.has(projectKey(project.slug)));
+const otherProjects = projects.filter((project) => !project.data.featured && projectKey(project.slug) !== 'figma-plugin' && !oddmashKeys.has(projectKey(project.slug)));
 const moreNotes: Record<string, string> = ko ? {
   everyhive: 'Flutter 앱 개발, 스토어 배너와 랜딩페이지',
   boundra: 'TypeScript 프로젝트의 도메인 의존성을 검사하는 CLI',
@@ -62,23 +62,18 @@ const caseRow = (project: CollectionEntry<'projects'>): WorkRow => {
 const oddmashMark = '/projects/oddmash/mark.png';
 const workSections = [
   {
+    id: 'more-work',
+    title: dictionary.moreTitle,
+    rows: otherProjects.map(caseRow),
+  },
+  {
     id: 'oddmash',
     title: 'Oddmash',
     href: 'https://oddmash.github.io/oddmash-website/',
     rows: projects.filter((project) => oddmashKeys.has(projectKey(project.slug))).map(caseRow),
   },
-  {
-    id: 'more-work',
-    title: dictionary.moreTitle,
-    rows: otherProjects.map(caseRow),
-  },
 ] as const;
 const notes: Record<string, { summary: string; meta: string; role: string }> = {
-  owkr: {
-    summary: ko ? '여러 운영자가 명단을 함께 고치고, 팀 편성과 시험·모집을 이어갈 수 있도록 개선했습니다.' : 'Improved shared roster editing, team setup, exams, and recruitment for community operators.',
-    meta: 'TypeScript · React · SvelteKit · Python',
-    role: ko ? '공동 편집, 답안 저장, 모집과 복구 흐름' : 'Collaboration, answer saving, recruitment, and recovery',
-  },
   'design-system': {
     summary: ko ? '컴포넌트마다 CSS를 따로 배포하고 Notiiv의 네 앱에서 전체 스타일 import를 걷어냈습니다.' : 'Shipped CSS per component and removed full-stylesheet imports from all four Notiiv apps.',
     meta: 'React · TypeScript · SCSS',
@@ -89,20 +84,18 @@ const notes: Record<string, { summary: string; meta: string; role: string }> = {
     meta: 'Next.js · TanStack Query · Zod',
     role: ko ? '공통 BFF, 고객 일괄 등록, 미팅 공유' : 'Shared BFF, customer import, and meeting sharing',
   },
-  'document-workspace': {
-    summary: ko ? 'DOCX, XLSX, PPTX를 한곳에서 편집하는 로컬 작업대입니다. 사람과 AI의 XLSX 편집이 겹쳐도 먼저 저장한 변경을 지킵니다.' : 'A local workspace for DOCX, XLSX, and PPTX. It preserves the first saved change when human and AI edits to an XLSX file conflict.',
-    meta: 'Go · TypeScript · MCP',
-    role: ko ? '문서 세션, 변경 충돌, 저장과 복구' : 'Document sessions, revision conflicts, persistence, and recovery',
+  everyhive: {
+    summary: ko ? '메일과 결재 알림에서 작업을 이어갈 수 있게 개선하고, 랜딩페이지와 스토어 자료를 제작했습니다.' : 'Improved mail and approval workflows, and built the landing page and store artwork for launch.',
+    meta: 'Flutter · SQLite · Next.js',
+    role: ko ? 'Flutter 앱 개발, 출시 웹, 스토어 제작' : 'Flutter app, launch site, store artwork',
   },
 };
 ---
-<section id="projects" class="projects-section">
+<div class:list={['projects-section', { 'selected-work': kind === 'featured' }]} id={kind === 'featured' ? 'projects' : undefined}>
   <div class="shell">
-    <header class="section-head">
-      <h2>{dictionary.title}</h2><p class="years">2025-2026</p>
-      <p class="section-description" data-kowrap={ko ? '' : undefined}>{dictionary.description}</p>
-    </header>
-    <div class="featured-list">
+    {kind === 'featured' && <section aria-labelledby="selected-work-title">
+      <h3 id="selected-work-title">{dictionary.title}</h3>
+      <div class="featured-list">
       {projects.filter((project) => project.data.featured).map((project) => {
         const data = localized(project);
         const key = projectKey(project.slug);
@@ -110,11 +103,10 @@ const notes: Record<string, { summary: string; meta: string; role: string }> = {
         const icon = projectIcons[key];
         const href = projectPath(locale, project.slug);
         return (
-          <article class="featured-project" data-project-group={project.data.group}>
+          <article class="featured-project">
             <a class="featured-link" href={href} aria-label={`${data.title} ${dictionary.detail}`}>
               <div class="project-copy">
-                <p class="project-context">{project.data.group === 'personal' ? (ko ? '개인 프로젝트 · 독립 개발' : 'Personal project · Independent work') : groupLabels[project.data.group]}</p>
-                <h3 class="project-title">{icon && <img class="project-icon" src={icon} width="24" height="24" alt="" decoding="async" />}{data.title}</h3>
+                <h4 class="project-title">{icon && <img class="project-icon" src={icon} width="24" height="24" alt="" decoding="async" />}{data.title}</h4>
                 <p class="project-summary" data-kowrap={ko ? '' : undefined}>{note?.summary ?? data.summary}</p>
                 <p class="project-meta">{note?.meta ?? data.category}</p>
                 <p class="project-role" data-kowrap={ko ? '' : undefined}>{ko ? '담당' : 'Scope'}: {note?.role ?? data.role}</p>
@@ -124,8 +116,10 @@ const notes: Record<string, { summary: string; meta: string; role: string }> = {
           </article>
         );
       })}
-    </div>
-    {workSections.map((section) => (
+      </div>
+      <slot />
+    </section>}
+    {kind === 'other' && workSections.map((section) => (
       <section id={section.id} class="more-work" aria-labelledby={`${section.id}-title`}>
         <h2 id={`${section.id}-title`}>{'href' in section ? <a class="section-site-link" href={section.href}><img class="section-logo" src={oddmashMark} width="32" height="32" alt="" decoding="async" />{section.title}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10" /></svg></a> : section.title}</h2>
         <ol>{section.rows.map((row) => (
@@ -144,32 +138,30 @@ const notes: Record<string, { summary: string; meta: string; role: string }> = {
       </section>
     ))}
   </div>
-</section>
+</div>
 <style lang="scss">
   @use '../styles/tokens' as *;
-  .projects-section { padding-bottom: 100px; }
-  .section-head { display: grid; grid-template-columns: 1fr auto; gap: 16px 24px; padding-bottom: 32px; }
+  .projects-section { padding-bottom: 52px; }
+  .selected-work { margin-top: 32px; padding-bottom: 0; }
+  #selected-work-title { font-size: 20px; font-weight: 600; margin: 0 0 14px; }
   h2 { font-size: 32px; font-weight: 600; letter-spacing: -.035em; line-height: 1.4; }
-  .years { align-self: center; color: $silver; font-size: 14px; }
-  .section-description { grid-column: 1 / -1; color: $silver; font-size: 17px; }
   .featured-list { border-top: 1px solid $line; }
   .featured-project { border-bottom: 1px solid $line; }
-  .featured-link { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px; padding: 36px 16px; }
+  .featured-link { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px; padding: 24px 16px; }
   .project-copy { max-width: 680px; padding-left: 20px; border-left: 2px solid $line; transition: border-color $fast; }
   .featured-link:focus-visible, .more-work li a:focus-visible { outline-offset: -2px; }
   .featured-link:is(:focus-visible, :active), .more-work li a:is(:focus-visible, :active) { background: $black-soft; }
   .featured-link:focus-visible .project-copy { border-color: $accent; }
-  .project-context { margin-bottom: 8px; color: $gunmetal; font-size: 13px; line-height: 1.6; }
-  .featured-project[data-project-group="personal"] .project-context { color: $accent; font-weight: 500; }
-  h3 { font-size: 26px; font-weight: 600; line-height: 1.5; letter-spacing: -.025em; }
-  .project-title { display: flex; align-items: center; gap: 12px; width: fit-content; }
+  h4 { font-size: 24px; font-weight: 600; line-height: 1.5; letter-spacing: -.025em; }
+  .project-title { display: flex; align-items: center; gap: 12px; width: fit-content; margin: 0; }
   .project-icon { width: 24px; height: 24px; object-fit: contain; flex: 0 0 24px; }
   .project-summary { margin-top: 8px; color: $silver; font-size: 17px; line-height: 1.75; word-break: keep-all; }
   .project-meta { margin-top: 10px; color: $gunmetal; font-size: 14px; }
   .project-role { margin-top: 14px; color: $silver; font-size: 15px; line-height: 1.7; }
   .case-link { display: inline-flex; align-items: center; gap: 8px; align-self: start; min-height: 44px; color: $accent; font-size: 15px; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
   svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; }
-  .more-work { padding-top: 72px; }
+  .more-work { padding-top: 56px; }
+  #more-work { padding-top: 40px; }
   .section-site-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
   .section-logo { width: 32px; height: 32px; object-fit: contain; flex: 0 0 32px; }
   .section-site-link:hover { color: $accent; text-decoration: underline; text-underline-offset: 4px; }
@@ -191,14 +183,16 @@ const notes: Record<string, { summary: string; meta: string; role: string }> = {
     .more-work li a:hover strong, .more-work li a:hover svg { color: $accent; }
   }
   @media (max-width: 680px) {
-    .projects-section { padding-bottom: 64px; }
-    h2 { font-size: 26px; }.section-description { font-size: 16px; }.years { font-size: 12px; }
-    .featured-link { grid-template-columns: minmax(0,1fr); gap: 12px; padding: 28px 8px; }
-    h3 { font-size: 20px; overflow-wrap: anywhere; }.project-title { align-items: flex-start; gap: 10px; }.project-icon { margin-top: 3px; }
+    .projects-section:not(.selected-work) { padding-bottom: 48px; }
+    h2 { font-size: 26px; }
+    .featured-link { grid-template-columns: minmax(0,1fr); gap: 10px; padding: 20px 8px; }
+    h4 { font-size: 20px; overflow-wrap: anywhere; }.project-title { align-items: flex-start; gap: 10px; }.project-icon { margin-top: 3px; }
     .project-copy { padding-left: 12px; }
     .project-summary { font-size: 16px; }.project-meta { font-size: 13px; }.project-role { font-size: 14px; }
     .case-link { justify-self: start; margin-left: 14px; font-size: 14px; }
-    .more-work { padding-top: 52px; }.more-work h2 { font-size: 23px; }
+    .more-work { padding-top: 44px; }
+    #more-work { padding-top: 30px; }
+    .more-work h2 { font-size: 23px; }
     .more-work li a { grid-template-columns: minmax(0,1fr) 20px; gap: 8px 16px; padding-inline: 8px; }
     .more-summary { grid-column: 1; grid-row: 2; }
     .more-work li a:has(.project-icon) .more-summary { padding-left: 36px; }.more-work li svg { grid-column: 2; grid-row: 1 / 3; }

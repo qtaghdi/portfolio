@@ -6,32 +6,46 @@ for (const prefix of ['', '/en']) {
   test(`Bigtablet experience links to company work (${en ? 'English' : 'Korean'})`, async ({ page }) => {
     await page.goto(`${prefix}/`);
     const hero = page.locator('#hero');
-    await expect(hero.getByRole('link', { name: 'Notiiv', exact: true })).toHaveAttribute('href', `${prefix}/projects/notiiv`);
-    await expect(hero.getByRole('link', { name: en ? 'Design system' : '디자인 시스템', exact: true })).toHaveAttribute('href', `${prefix}/projects/design-system`);
-    const experience = page.getByRole('region', { name: en ? 'Experience' : '경력' });
-    await expect(experience.getByRole('heading', { name: 'Bigtablet' })).toBeVisible();
-    await expect(experience.locator('time')).toHaveAttribute('datetime', '2025-09');
-    expect(await experience.getByRole('list').getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href')))).toEqual(
-      ['design-system', 'notiiv', 'everyhive', 'figma-plugin'].map((project) => `${prefix}/projects/${project}`),
+    const directLinks = [
+      ['GitHub', 'https://github.com/qtaghdi'],
+      ['LinkedIn', 'https://www.linkedin.com/in/sangminpp/'],
+      [en ? 'Email' : '이메일', 'mailto:qtaghdi@gmail.com'],
+    ];
+    await expect(hero.getByRole('link')).toHaveCount(directLinks.length);
+    for (const [name, href] of directLinks) {
+      await expect(hero.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+    }
+    expect(await page.locator('main > [id]').evaluateAll((sections) => sections.map((section) => section.id))).toEqual(
+      ['hero', 'experience', 'other-work'],
     );
-    await expect(experience.getByRole('link', { name: 'Everyhive', exact: true })).toBeVisible();
-    await expect(page.locator(`#projects a[href="${prefix}/projects/everyhive"] img`)).toHaveAttribute('src', '/projects/everyhive/favicon.svg');
-    const previousWebsite = experience.locator('.homepage');
-    const summary = previousWebsite.locator('summary');
-    await expect(summary).toHaveText(en ? 'Bigtablet corporate website, previous version' : 'Bigtablet 공식 홈페이지 이전 버전');
-    const captures = previousWebsite.locator('figure img');
+    const experience = page.getByRole('region', { name: en ? 'Experience' : '경력' });
+    await expect(experience.getByRole('heading', { name: 'Bigtablet', exact: true })).toBeVisible();
+    await expect(experience.locator('time')).toHaveAttribute('datetime', '2025-09');
+    expect(await experience.locator('.featured-link').evaluateAll((links) => links.map((link) => link.getAttribute('href')))).toEqual(
+      ['notiiv', 'design-system', 'everyhive'].map((project) => `${prefix}/projects/${project}`),
+    );
+    await expect(experience.locator(`.related-work a[href="${prefix}/projects/figma-plugin"]`)).toBeVisible();
+    const homepage = `a[href="${prefix}/projects/homepage"]`;
+    await expect(experience.locator(homepage)).toBeVisible();
+    const relatedWorkFollowsCards = await experience.locator('.featured-list + .related-work').count();
+    expect(relatedWorkFollowsCards).toBe(1);
+    await expect(page.locator('#more-work').locator(homepage)).toBeVisible();
+    await expect(experience.locator('figure')).toHaveCount(0);
+    await expect(page.locator('#site-header a[href="#experience"]')).toHaveText(en ? 'Experience' : '경력');
+  });
+
+  test(`The homepage case uses two archived screens (${en ? 'English' : 'Korean'})`, async ({ page }) => {
+    await page.goto(`${prefix}/projects/homepage/`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(en ? 'Bigtablet Corporate Website' : 'Bigtablet 공식 홈페이지');
+    const captures = page.locator('.case-content figure img');
     await expect(captures).toHaveCount(2);
-    await expect(captures.first()).toBeHidden();
-    await summary.click();
-    for (const [index, file] of ['previous-home', 'previous-application'].entries()) {
+    for (const [index, file] of ['previous-application', 'previous-home'].entries()) {
       const capture = captures.nth(index);
       await expect(capture).toHaveAttribute('src', `/projects/homepage/${file}.jpg`);
       await capture.scrollIntoViewIfNeeded();
       await capture.evaluate((image: HTMLImageElement) => image.decode());
     }
-    await expect(previousWebsite.getByRole('link', { name: en ? 'Public release 1.13.20' : '공개 릴리스 1.13.20', exact: true })).toHaveAttribute('href', 'https://github.com/Bigtablet/bigtablet-homepage-web/releases/tag/1.13.20');
-    await expect(experience.locator('a[href="https://bigtablet.com/"]')).toHaveCount(0);
-    await expect(page.locator('#site-header a[href="#experience"]')).toHaveText(en ? 'Experience' : '경력');
+    await expect(page.locator('#trace a[href$="/releases/tag/1.13.20"]')).toBeVisible();
   });
 
   test(`Everyhive combines app development and launch work (${en ? 'English' : 'Korean'})`, async ({ page, request }) => {
@@ -71,6 +85,8 @@ for (const prefix of ['', '/en']) {
     const [afterLight, afterDark] = await rowTops('.variant-grid');
     expect(beforeLight).toBeGreaterThan(beforeDark);
     expect(afterLight).toBe(afterDark);
+    await expect(comparison.locator('.variant-grid .missing')).toHaveText(en ? 'No variant' : '변형 없음');
+    await expect(page.getByRole('heading', { name: en ? 'Verify coordinates without running Figma' : 'Figma 없이 배치 좌표 검증하기' })).toBeVisible();
   });
 
   test(`Notiiv shows one synthetic import preview in the case study (${en ? 'English' : 'Korean'})`, async ({ page }) => {

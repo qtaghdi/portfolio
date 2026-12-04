@@ -447,24 +447,59 @@ export const projectEn: Record<string, ProjectTranslation> = {
     sections: [
       {
         id: 'problem',
-        title: 'Compare variants of the same screen',
+        title: 'Compare the same screen across themes and devices',
         paragraphs: [
-          'The team’s Figma plugin imports web screens and design system examples. It used to stack frames independently in each device and theme column. When earlier frames had different heights, variants of the same screen could start at different positions. I changed the layout so related frames line up.',
+          'The plugin imports web screens and design system examples as Figma frames. It used to stack each device or theme column independently. A taller mobile list page pushed the next detail page farther down its column, so reviewers had to find the matching screen in each column.',
+          'The comparison uses example list and detail screens. Before the change, the difference in list heights shifts the two detail frames out of alignment. Afterward, the top edges of the detail frames line up.',
         ],
       },
       {
         id: 'decisions',
-        title: 'Align screens by row and split long pages into blocks',
+        title: 'Keep screen rows aligned and preserve documentation order',
         paragraphs: [
-          'I grouped variants of each screen into a row and used its tallest frame to place the next row. Missing device or theme variants leave an empty cell, so the other variants stay aligned.',
-          'The layout splits long pages into blocks while preserving screen order and keeping the tallest block in check. Layout tests cover single-screen or single-theme input and missing variants.',
+          'I grouped each screen’s variants into a row and placed the next row below its tallest frame. A missing variant leaves its column empty so the remaining frames stay aligned.',
+          'Long pages split into blocks that read top to bottom, then left to right, in the original screen order. Design system examples follow the same categories and example order as the documentation, so designers can find the same component in either place.',
         ],
       },
       {
-        id: 'outcome',
-        title: 'Browse component examples in documentation order',
+        id: 'verification',
+        title: 'Verify coordinates without running Figma',
+        paragraphs: ['I separated coordinate calculation from the Figma API and tested frame sizes against the resulting positions.'],
+        subsections: [{
+          title: 'Layout cases',
+          paragraphs: [],
+          items: [
+            'Desktop and mobile variants with different heights have the same y-coordinate, and device columns retain their spacing.',
+            'A 40-screen fixture splits into multiple blocks and preserves top-to-bottom, then left-to-right order.',
+            'Variants stay on one row when there is only one screen. Distinct screens still get separate positions when there is no theme label.',
+            'Category sections appear once in their original order. The split is checked against the height of the tallest column.',
+          ],
+        }],
+      },
+    ],
+  },
+  homepage: {
+    title: 'Bigtablet Corporate Website',
+    category: 'Company · Web',
+    role: 'Frontend Engineer',
+    thesis: 'I improved responsive layouts and caught invalid education dates before applications were submitted.',
+    responsibility: 'Responsive layouts, admission and graduation date validation, and regression tests',
+    summary: 'I improved the responsive layouts and application form validation in an earlier release of the Bigtablet corporate website.',
+    focus: ['Responsive UI', 'Form validation', 'Regression tests'],
+    sections: [
+      {
+        id: 'application',
+        title: 'Validate dates in the recruitment form',
         paragraphs: [
-          'I grouped design system examples by documentation category and kept their example order on the canvas. Variants of each example share a row, and categories are arranged in columns. Designers can find the same component under the same group in the docs and in Figma.',
+          'I worked on responsive layouts and the recruitment form. The date inputs emitted YYYY-MM strings, but converting them to numbers meant the form could miss graduation months earlier than the admission month.',
+          'I changed the check to compare valid month strings directly, show an error before submission, and added regression tests using the format emitted by the inputs.',
+        ],
+      },
+      {
+        id: 'responsive',
+        title: 'Apply design tokens across viewport sizes',
+        paragraphs: [
+          'I updated SCSS tokens as part of a design system migration and adjusted spacing and layout on the homepage and content screens across viewport sizes. The capture below shows the public June 2026 release that included this work.',
         ],
       },
     ],

@@ -95,10 +95,10 @@ test('supplemental captures preserve source bytes and open at original size in b
 
 test('home shows small project icons in both work lists', async ({ page }) => {
   await page.goto('/');
-  const icons = page.locator('#projects .project-icon:visible');
+  const icons = page.locator('main .project-icon:visible');
   await expect(icons).toHaveCount(15);
-  await expect(icons.nth(0)).toHaveAttribute('src', '/projects/design-system/favicon.png');
-  await expect(icons.nth(1)).toHaveAttribute('src', '/projects/notiiv/favicon.svg');
+  await expect(icons.nth(0)).toHaveAttribute('src', '/projects/notiiv/favicon.svg');
+  await expect(icons.nth(1)).toHaveAttribute('src', '/projects/design-system/favicon.png');
   for (const icon of await icons.all()) {
     await icon.scrollIntoViewIfNeeded();
     await expect(icon).toBeVisible();
@@ -111,8 +111,8 @@ test('home shows small project icons in both work lists', async ({ page }) => {
   const profile = page.locator('#hero .hero-heading .profile-avatar');
   await expect(profile).toHaveAttribute('alt', /프로필 사진$/);
   await expect(page.locator('#hero a[href="https://github.com/qtaghdi"]')).toHaveCount(1);
-  await expect(page.locator('#more-work .project-icon:visible')).toHaveCount(7);
-  await expect(page.locator('.featured-list .project-icon').nth(2)).toHaveAttribute('src', '/projects/document-workspace/favicon.svg');
+  await expect(page.locator('#more-work .project-icon:visible')).toHaveCount(8);
+  await expect(page.locator('.featured-list .project-icon').nth(2)).toHaveAttribute('src', '/projects/everyhive/favicon.svg');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
 });
@@ -121,13 +121,13 @@ test('home uses project branding and Foloom uses its favicon beside the title in
   for (const prefix of ['', '/en']) {
     await page.goto(`${prefix}/`);
     await expect(page.locator('#projects [data-home-screen], #projects [data-project-diagram]')).toHaveCount(0);
-    const foloom = page.locator('.featured-project').filter({ has: page.getByRole('heading', { name: 'Foloom' }) });
+    const foloom = page.locator(`#more-work a[href="${prefix}/projects/document-workspace"]`);
     await expect(foloom.locator('.project-icon')).toHaveAttribute('src', '/projects/document-workspace/favicon.svg');
-    const favicon = foloom.locator('.project-title .project-icon');
+    const favicon = foloom.locator('strong .project-icon');
     await expect(foloom.locator('img')).toHaveCount(1);
     await favicon.evaluate((image: HTMLImageElement) => image.decode());
 
-    await expect(page.locator('.featured-project')).toHaveCount(4);
+    await expect(page.locator('.featured-project')).toHaveCount(3);
     const oddmash = page.locator('#oddmash');
     await expect(oddmash.getByRole('heading', { name: 'Oddmash', exact: true })).toBeVisible();
     const headingLink = oddmash.getByRole('link', { name: 'Oddmash', exact: true });
@@ -170,7 +170,8 @@ test('home uses project branding and Foloom uses its favicon beside the title in
       await expect(row).toBeVisible();
       await expect(row.locator('.work-type')).toHaveText(award);
     }
-    await expect(moreWork.locator('a[href$="/homepage"], a[href$="/chorus"]')).toHaveCount(0);
+    await expect(moreWork.locator('a[href$="/homepage"]')).toHaveCount(1);
+    await expect(moreWork.locator('a[href$="/chorus"], a[href$="/figma-plugin"]')).toHaveCount(0);
 
     await juliya.click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Juliya');
@@ -209,8 +210,9 @@ test('Foloom shows one localized XLSX editor capture in the case body and links 
 
 test('work, contents and language links retain navigation', async ({ page }, testInfo) => {
   await page.goto('/');
-  await page.getByRole('link', { name: '작업 보기', exact: true }).click();
-  await expect(page).toHaveURL(/#projects$/);
+  if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: '메뉴 열기' }).click();
+  await page.getByRole('navigation', { name: '주요 메뉴' }).getByRole('link', { name: '경력', exact: true }).click();
+  await expect(page).toHaveURL(/#experience$/);
   await page.getByRole('link', { name: 'Bigtablet Design System 자세히 보기', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bigtablet Design System');
   await page.getByRole('navigation', { name: '목차', exact: true }).getByRole('link', { name: '컴포넌트 배포와 모션 구조 개선', exact: true }).click();
@@ -284,8 +286,8 @@ test('text contents follow the article and highlight the current section', async
 
 test('every project detail has a product capture, logo, or diagram in Korean and English', async ({ page }) => {
   await page.goto('/');
-  const routes = await page.locator('#projects a[href*="/projects/"]').evaluateAll((links) => [...new Set(links.map((link) => new URL((link as HTMLAnchorElement).href).pathname))]);
-  expect(routes).toHaveLength(16);
+  const routes = await page.locator('main a[href*="/projects/"]').evaluateAll((links) => [...new Set(links.map((link) => new URL((link as HTMLAnchorElement).href).pathname))]);
+  expect(routes).toHaveLength(17);
   for (const prefix of ['', '/en']) {
     for (const route of routes) {
       const response = await page.goto(`${prefix}${route}`);
@@ -342,6 +344,6 @@ test('each featured project has one link covering the card', async ({ page }) =>
     await expect(link).toBeFocused();
     await expect(link).toHaveCSS('outline-style', 'solid');
     await link.click({ position: { x: 6, y: 6 } });
-    await expect(page).toHaveURL(new RegExp(`${prefix}/projects/design-system/?$`));
+    await expect(page).toHaveURL(new RegExp(`${prefix}/projects/notiiv/?$`));
   }
 });

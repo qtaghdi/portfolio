@@ -1,13 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import { copy, projectPath, type Locale } from '../i18n';
-import ProjectScreenshot from './ProjectScreenshot.astro';
+import Projects from './Projects.astro';
 
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const ko = locale === 'ko';
-const companyProjects = (await getCollection('projects', ({ data }) => data.group === 'company'))
-  .sort((first, second) => first.data.order - second.data.order);
 ---
 
 <section id="experience" class="experience-section" aria-labelledby="experience-heading">
@@ -20,27 +17,16 @@ const companyProjects = (await getCollection('projects', ({ data }) => data.grou
       </header>
       <p class="role">{ko ? '프론트엔드 개발자' : 'Frontend Engineer'}</p>
       <p class="scope">{ko
-        ? 'Notiiv의 고객 관리 화면과 공통 API 처리를 개선하고, 여러 제품에서 쓰는 디자인 시스템을 유지보수했습니다. Everyhive의 Flutter 앱 개발과 출시 웹 작업, Figma 플러그인의 화면 배치 개선에도 참여했습니다.'
-        : 'I improved Notiiv’s customer management tools and shared API code, and maintained the design system used across products. I also contributed to the Everyhive Flutter app and launch site, and improved canvas layout in our Figma plugin.'}</p>
-      <ul>
-        {companyProjects.map(({ slug, data }) => (
-          <li><a href={projectPath(locale, slug)}>{ko ? data.titleKo ?? data.title : data.title}</a></li>
-        ))}
-      </ul>
-      <details class="homepage">
-        <summary>{ko ? 'Bigtablet 공식 홈페이지 이전 버전' : 'Bigtablet corporate website, previous version'}</summary>
-        <p>{ko
-          ? '2026년 6월 23일 공개 릴리스의 메인 화면과 채용 지원서입니다. 당시 반응형 화면 개선에 참여했고, 채용 지원서의 입학·졸업 날짜 검증과 회귀 테스트를 보완했습니다.'
-          : 'The homepage and application form below come from the June 23, 2026 release. I contributed to responsive layout improvements and added validation and regression coverage for admission and graduation dates.'}</p>
-        <div class="homepage-references">
-          <a href="https://github.com/Bigtablet/bigtablet-homepage-web/releases/tag/1.13.20">{ko ? '공개 릴리스 1.13.20' : 'Public release 1.13.20'}</a>
-          <a href="https://github.com/Bigtablet/bigtablet-homepage-web/commit/6f0db18d7ae12b51b619a9b924fc0647c07da964">{ko ? '채용 지원서 검증 변경' : 'Application validation changes'}</a>
-        </div>
-        <ProjectScreenshot projectKey="homepage" screen="previous-home" locale={locale} />
-        <ProjectScreenshot projectKey="homepage" screen="previous-application" locale={locale} />
-      </details>
+        ? '고객 관리 도구와 공통 API·UI를 개발하고, Flutter 앱과 제품 출시 웹 작업에 참여했습니다. 사내 Figma 플러그인의 화면 배치와 공식 홈페이지의 반응형 UI도 개선했습니다.'
+        : 'I work on customer management, shared APIs and UI, and contribute to Flutter and web releases. I also improved the team’s Figma plugin layout and responsive UI on the corporate website.'}</p>
     </article>
   </div>
+  <Projects locale={locale} kind="featured">
+    <div class="related-work">
+      <a href={projectPath(locale, 'figma-plugin')}>{ko ? 'Bigtablet Figma 플러그인' : 'Bigtablet Figma Plugin'}</a>
+      <a href={projectPath(locale, 'homepage')}>{ko ? 'Bigtablet 공식 홈페이지' : 'Bigtablet corporate website'}</a>
+    </div>
+  </Projects>
 </section>
 
 <style lang="scss">
@@ -53,12 +39,7 @@ const companyProjects = (await getCollection('projects', ({ data }) => data.grou
   .dates, .role { color: $silver; font-size: 15px; }
   .role { margin-top: 4px; }
   .scope { margin-top: 16px; color: $silver; font-size: 17px; line-height: 1.9; word-break: keep-all; }
-  ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 8px; padding: 0; list-style: none; }
-  .homepage { margin-top: 16px; padding-top: 12px; border-top: 1px solid $line; color: $silver; font-size: 15px; line-height: 1.7; }
-  .homepage summary { min-height: 44px; padding-block: 9px; color: $accent; cursor: pointer; font-weight: 500; }
-  .homepage summary:focus-visible { outline: 2px solid $accent; outline-offset: 4px; }
-  .homepage p { margin: 8px 0; word-break: keep-all; }
-  .homepage-references { display: flex; flex-wrap: wrap; gap: 0 24px; }
+  .related-work { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 12px; }
   a { display: inline-flex; align-items: center; min-height: 44px; color: $accent; text-decoration: underline; text-underline-offset: 4px; }
   @media (max-width: 680px) {
     .experience-section { padding: 28px 0 36px; }
