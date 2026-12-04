@@ -18,3 +18,8 @@ After pushing and verifying a review fix, reply in each affected GitHub review t
 - Use a normal hyphen for ranges, for example `2025-2026`.
 - Connect sentences naturally with commas, periods, colons, parentheses, or conjunctions instead of long dashes.
 - Before finishing copy changes, search the repository for `—` and `–` and replace any accidental usage unless it is required verbatim by source material.
+
+# Project references
+
+- Keep code, pull requests, and release records under the localized project references. Use a title that names the work and a short description of what the linked source shows. Do not use PR numbers or commit labels as titles.
+- Caption a diagram with the behavior it explains. Keep limitations that affect the interpretation of results, and omit repeated disclaimers about diagrams not being production captures.

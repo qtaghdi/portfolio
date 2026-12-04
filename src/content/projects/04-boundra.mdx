@@ -21,11 +21,9 @@ evidence:
   - {"val": "경계 검사", "label": "TypeScript 프로젝트의 도메인과 실행 환경 사이의 import 규칙을 검사"}
   - {"val": "개발 흐름", "label": "CLI와 Vite 피드백으로 위반 위치와 수정 방향을 확인"}
 traceLinks:
-  - { label: "중첩 도메인 탐색 구현", labelEn: "Nested-domain discovery implementation", href: "https://github.com/qtaghdi/boundra/commit/59940b3b17c216fe02c216be6d2d747c60bc848b" }
-  - { label: "웹 문서 개편", labelEn: "Web documentation redesign", href: "https://github.com/Oddmash/boundra/pull/52" }
-  - { label: "의존성 선언 적용 v0.13.0", labelEn: "Dependency plan apply in v0.13.0", href: "https://github.com/Oddmash/boundra/releases/tag/v0.13.0" }
-  - { label: "경계 규칙과 진단 예시", labelEn: "Boundary rules and diagnostics", href: "https://github.com/Oddmash/boundra/blob/main/docs/boundary-rules.md#5-example-violations" }
-  - { label: "npm 패키지", labelEn: "npm package", href: "https://www.npmjs.com/package/boundra" }
+  - { label: "중첩 도메인의 소유권 판정", labelEn: "Ownership across nested domains", href: "https://github.com/Oddmash/boundra/commit/59940b3b17c216fe02c216be6d2d747c60bc848b", description: "중첩 디렉터리의 파일이 어느 도메인에 속하는지 탐색하고 판정하는 변경입니다.", descriptionEn: "Shows how the scanner discovers nested domains and resolves file ownership." }
+  - { label: "의존성 선언 변경 적용", labelEn: "Applying dependency declarations", href: "https://github.com/Oddmash/boundra/releases/tag/v0.13.0", description: "검사 결과를 바탕으로 의존성 선언 변경안을 만들고 적용하는 버전입니다.", descriptionEn: "Release notes for planning and applying dependency declaration changes." }
+  - { label: "경계 규칙과 진단 예시", labelEn: "Boundary rules and diagnostics", href: "https://github.com/Oddmash/boundra/blob/main/docs/boundary-rules.md#5-example-violations", description: "import 경계 위반을 규칙별 예제와 진단 메시지로 살펴볼 수 있습니다.", descriptionEn: "Rule-by-rule examples pair boundary violations with their diagnostic messages." }
 metrics: []
 callouts:
   - icon: "01"

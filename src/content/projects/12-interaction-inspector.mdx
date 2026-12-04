@@ -16,11 +16,9 @@ evidence:
   - { val: "DOM 이벤트", label: "포커스·클릭·키다운 이벤트를 시간순으로 확인" }
   - { val: "최소 수집", label: "입력값과 키 정보를 기록하지 않고 세션을 페이지 메모리에서 관리" }
 traceLinks:
-  - { label: "프로젝트 README", labelEn: "Project README", href: "https://github.com/Oddmash/interaction-inspector" }
-  - { label: "MVP 구현", labelEn: "MVP implementation", href: "https://github.com/Oddmash/interaction-inspector/commit/0a5187cf3513bf442ebebea73332413b038f58c8" }
-  - { label: "이벤트 필터 구현", labelEn: "Event filters", href: "https://github.com/Oddmash/interaction-inspector/commit/6fee270ca48fe0910ed8fff60af8efe9febfc86c" }
-  - { label: "공통 UI 적용", labelEn: "Shared UI adoption", href: "https://github.com/Oddmash/interaction-inspector/pull/5" }
-  - { label: "필터 컴포넌트 적용", labelEn: "Shared timeline filters", href: "https://github.com/Oddmash/interaction-inspector/pull/7" }
+  - { label: "선택 요소의 포커스와 이벤트 타임라인", labelEn: "Inspecting focus and the event timeline", href: "https://github.com/Oddmash/interaction-inspector/commit/0a5187cf3513bf442ebebea73332413b038f58c8", description: "선택한 요소의 포커스 상태와 클릭·키보드 이벤트 순서를 한 패널에서 확인하는 흐름입니다.", descriptionEn: "Shows how one panel brings together the selected element’s focus state and the order of click and keyboard events." }
+  - { label: "필요한 이벤트만 타임라인에 보기", labelEn: "Narrowing the event timeline", href: "https://github.com/Oddmash/interaction-inspector/commit/6fee270ca48fe0910ed8fff60af8efe9febfc86c", description: "이벤트 종류나 선택한 요소를 기준으로 기록을 좁혀 인터랙션을 따라갈 수 있습니다.", descriptionEn: "Narrows recorded interactions by event type or selected element to make the sequence easier to follow." }
+  - { label: "타임라인 필터의 공통 UI 적용", labelEn: "Shared controls for timeline filtering", href: "https://github.com/Oddmash/interaction-inspector/pull/7", description: "Oddmash UI의 필터를 확장 프로그램에 연결하고 키보드 동작을 확인합니다.", descriptionEn: "Integrates Oddmash UI filter controls into the extension and checks keyboard operation." }
 metrics: []
 callouts: []
 tech: ["TypeScript", "React", "SCSS", "Vite", "Chrome Extensions", "Playwright"]

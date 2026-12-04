@@ -16,9 +16,9 @@ evidence:
   - {"val": "실행 기록", "label": "터미널과 IDE의 실행·오류·해결 노트를 프로젝트별로 모아 확인"}
   - {"val": "로컬 작업 공간", "label": "데스크톱 앱에서 이전 실행 맥락을 찾아 다음 개발 작업에 참고"}
 traceLinks:
-  - { label: "실행 기록 수집 PR #1", labelEn: "Capture flow PR #1", href: "https://github.com/Kivra-App/Kivra/pull/1" }
-  - { label: "모듈 분리 PR #4", labelEn: "Module split PR #4", href: "https://github.com/Kivra-App/Kivra/pull/4" }
-  - { label: "다른 기여자의 저장 경로 변경 PR #2", labelEn: "Collaborator storage change PR #2", href: "https://github.com/Kivra-App/Kivra/pull/2" }
+  - { label: "터미널 실행 이력 수집", labelEn: "Capturing terminal execution history", href: "https://github.com/Kivra-App/Kivra/pull/1", description: "zsh에서 명령 시작, 출력, 종료 결과를 기록해 데스크톱 실행 목록에 연결합니다.", descriptionEn: "Connects command start, output, and completion from zsh to the desktop runs list." }
+  - { label: "데스크톱 앱의 모듈 경계", labelEn: "Desktop app module boundaries", href: "https://github.com/Kivra-App/Kivra/pull/4", description: "인증, 실행 기록, 프로젝트, 통합이 서로 독립적으로 바뀔 수 있도록 Rust 진입점을 분리했습니다.", descriptionEn: "Splits the Rust entry point so authentication, capture, projects, and integrations can change independently." }
+  - { label: "공동 기여자의 실행 기록 저장 개선", labelEn: "Collaborator update to run storage", href: "https://github.com/Kivra-App/Kivra/pull/2", description: "다른 기여자가 중앙 저장 경로를 적용하고 VS Code 검사와 진단을 보완한 변경입니다.", descriptionEn: "A collaborator updated the shared storage path, VS Code tests, and diagnostics." }
 metrics: []
 callouts: []
 tech: ["TypeScript", "Rust", "Kotlin", "Tauri", "React", "VS Code API", "JetBrains SDK"]
@@ -36,17 +36,17 @@ Kivra는 프로젝트와 실행 기록, 해결 노트를 로컬 데스크톱 앱
 
 ### 실행 기록 수집 계약과 도구 연결
 
-제가 작성한 [PR #1](https://github.com/Kivra-App/Kivra/pull/1)에서 실행 시작·이벤트·종료 데이터의 공통 계약을 packages/protocol에 추가하고, zsh 터미널 캡처, Rust의 기록 읽기와 실행 목록 화면을 연결했습니다. 명령을 실행한 시점부터 출력과 종료 결과를 남기고, 외부에서 수집한 기록도 앱의 Runs 목록에 합치도록 확장했습니다.
+실행 시작·이벤트·종료 데이터의 공통 계약을 packages/protocol에 추가하고, zsh 터미널 캡처, Rust의 기록 읽기와 실행 목록 화면을 연결했습니다. 명령을 실행한 시점부터 출력과 종료 결과를 남기고, 외부에서 수집한 기록도 앱의 Runs 목록에 합치도록 확장했습니다.
 
 VS Code와 JetBrains 통합도 같은 수집 흐름을 사용하도록 변경했습니다. 편집기마다 별도의 기록 형식을 만드는 대신 공통 계약을 경계로 사용해, 터미널과 IDE의 수집 경로를 각각 수정해도 데스크톱에서 읽는 기준을 유지하도록 했습니다.
 
 ### 기존 구현의 책임 분리
 
-[PR #4](https://github.com/Kivra-App/Kivra/pull/4)에서는 커진 Rust 진입점의 인증, 기록 수집, 프로젝트와 통합 책임을 모듈로 분리했습니다. 렌더러의 컴포넌트, 서비스와 설정도 나눴습니다. 기존 동작을 유지하면서 인증, 기록 수집과 편집기 통합을 각각 수정할 수 있는 경계로 정리했습니다.
+커진 Rust 진입점의 인증, 기록 수집, 프로젝트와 통합 책임을 모듈로 분리했습니다. 렌더러의 컴포넌트, 서비스와 설정도 나눴습니다. 기존 동작을 유지하면서 인증, 기록 수집과 편집기 통합을 각각 수정할 수 있는 경계로 정리했습니다.
 
 ### 수집과 저장을 잇는 공통 계약
 
-다른 기여자는 [PR #2](https://github.com/Kivra-App/Kivra/pull/2)에서 중앙 실행 기록 저장 경로를 적용하고 VS Code 테스트와 진단 도구를 수정했습니다. 수집 형식과 저장 경로를 공통 계약으로 연결하면서 각 통합을 함께 개선했습니다.
+다른 기여자는 중앙 실행 기록 저장 경로를 적용하고 VS Code 테스트와 진단 도구를 수정했습니다. 수집 형식과 저장 경로를 공통 계약으로 연결하면서 각 통합을 함께 개선했습니다.
 
 ## 하나의 목록으로 이어지는 실행 기록
 

@@ -7,11 +7,11 @@ const captions: Record<string, string> = {
   'design-system': t('컴포넌트와 CSS의 의존 관계', 'Component and CSS dependencies'),
   notiiv: t('공통 프록시와 제품별 정책의 경계', 'Shared proxy and app-owned policies'),
   'agents-review': t('필수 검사 결과에 따른 리뷰 진행 조건', 'Review eligibility and participant roles'),
-  'agents-ci': t('예시: Oddmash UI PR #51의 후속 CI 실행', 'Example: replacement CI run in Oddmash UI PR #51'),
+  'agents-ci': t('같은 커밋의 CI를 다시 실행했을 때', 'When CI reruns on the same commit'),
   'foloom-revision': t('같은 revision에서 시작한 두 편집', 'Two edits starting on the same revision'),
   'foloom-save': t('원본 교체와 복구의 저장 계약', 'Persistence and recovery contract'),
-  'boundra-import': t('예시: BR-001이 발견하는 import 경계 위반', 'Example: import crossing the BR-001 boundary'),
-  owkr: t('예시: 공동 편집 시 최신 목록을 보존하는 계약', 'Example: preserve the current roster during concurrent edits'),
+  'boundra-import': t('BR-001이 찾는 import 경계 위반', 'An import that crosses the BR-001 boundary'),
+  owkr: t('공동 편집에서 최신 목록을 보존하는 방법', 'Preserving the current roster during concurrent edits'),
   intranet: t('메일 화면의 캐시 우선 조회', 'Cache-first mail loading'),
   'apple-music-discord-presence': t('곡 변경과 이미지 응답의 수명', 'Track changes and artwork response lifetime'),
   kivra: t('실행 기록을 공통 계약으로 통합', 'Execution records through one shared contract'),
@@ -19,18 +19,13 @@ const captions: Record<string, string> = {
   jeomjuro: t('검색 상태와 관리 작업의 분리', 'Separate search state and moderation actions'),
 };
 const notes: Record<string, string> = {
-  'design-system': t('개념도. 기존 전체 스타일 진입점은 호환을 위해 유지됩니다.', 'Schematic. The legacy full stylesheet remains available for compatibility.'),
-  notiiv: t('공통화한 처리 순서와 앱별 정책을 나타낸 개념도입니다.', 'Schematic of shared processing and app-specific policy.'),
+  'design-system': t('기존 전체 스타일 진입점은 호환을 위해 유지됩니다.', 'The legacy full stylesheet remains available for compatibility.'),
   'agents-review': t('새 커밋은 이전 리뷰의 승인 근거를 그대로 이어받지 않습니다.', 'A new commit cannot inherit approval evidence from a previous review.'),
-  'agents-ci': t('공개 PR의 문서화된 사례를 설명하며 실제 로그 캡처는 아닙니다.', 'Illustration of a documented public PR, not a log capture.'),
   'foloom-revision': t('다른 셀에 대한 동시 수정도 충돌할 수 있으며 자동 병합하지 않습니다.', 'Simultaneous edits to different cells may also conflict; no automatic merge.'),
   'foloom-save': t('응답 유실은 저장 실패와 다릅니다. revision만으로 저장 성공을 추정하지 않으며 모든 외부 writer를 제어한다는 보장은 없습니다.', 'A lost response is not a failed write. Revision alone is not proof of success, and external writers are not universally controlled.'),
-  'boundra-import': t('파일명은 문서의 예시이며 실제 제품 로그 캡처가 아닙니다.', 'Illustrative filenames from the case study, not a captured product log.'),
   owkr: t('충돌 시 최신 목록을 확인하고 미전송 수정을 다시 적용할 수 있습니다.', 'After a conflict, inspect the current roster and reapply pending edits.'),
-  intranet: t('시간 수치는 측정하지 않았으며 데이터 표시 순서를 설명합니다.', 'Illustrates display order, not measured timing.'),
   'apple-music-discord-presence': t('이전 곡 이미지의 늦은 응답은 현재 활동을 수정하지 않습니다.', 'A late artwork response for an earlier track cannot update current activity.'),
   kivra: t('각 연동은 같은 실행 기록 형식을 사용합니다.', 'Each integration uses the same execution record format.'),
-  echo: t('녹음과 네트워크 상태가 독립적으로 변할 수 있음을 보여주는 개념도입니다.', 'Schematic showing independently changing recording and connection states.'),
   jeomjuro: t('검색 버튼을 누르기 전 입력과 실제 목록 상태를 분리합니다.', 'Draft input remains separate from the applied list query.'),
 };
 const cap = captions[id];
@@ -86,7 +81,7 @@ const cap = captions[id];
   {id === 'kivra' && <div class="fan-in"><div class="three-nodes">{['Terminal','VS Code','JetBrains'].map(name => <span class="node code">{name}</span>)}</div><div class="merge-connector three" aria-hidden="true"><i></i><i></i></div><div class="node formal"><strong>{t('공통 실행 기록 계약', 'Shared capture contract')}</strong><small>{t('시작 · 이벤트 · 완료', 'Start · event · completion')}</small></div><div class="down" aria-hidden="true">↓</div><div class="node"><strong>Rust ingestion</strong><small>{t('프로젝트별 Runs 목록', 'Project-level Runs list')}</small></div></div>}
   {id === 'jeomjuro' && <table class="decision-table"><thead><tr><th>{t('사용자 행동', 'Action')}</th><th>{t('입력 상태', 'Draft state')}</th><th>{t('목록 상태', 'Result state')}</th></tr></thead><tbody><tr><th scope="row">{t('검색어 입력', 'Type query')}</th><td>{t('초안 갱신', 'Update draft')}</td><td>{t('이전 결과 유지', 'Keep prior results')}</td></tr><tr><th scope="row">{t('검색 적용', 'Apply search')}</th><td>{t('검색어 확정', 'Apply query')}</td><td>{t('검색 결과 갱신', 'Refresh results')}</td></tr><tr><th scope="row">{t('필터 변경', 'Change filter')}</th><td>{t('필터 갱신', 'Update filter')}</td><td class="ok">{t('페이지 초기화', 'Reset pagination')}</td></tr><tr><th scope="row">{t('삭제 / 복원', 'Delete / restore')}</th><td>{t('검색 유지', 'Keep query')}</td><td>{t('관련 목록 갱신', 'Refresh related lists')}</td></tr></tbody></table>}
   {id === 'echo' && <div class="architecture-compare"><section class="diagram-panel"><div class="panel-title">{t('독립 상태', 'Independent states')}</div><div class="graph-path"><span class="node">{t('마이크 권한', 'Microphone permission')}</span><span class="node">{t('서버 연결', 'Server connection')}</span><span class="node">{t('녹음 상태', 'Recording state')}</span></div></section><section class="diagram-panel changed"><div class="panel-title">{t('화면이 보여주는 상태', 'What the interface reflects')}</div><div class="node formal"><strong>{t('연결 · 녹음 상태', 'Connection · recording')}</strong><small>{t('시작 / 중지 순서와 오류 구분', 'Order start/stop and distinguish failures')}</small></div><div class="down" aria-hidden="true">↓</div><div class="node"><strong>{t('서버 검출 결과', 'Server detection feedback')}</strong><small>{t('텍스트 · 신뢰도 · 에너지', 'Text · confidence · energy')}</small></div></section></div>}
-  <p class="diagram-note">{notes[id]}</p>
+  {notes[id] && <p class="diagram-note">{notes[id]}</p>}
 </figure>}
 <style lang="scss">
   @use '../styles/tokens' as *;

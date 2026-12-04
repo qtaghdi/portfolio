@@ -208,7 +208,7 @@ test('work, contents and language links retain navigation', async ({ page }, tes
   await page.getByRole('link', { name: 'EN', exact: true }).click();
   await expect(page).toHaveURL(/\/en\/projects\/design-system\/?$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bigtablet Design System');
-  await expect(page.getByRole('link', { name: 'Per-component distribution commit' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Per-component distribution', exact: true })).toBeVisible();
 });
 
 test('layouts stay within narrow and desktop viewports', async ({ page }, testInfo) => {

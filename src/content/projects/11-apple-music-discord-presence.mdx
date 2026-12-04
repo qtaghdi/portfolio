@@ -17,12 +17,9 @@ evidence:
   - {"val": "음악 활동 공유", "label": "Apple Music에서 듣는 곡과 앨범·재생 시간을 Discord 프로필에 표시"}
   - {"val": "표시 설정", "label": "로컬 설정 화면에서 공개할 음악 정보와 표시 방식을 선택"}
 traceLinks:
-  - { label: "v0.8.0 릴리스와 설치 파일", labelEn: "v0.8.0 release and installers", href: "https://github.com/qtaghdi/apple-music-discord-presence/releases/tag/v0.8.0" }
-  - { label: "OS별 메타데이터 연결", labelEn: "Platform metadata integration", href: "https://github.com/qtaghdi/apple-music-discord-presence/blob/main/src/music.ts" }
-  - { label: "상태 동기화와 이미지 응답 처리", labelEn: "State synchronization and artwork responses", href: "https://github.com/qtaghdi/apple-music-discord-presence/blob/main/src/index.ts" }
-  - { label: "Discord IPC와 재연결", labelEn: "Discord IPC and reconnection", href: "https://github.com/qtaghdi/apple-music-discord-presence/blob/main/src/discord-ipc.ts" }
-  - { label: "로컬 설정 서버", labelEn: "Local settings server", href: "https://github.com/qtaghdi/apple-music-discord-presence/blob/main/src/settings-server.ts" }
-  - { label: "패키징·릴리스 워크플로우", labelEn: "Packaging and release workflow", href: "https://github.com/qtaghdi/apple-music-discord-presence/blob/main/.github/workflows/release.yml" }
+  - { label: "v0.8.0 릴리스와 설치 파일", labelEn: "v0.8.0 release and installers", href: "https://github.com/qtaghdi/apple-music-discord-presence/releases/tag/v0.8.0", description: "macOS와 Windows에서 사용할 설치 파일과 릴리스 내용을 확인할 수 있습니다.", descriptionEn: "Installers and release notes for macOS and Windows." }
+  - { label: "운영체제별 재생 정보 수집", labelEn: "Reading playback metadata by platform", href: "https://github.com/qtaghdi/apple-music-discord-presence/blob/main/src/music.ts", description: "macOS와 Windows의 재생 정보를 Discord에 보낼 공통 형식으로 정리합니다.", descriptionEn: "Normalizes playback metadata from macOS and Windows for Discord." }
+  - { label: "Discord 연결이 끊긴 뒤 복구", labelEn: "Recovering a dropped Discord connection", href: "https://github.com/qtaghdi/apple-music-discord-presence/blob/main/src/discord-ipc.ts", description: "IPC 연결 종료를 감지하고 Discord가 다시 연결될 수 있도록 처리합니다.", descriptionEn: "Shows how the app detects IPC disconnects and reconnects to Discord." }
 metrics: []
 callouts: []
 tech: ["TypeScript", "CSS", "HTML", "JavaScript", "PowerShell", "Swift", "Node.js", "ScriptingBridge", "Discord IPC"]
