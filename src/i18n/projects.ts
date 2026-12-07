@@ -85,6 +85,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
     focus: ['Line breaking', 'Internationalization', 'Web typography'],
     summary: 'A web typography library that grew from Kowrap and supports line breaking in Korean, English, Japanese, and Simplified Chinese.',
     sections: [
+      {"id":"selection-preservation","title":"Preserve selection through responsive DOM reflow","paragraphs":["Version 0.7.1 preserves selection direction and source offsets when generated breaks are replaced, and includes inline padding, borders and margins in measurement and relayout.","162 unit tests passed. The Yeobaek integration checked 106 articles at 320, 390 and 1280 pixels in Chromium, Firefox and WebKit. Selection checks passed on all 106 routes per engine; deferring DOM updates to the next frame removed six WebKit ResizeObserver warnings."]},
       {
         id: 'portfolio-typography',
         title: 'Line breaks in the portfolio',
@@ -528,6 +529,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
       }
     ],
     "sections": [
+      {"id":"office-roundtrip","title":"Preserve Office document relationships through edits","paragraphs":["DOCX bookmarks, references, section boundaries and XML-bound content controls require preserving document relationships rather than replacing displayed text alone. Supported edits use the existing revision and persistence checks, with bound text and XML data updated together. Remote formatting changes restore the active cursor.","Chrome editing, saving and reopening, stdio MCP and LibreOffice Writer, Calc and Impress round-trip checks were recorded. Direct verification in activated Microsoft Office and physical devices remains open."]},
       {
         "id": "problem",
         "title": "Two editors still need one definition of saved state",
@@ -630,6 +632,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
       }
     ],
     "sections": [
+      {"id":"matcher-and-analysis","title":"Reduce repeated path matching and unify analysis","paragraphs":["Compiled ignore patterns are prepared once and reused. Five release-mode passes over 100,000 paths, including normalization in both implementations, matched the same 5,883 entries. Median isolated matcher time fell from 152.5 ms to 31.6 ms, about 79.3%. This is not end-to-end scan time.","WorkspaceAnalysis shares project loading, import resolution and ownership across commands. The 10,100-file warm median remained comparable at 701 ms before and 703 ms after; output and exit status compatibility, Rust tests and Clippy were checked."]},
       {
         "id": "problem",
         "title": "An architecture convention needs an enforceable boundary",
