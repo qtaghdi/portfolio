@@ -529,7 +529,7 @@ export const projectEn: Record<string, ProjectTranslation> = {
       }
     ],
     "sections": [
-      {"id":"office-roundtrip","title":"Preserve Office document relationships through edits","paragraphs":["DOCX bookmarks, references, section boundaries and XML-bound content controls require preserving document relationships rather than replacing displayed text alone. Supported edits use the existing revision and persistence checks, with bound text and XML data updated together. Remote formatting changes restore the active cursor.","Chrome editing, saving and reopening, stdio MCP and LibreOffice Writer, Calc and Impress round-trip checks were recorded. Direct verification in activated Microsoft Office and physical devices remains open."]},
+      {"id":"office-roundtrip","title":"Preserve Office document relationships through edits","paragraphs":["DOCX bookmarks, references, section boundaries and XML-bound content controls require preserving document relationships rather than replacing displayed text alone. Supported edits use the existing revision and persistence checks, and update the displayed text and XML value together for plain-text content controls bound to verified local custom XML. Shared bindings and date or list bindings remain read-only. After a remote formatting save, the active cursor is restored only if the paragraph text is unchanged.","Chrome editing, saving and reopening, stdio MCP and LibreOffice Writer, Calc and Impress round-trip checks were recorded. Direct verification in activated Microsoft Office and physical devices remains open."]},
       {
         "id": "problem",
         "title": "Two editors still need one definition of saved state",
