@@ -108,6 +108,15 @@ export const projectEn: Record<string, ProjectTranslation> = {
           'A viewport resize can change inline styles through a media query while leaving the text container at the same width. Juliya v0.4.3 rechecks those styles after a viewport resize so earlier line breaks can be recalculated.',
         ],
       },
+      {
+        "id": "blind-preference-study",
+        "title": "A blind comparison of reader preferences",
+        "paragraphs": [
+          "Internal heuristic scores do not establish whether readers prefer the resulting line breaks. A Korean exploratory paired study compares frozen Juliya 0.7.1 layouts with CSS keep-all plus balance. It uses 13 distinct-layout questions from seven development passages, randomized A/B presentation and a tie option.",
+          "Native radio inputs, progress and browser-local draft recovery support the study. Readers export their own JSON responses; a report tool validates and deduplicates them without server-side collection. Regression checks also ensure failed draft deletion is not reported as successful.",
+          "All 24 exported-site checks passed. The study is limited to Korean development passages and does not establish independent multilingual evaluation or a measured improvement in reader preference."
+        ]
+      }
     ],
   },
   'interaction-inspector': {
@@ -687,6 +696,22 @@ export const projectEn: Record<string, ProjectTranslation> = {
             "The July 3, 2026 benchmark recorded 163.32 ms cold and a 164.20 ms warm median for the 10,000-file fixture on darwin-arm64 with Node 24.14.0. The recorded environment and fixture make this workload a repeatable release regression baseline."
           ]
         }
+      },
+      {
+        "id": "windows-launcher",
+        "title": "Reproducing a Windows failure in the published package",
+        "paragraphs": [
+          "On Windows x64, npm installation succeeded but the first CLI invocation failed with ENOENT. The published ZIP placed its executable at the root while the launcher expected a versioned directory. The launcher now accepts both layouts; new Windows archives use a versioned directory and the release process checks the executable entry before upload.",
+          "Checksum verification before extraction and cache reuse remain intact. A separate check installs the published npm package and downloads actual release assets rather than relying only on source tests. Version 0.13.2 documents checks on Linux x64, Windows x64, macOS ARM64 and Intel, covering clean scans, boundary violations and unmet minimum domain counts."
+        ]
+      },
+      {
+        "id": "shared-config-contract",
+        "title": "Keep configuration declarations consistent across languages",
+        "paragraphs": [
+          "Maintaining optional-rule severity and scoped-exception types independently in the Rust CLI and TypeScript runtime risks inconsistent declarations. Generated declarations from a shared contract now serve as ordinary inputs to both builds, with a drift check to detect divergence.",
+          "The public configuration export, native validation and JSON diagnostics retain their behavior. The adoption was checked from a clean worktree, with example and clean-room verification, and example verification after reverting the adoption commit. Rust workspace tests, Clippy and formatting checks were recorded as passing. This change covers selected configuration declarations rather than replacing all runtime validation."
+        ]
       }
     ]
   },
@@ -806,6 +831,14 @@ export const projectEn: Record<string, ProjectTranslation> = {
             "The October 28, 2026 bot pilot check used no real participants and covered recovery and cancellation procedures. The tenth reaction and departures after recruitment are automated-test scenarios, not a ten-person live exercise. Exam checks used test answers and did not cover the full production Discord login flow."
           ]
         }
+      },
+      {
+        "id": "lobby-ranking",
+        "title": "Preserve lobby rankings and follow match state",
+        "paragraphs": [
+          "The lobby minigame preserves each account's all-time best score together with the weapon used for that record. Equal scores share a rank. When team assignment or voting starts, the interface automatically returns to the match screen.",
+          "Local Redis and the storage gateway were used to verify previous-best migration, preservation of score and weapon during synchronization, and SQLite backup recovery. Desktop and mobile Chromium checks covered retry after a failed save, tied ranks and automatic return to the match screen. Discord and match states used test accounts; production engagement and overall production recovery rates were not measured."
+        ]
       }
     ]
   },

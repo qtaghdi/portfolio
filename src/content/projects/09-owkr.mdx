@@ -18,6 +18,7 @@ evidence:
   - {"val": "시간을달리는소녀", "label": "Discord에서 내전 모집·참가 신청·티어 수집·대기실 안내를 처리"}
   - {"val": "OWKR Docs", "label": "참가자와 운영진이 내전 규칙·참가 방법·봇 이용 안내를 확인"}
 traceLinks:
+  - {"label":"대기실 랭킹과 기록 복구","labelEn":"Lobby rankings and record recovery","href":"https://github.com/Overwatch-KR/owkr-balance/pull/38","description":"최고점 보존, 저장소 동기화, 백업 복구 및 내전 화면 전환을 검증한 변경입니다.","descriptionEn":"Documents best-score preservation, storage synchronization, backup recovery and match-screen transitions."}
   - { label: "팀 배정 운영 도구", labelEn: "Team balancing tool", href: "https://owkr-internal-balance.vercel.app/", description: "운영자가 팀을 배정하고 경기 정보를 관리하는 화면입니다.", descriptionEn: "The operator interface for balancing teams and managing match information." }
   - { label: "티어 기록 삭제와 복원 검사", labelEn: "Tier erasure and recovery checks", href: "https://github.com/Overwatch-KR/owkr-gather-bot/pull/19", description: "격리 환경에서 기록 삭제와 복원 절차를 검증한 변경입니다.", descriptionEn: "Records erasure and restore checks for tier data in an isolated environment." }
   - { label: "운영 백업 복원 점검", labelEn: "Production backup restore checks", href: "https://github.com/Overwatch-KR/owkr-gather-bot/pull/20", description: "VM과 Mac 백업을 임시 DB로 복원해 무결성을 확인한 기록입니다.", descriptionEn: "Records integrity checks after restoring VM and Mac backups into temporary databases." }
@@ -114,3 +115,9 @@ Match는 운영진의 명단 편집·팀 편성·결과 공유에 사용합니�
 봇의 2026-10-28 파일럿 점검은 실참가자 없이 복구와 취소 절차를 확인했습니다. 10번째 참가와 모집 완료 후 이탈은 자동 테스트로 다뤘으며, 실제 10명 참가 환경의 전체 검증은 아닙니다. Exam은 검사용 답안의 저장·제출·채점을 확인한 범위로, 운영 Discord 로그인부터의 전체 흐름과 구분합니다.
 
 </details>
+
+## 대기실 기능의 기록 보존과 내전 상태 전환
+
+내전 대기실에 미니게임을 연결하면서 계정별 역대 최고점과 해당 기록의 무기를 함께 보존하도록 구성했습니다. 동일 점수는 공동 순위로 표시하며, 팀 배정이나 투표가 시작되면 부가 기능에서 내전 화면으로 자동 복귀합니다.
+
+실제 로컬 Redis와 스토리지 게이트웨이에서 기존 최고점 이관, 동기화 시 점수와 무기 보존, SQLite 백업 복구를 검증했습니다. Chromium의 데스크톱과 모바일 환경에서는 기록 저장 실패 후 재시도, 공동 순위와 내전 화면 복귀를 확인했습니다. 내전과 Discord 상태는 테스트 계정을 사용했으며 실제 운영 참여율이나 전체 운영 데이터의 복구 성공률을 측정한 결과는 아닙니다.
