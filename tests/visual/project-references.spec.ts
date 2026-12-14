@@ -69,3 +69,23 @@ test('diagram captions describe the mechanism without apologizing for illustrati
     }
   }
 });
+
+test('weekly case studies expose localized evidence without horizontal overflow', async ({ page }) => {
+  const cases = [
+    { slug: 'boundra', headings: ['실제 배포 패키지에서 재현한 Windows 실행 오류', 'Reproducing a Windows failure in the published package', '두 언어에서 사용하는 설정 선언의 일관성', 'Keep configuration declarations consistent across languages'], links: ['https://github.com/Oddmash/boundra/pull/303', 'https://github.com/Oddmash/boundra/pull/294'] },
+    { slug: 'juliya', headings: ['독자 선호도를 비교하는 블라인드 평가', 'A blind comparison of reader preferences'], links: ['https://github.com/Oddmash/juliya/pull/278', 'https://oddmash.github.io/juliya/review/ko/'] },
+    { slug: 'owkr', headings: ['대기실 기능의 기록 보존과 내전 상태 전환', 'Preserve lobby rankings and follow match state'], links: ['https://github.com/Overwatch-KR/owkr-balance/pull/38'] },
+  ];
+  for (const [localeIndex, prefix] of ['', '/en'].entries()) {
+    for (const entry of cases) {
+      await page.goto(`${prefix}/projects/${entry.slug}/`);
+      for (const heading of entry.headings.filter((_, index) => index % 2 === localeIndex)) {
+        await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+      }
+      for (const href of entry.links) {
+        await expect(page.locator(`#trace a[href="${href}"]`)).toBeVisible();
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    }
+  }
+});
