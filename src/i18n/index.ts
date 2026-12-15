@@ -15,7 +15,7 @@ export const copy = {
     hero: {
       eyebrow: 'Frontend Engineer · Daegu, Korea',
       lines: ['프론트엔드 개발자', '박상민입니다.'],
-      description: 'Bigtablet에서 제품 화면과 여러 웹 앱이 함께 쓰는 디자인 시스템을 개발합니다.',
+      description: 'Bigtablet에서 제품 화면과 여러 웹 앱이 함께 쓰는 디자인 시스템을 개발했습니다.',
     },
     selected: {
       kicker: 'SELECTED WORK',
@@ -29,7 +29,7 @@ export const copy = {
     about: {
       kicker: 'ABOUT',
       statement: '제품 화면과\n공통 UI를 만듭니다.',
-      description: '2025년 9월부터 Bigtablet에서 프론트엔드 개발자로 일하고 있습니다. 웹 서비스의 운영 화면과 사내 디자인 시스템을 개발하며, 반복되는 인증과 API 처리를 공통 코드로 정리하는 작업에도 참여했습니다.',
+      description: '2025년 9월부터 2026년 12월까지 Bigtablet에서 프론트엔드 개발자로 일했습니다. 웹 서비스의 운영 화면과 사내 디자인 시스템을 개발했고, 반복되는 인증과 API 처리를 공통 코드로 정리하는 작업에도 참여했습니다.',
       principles: [
         ['01', '사용자 흐름부터 봅니다', '기능보다 사용자의 흐름과 맥락에서 문제를 정의하고 우선순위를 정합니다.'],
         ['02', '운영 가능한 구조를 만듭니다', '지금뿐 아니라 팀이 함께 성장할 수 있는 명확한 규칙과 구조를 고민합니다.'],
@@ -50,7 +50,7 @@ export const copy = {
     },
     meta: {
       title: '박상민 | 프론트엔드 개발자',
-      description: 'Bigtablet에서 웹 서비스와 디자인 시스템을 개발하는 프론트엔드 개발자 박상민의 포트폴리오입니다. 담당한 문제, 구현과 검증 기록을 소개합니다.',
+      description: 'Bigtablet에서 웹 서비스와 디자인 시스템을 개발한 프론트엔드 개발자 박상민의 포트폴리오입니다. 담당한 문제, 구현과 검증 기록을 소개합니다.',
     },
   },
   en: {
@@ -59,7 +59,7 @@ export const copy = {
     hero: {
       eyebrow: 'Frontend Engineer · Daegu, Korea',
       lines: ['Frontend engineer', 'Park Sangmin.'],
-      description: 'At Bigtablet, I build product interfaces and a design system shared across web apps.',
+      description: 'At Bigtablet, I built product interfaces and a design system shared across web apps.',
     },
     selected: {
       kicker: 'SELECTED WORK',
@@ -73,7 +73,7 @@ export const copy = {
     about: {
       kicker: 'ABOUT',
       statement: 'I build product interfaces\nand shared UI.',
-      description: 'I have worked as a frontend engineer at Bigtablet since September 2025, developing operational interfaces and the design system. I also contribute to shared authentication and API code.',
+      description: 'I worked as a frontend engineer at Bigtablet from September 2025 to December 2026. I built operational interfaces and contributed to the design system and shared authentication and API code.',
       principles: [
         ['01', 'Start with user flow', 'I define priorities from the user context before individual features.'],
         ['02', 'Build operable structure', 'I create rules and systems that can grow with the team.'],
@@ -94,7 +94,7 @@ export const copy = {
     },
     meta: {
       title: 'Park Sangmin | Frontend Engineer',
-      description: 'Portfolio of Park Sangmin, a frontend engineer working on web services and the design system at Bigtablet. Explore project contributions and verification records.',
+      description: 'Portfolio of Park Sangmin, a frontend engineer who worked on web services and a design system at Bigtablet. Explore project contributions and verification records.',
     },
   },
 } as const;
