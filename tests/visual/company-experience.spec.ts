@@ -20,7 +20,10 @@ for (const prefix of ['', '/en']) {
     );
     const experience = page.getByRole('region', { name: en ? 'Experience' : '경력' });
     await expect(experience.getByRole('heading', { name: 'Bigtablet', exact: true })).toBeVisible();
-    await expect(experience.locator('time')).toHaveAttribute('datetime', '2025-09');
+    const employmentDates = experience.locator('.dates');
+    await expect(employmentDates).toHaveText('2025.09 - 2026.12');
+    await expect(employmentDates.locator('time[datetime="2025-09"]')).toHaveText('2025.09');
+    await expect(employmentDates.locator('time[datetime="2026-12"]')).toHaveText('2026.12');
     expect(await experience.locator('.featured-link').evaluateAll((links) => links.map((link) => link.getAttribute('href')))).toEqual(
       ['notiiv', 'design-system', 'everyhive'].map((project) => `${prefix}/projects/${project}`),
     );
