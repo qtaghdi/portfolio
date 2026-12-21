@@ -96,7 +96,7 @@ test('supplemental captures preserve source bytes and open at original size in b
 test('home shows small project icons in both work lists', async ({ page }) => {
   await page.goto('/');
   const icons = page.locator('main .project-icon:visible');
-  await expect(icons).toHaveCount(15);
+  await expect(icons).toHaveCount(16);
   await expect(icons.nth(0)).toHaveAttribute('src', '/projects/notiiv/favicon.svg');
   await expect(icons.nth(1)).toHaveAttribute('src', '/projects/design-system/favicon.png');
   for (const icon of await icons.all()) {
@@ -111,7 +111,7 @@ test('home shows small project icons in both work lists', async ({ page }) => {
   const profile = page.locator('#hero .hero-heading .profile-avatar');
   await expect(profile).toHaveAttribute('alt', /프로필 사진$/);
   await expect(page.locator('#hero a[href="https://github.com/qtaghdi"]')).toHaveCount(1);
-  await expect(page.locator('#more-work .project-icon:visible')).toHaveCount(8);
+  await expect(page.locator('#more-work .project-icon:visible')).toHaveCount(9);
   await expect(page.locator('.featured-list .project-icon').nth(2)).toHaveAttribute('src', '/projects/everyhive/favicon.svg');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
@@ -162,6 +162,12 @@ test('home uses project branding and Foloom uses its favicon beside the title in
 
     const moreWork = page.locator('#more-work');
     await expect(moreWork.locator('details')).toHaveCount(0);
+    const nextRole = moreWork.locator(`a[href="${prefix}/projects/next-role"]`);
+    await expect(nextRole).toBeVisible();
+    await expect(nextRole.locator('img')).toHaveCount(1);
+    const nextRoleIcon = nextRole.locator('strong > img.project-icon');
+    await expect(nextRoleIcon).toHaveAttribute('src', '/projects/next-role/favicon.svg');
+    await nextRoleIcon.evaluate((image: HTMLImageElement) => image.decode());
     for (const [slug, award] of [
       ['echo', prefix ? '11th Highthon Excellence Prize' : '제11회 하이톤 우수상'],
       ['marker', prefix ? '12th Highthon Grand Prize' : '제12회 하이톤 대상'],
@@ -287,7 +293,8 @@ test('text contents follow the article and highlight the current section', async
 test('every project detail has a product capture, logo, or diagram in Korean and English', async ({ page }) => {
   await page.goto('/');
   const routes = await page.locator('main a[href*="/projects/"]').evaluateAll((links) => [...new Set(links.map((link) => new URL((link as HTMLAnchorElement).href).pathname))]);
-  expect(routes).toHaveLength(17);
+  expect(routes).toHaveLength(18);
+  expect(routes).toContain('/projects/next-role');
   for (const prefix of ['', '/en']) {
     for (const route of routes) {
       const response = await page.goto(`${prefix}${route}`);
