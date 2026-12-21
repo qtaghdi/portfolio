@@ -1,4 +1,5 @@
 export const projectIcons: Record<string, string> = {
+  'next-role': '/projects/next-role/favicon.svg',
   'design-system': '/projects/design-system/favicon.png',
   notiiv: '/projects/notiiv/favicon.svg',
   'document-workspace': '/projects/document-workspace/favicon.svg',
