@@ -1,0 +1,45 @@
+---
+order: 4.5
+title: "Next Role"
+titleKo: "Next Role"
+group: personal
+featured: false
+category: "Personal · Web and Desktop"
+year: "2026"
+role: "개인 프로젝트"
+accentColor: emerald
+thesis: "지원 조건을 먼저 보여주고 갱신 중에도 일정을 확인할 수 있게"
+responsibility: "공고 목록·일정 조회·MCP 연동 (qtaghdi 계정 PR 기준)"
+focus: ["Application workflows","Query caching","Owner-scoped access","MCP"]
+summary: "공고의 지원 조건, 일정과 제출 자료를 관리하는 개인용 구직 기록 앱입니다."
+traceLinks:
+  - {"label":"지원 조건 표시와 조회 재사용","labelEn":"Visible requirements and query reuse","href":"https://github.com/qtaghdi/next-role/pull/85","description":"공고 목록의 우선순위, 캐시 정책과 브라우저 회귀 검증입니다.","descriptionEn":"Documents list priorities, cache policy and browser regression checks."}
+  - {"label":"웹과 일정 조회 검증","labelEn":"Web and calendar verification","href":"https://github.com/qtaghdi/next-role/actions/runs/49490111268","description":"웹 빌드, Chromium 테스트와 로컬 Supabase API 검사 기록입니다.","descriptionEn":"Records the web build, Chromium tests and local Supabase API checks."}
+  - {"label":"소유자 동의 기반 MCP 연결","labelEn":"Owner-consented MCP connection","href":"https://github.com/qtaghdi/next-role/pull/75","description":"인증, 읽기 도구와 공고 가져오기 초안의 검증입니다.","descriptionEn":"Documents authentication, read tools and import draft checks."}
+  - {"label":"발견 공고 등록과 중복 방지","labelEn":"Discovered posting registration and deduplication","href":"https://github.com/qtaghdi/next-role/pull/79","description":"선택적 등록 도구와 소유권·중복 검사 기록입니다.","descriptionEn":"Documents the opt-in registration tool and ownership and duplicate checks."}
+tech: ["React","TypeScript","TanStack Query","Supabase","Tauri","MCP"]
+github: "https://github.com/qtaghdi/next-role"
+webApp: "https://next-role-pi.vercel.app/"
+---
+
+## 지원 여부를 판단하는 화면
+
+Next Role은 공고, 마감과 면접 일정, 체크리스트, 실제 제출한 문서 버전을 함께 관리하는 개인용 구직 기록 앱입니다. React 화면을 Vercel 웹과 Tauri 데스크톱에서 공유하며, 데이터 원본은 Supabase에 둡니다.
+
+공고 목록에서 지원 조건을 확인하려면 상세 화면을 열어야 했고, 화면을 이동하거나 캘린더를 새로고침할 때 같은 조회가 반복됐습니다. 목록의 기본 열을 회사·공고, 지원 조건, 상태, 마감으로 좁히고 모바일에서도 경력·학력과 태그를 읽을 수 있도록 정리했습니다.
+
+## 조회 재사용과 소유자별 일정 복구
+
+TanStack Query에서 작업 공간 조회의 staleTime을 1분으로 두고, 변경에 관련된 조회만 무효화하도록 했습니다. 모든 화면을 이동할 때 다시 요청하는 대신 최신성이 필요한 시점에 갱신합니다.
+
+현재 달 일정은 같은 탭의 sessionStorage에 저장하고 30분 이내의 스냅샷만 다시 사용합니다. 인증 및 소유자 확인 뒤 저장된 일정의 소유자·날짜 범위를 확인해 먼저 표시하고, 서버 응답을 받아 갱신합니다. 로그아웃, 계정 변경, 접근 거부와 일정 무효화 시 저장된 일정을 지웁니다. 기존 데이터 계약은 유지했습니다.
+
+Playwright에서 합성 공고의 경력·학력 표시를 확인했고, 화면을 벗어났다가 돌아올 때 일정 요청이 한 번으로 유지되는지 검사했습니다. 새로고침 직후 갱신 응답을 지연시켜 기존 일정이 유지되다가 새 일정으로 바뀌는지 검증했습니다. GitHub Actions의 웹 빌드와 브라우저 테스트, 로컬 Supabase API 검사도 통과했습니다.
+
+## 외부 AI 연동의 권한과 중복 처리
+
+MCP 도구로 공고와 일정을 읽고 가져오기 초안을 만드는 흐름을 추가했습니다. 소유자 동의와 PKCE 인증을 적용하고 초안은 기존 가져오기 화면에서 선택한 뒤 반영하도록 했습니다. 별도 선택 기능으로, 검증된 소유자의 연결에서 발견한 공고를 검토 중 상태로 등록할 수 있게 했습니다.
+
+자동 등록은 기본 등록·체크리스트 생성 로직을 재사용하고, 원본 HTTPS 공고 링크의 추적 매개변수를 정규화해 중복을 건너뜁니다. 합성 데이터의 인증된 MCP 호출과 SQL 권한·생성·중복 검사 기록을 확인했습니다. 이 사례의 검증은 합성 데이터와 CI 범위이며, 실제 지원 기록·사용자 수·운영 효과는 이 근거로 확인하지 않았습니다.
+
+이 사례는 qtaghdi 계정으로 작성되어 병합된 PR의 변경 범위를 기록합니다. 직접 구현 및 AI 지원의 세부 분담은 공개 기록에 명시되어 있지 않습니다.

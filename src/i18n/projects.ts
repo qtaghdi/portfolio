@@ -27,6 +27,47 @@ export interface ProjectTranslation {
 export const projectKey = (slug: string) => slug.replace(/^\d+-/, '');
 
 export const projectEn: Record<string, ProjectTranslation> = {
+  'next-role': {
+    "category": "Personal · Web and Desktop",
+    "role": "Personal project",
+    "thesis": "Show application requirements and keep schedules visible during refreshes.",
+    "responsibility": "Application lists, schedule queries and MCP integration (PRs authored by the qtaghdi account)",
+    "summary": "A personal job application workspace for eligibility requirements, schedules and submission documents.",
+    "focus": [
+      "Application workflows",
+      "Query caching",
+      "Owner-scoped access",
+      "MCP"
+    ],
+    "sections": [
+      {
+        "id": "application-requirements",
+        "title": "Make eligibility visible in the application list",
+        "paragraphs": [
+          "Next Role is a personal job application workspace for postings, deadlines, interviews, checklists and submitted document versions. A shared React interface runs on the Vercel web app and Tauri desktop app, with Supabase as the source of data.",
+          "Eligibility used to require opening the application details, and navigation or calendar reloads repeated queries. The default list now prioritizes company and posting, requirements, status and deadline. Experience, education and tags remain visible on mobile."
+        ]
+      },
+      {
+        "id": "workspace-cache",
+        "title": "Reuse queries and restore calendars by owner",
+        "paragraphs": [
+          "Workspace queries use a one-minute TanStack Query stale time, and mutations invalidate only related queries. Rather than refetching on every navigation, the interface refreshes data when freshness requires it.",
+          "The current month's schedule is saved in the same tab's sessionStorage; only snapshots less than 30 minutes old are eligible for reuse. After authentication and owner authorization, the snapshot is checked against the owner and date range, displayed, and refreshed from the server. Sign-out, account changes, denied access and schedule invalidation clear it. The existing data contract is preserved.",
+          "Playwright verified experience and education on synthetic postings. A navigation-away-and-back scenario asserted that the schedule request count remained at one. A reload deliberately delayed the refresh response and checked that the previous schedule remained visible before the updated schedule appeared. GitHub Actions passed the web build, browser tests and local Supabase API checks."
+        ]
+      },
+      {
+        "id": "mcp-import",
+        "title": "Scope AI imports to the owner and handle duplicates",
+        "paragraphs": [
+          "MCP tools support reading postings and schedules and preparing import drafts. Owner consent and PKCE authentication gate access, with drafts applied through the existing review screen. A separate opt-in feature lets a verified owner's connection register discovered postings as reviewing.",
+          "Automatic registration reuses the standard application and checklist creation logic and normalizes common tracking parameters in original HTTPS posting links to skip duplicates. Authenticated MCP calls and SQL permission, creation and duplicate tests were recorded with synthetic data. Actual application records, user counts and production outcome measurements are outside the public evidence.",
+          "This case records merged changes in pull requests authored by the qtaghdi account. The public records do not identify the precise division between direct implementation and AI assistance."
+        ]
+      }
+    ]
+  },
   'oddmash-agents': {
     category: 'Open Source · Developer Workflow',
     role: 'Design and development',
